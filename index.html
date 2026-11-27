@@ -712,7 +712,7 @@ html[data-theme="light"]{ --accent-ochre: var(--ochre); }
     <li><a href="#about">About</a></li>
     <li><a href="#work">Work</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="resume_2026.pdf" target="_blank" rel="noopener">完整履歷 ↗</a></li>
+    <li><a href="resume_2026.pdf?v=20261127" target="_blank" rel="noopener">完整履歷 ↗</a></li>
     <li><button type="button" class="theme-toggle-link" id="themeToggle">🌙 深色模式</button></li>
   </ul>
   <button class="nav-toggle" id="navToggle" aria-label="開啟選單">☰</button>
@@ -726,9 +726,9 @@ html[data-theme="light"]{ --accent-ochre: var(--ochre); }
     <div>
       <div class="hero-eyebrow">SERVICE DESIGN / PROJECT MANAGEMENT</div>
       <h1>服務藍圖，<br>從人的故事<span class="accent">畫</span>起。</h1>
-      <p class="lede">潘昱霖，約三年的場域研究與服務設計經驗，曾任台灣設計研究院專案經理，把現場觀察與訪談整理成流程與系統規格。作品包含參與的慈濟鳳山工坊案（2026 金點設計獎年度最佳設計獎，整合設計類）、問卷 95% 受訪者滿意的二手空間改造，以及伊甸基金會的徵件流程數位化。目前找產品規劃或專案管理方向的工作。</p>
+      <p class="lede">潘昱霖，近三年的場域研究與服務設計經驗，曾任台灣設計研究院專案經理，把現場觀察與訪談整理成流程與系統規格。作品包含參與的慈濟鳳山工坊案（2026 金點設計獎年度最佳設計獎，整合設計類）、問卷 95% 受訪者滿意的二手空間改造，以及伊甸基金會的徵件流程數位化。目前找產品規劃或專案管理方向的工作。</p>
       <div class="hero-stats">
-        <div class="hero-stat"><div class="num"><span data-count="3" data-suffix="+">3+</span></div><div class="label">YEARS · 實戰經驗</div></div>
+        <div class="hero-stat"><div class="num"><span data-count="2" data-suffix="+">2+</span></div><div class="label">YEARS · 實戰經驗</div></div>
         <div class="hero-stat"><div class="num"><span data-count="5">5</span></div><div class="label">CASES · 精選案例</div></div>
         <div class="hero-stat"><div class="num"><span data-count="2">2</span></div><div class="label">PAPERS · 國際發表</div></div>
       </div>
@@ -951,73 +951,11 @@ html[data-theme="light"]{ --accent-ochre: var(--ochre); }
    ===================================================================== */
 const CASES = [
   {
-    id: "eden",
-    heroMock: ["images/eden-collection-flow.png", "images/eden-ragic-flow.png"],
-    code: "NO. EDEN—01 · 2026",
-    methods: ["interview","journey","flow"],
-    cardCode: "NO. EDEN—01",
-    cardName: "伊甸基金會\n計畫徵件系統",
-    title: "伊甸基金會\n計畫徵件系統",
-    desc: "伊甸社會福利基金會的計畫申請審核，長期仰賴人工往返與紙本表單，資訊分散、進度難以追蹤。我接案協助將**紙本徵件審查改為線上**，以**第三方統籌角色**協調系統開發商與基金會窗口，與行政人員共創梳理流程，把會議紀錄與現場訪談轉譯成**兩份徵件流程泳道圖**，並定義**四種角色的欄位邏輯與權限**。過程中主導**三次介面迭代**——統一登入邏輯、整併預算欄位、為不同補助類型新增客製欄位；系統以 **Ragic** 為底層架構、**Figma** 為介面雛型，由工程師建置，建置後逐一驗證，後續**已正式上線**。",
-    tags: ["流程泳道圖", "Ragic 系統", "Figma Wireframe", "三次迭代設計"],
-    facts: [
-      ["Role", "流程統籌／介面規劃"],
-      ["Stack", "Ragic · Figma"],
-      ["Status", "已上線"],
-    ],
-    galleries: [
-      {
-        label: "實際交付文件 · 點擊放大", layout: "grid",
-        items: [
-          {"full": "images/eden-collection-flow.png", "caption": "伊甸整體收件流程圖", "alt": "伊甸整體收件流程圖"},
-          {"full": "images/eden-ragic-flow.png", "caption": "Ragic 使用者流程圖", "alt": "Ragic 使用者流程圖"},
-        ],
-      },
-    ],
-  },
-  {
-    id: "dashuigou",
-    heroImg: "images/wanhua-after-3.jpg", heroPos: "50% 42%",
-    code: "NO. DASHUIGOU—02 · 2024",
-    methods: ["interview","observe","journey","tracking"],
-    cardCode: "NO. DASHUIGOU—02",
-    cardName: "大水溝\n二手屋場域改造",
-    title: "大水溝二手屋\n場域改造",
-    desc: "萬華大水溝二手屋，是我於台灣設計研究院推動循環經濟示範計畫中，數據最完整的一個場域案例。透過問卷調查、實地行為觀察與深度訪談，我精準定位出**「入口暗淡、指示不清」是核心流失痛點**，並據此主導**空間動線與陳列邏輯的重新設計**，產出一份可複製到其他二手服務空間的**設計指引文件**。改造後三個月的追蹤數據顯示：**顧客滿意度達 95%**，**新客佔比提升至 62%**，**月均到店人次由 900 人成長到 1,350 人**。",
-    tags: ["空間動線設計", "顧客旅程地圖", "設計指引文件", "前後數據追蹤"],
-    facts: [
-      ["Role", "場域改造規劃"],
-      ["Partner", "玩美文創"],
-      ["Status", "2024 完成 · 持續營運"],
-    ],
-    galleries: [
-      {
-        label: "改造前後實景 · 點擊放大", layout: "cols",
-        groups: [
-          { label: "改造前 BEFORE", items: [
-            {"full": "images/wanhua-before-1.jpg", "caption": "大水溝二手屋 · 改造前", "alt": "大水溝二手屋改造前"},
-            {"full": "images/wanhua-before-2.jpg", "caption": "大水溝二手屋 · 改造前", "alt": "大水溝二手屋改造前"},
-            {"full": "images/wanhua-before-3.jpg", "caption": "大水溝二手屋 · 改造前", "alt": "大水溝二手屋改造前"},
-            {"full": "images/wanhua-before-4.jpg", "caption": "大水溝二手屋 · 改造前", "alt": "大水溝二手屋改造前"},
-            {"full": "images/wanhua-before-5.jpg", "caption": "大水溝二手屋 · 改造前", "alt": "大水溝二手屋改造前"},
-          ] },
-          { label: "改造後 AFTER", items: [
-            {"full": "images/wanhua-after-1.jpg", "caption": "大水溝二手屋 · 改造後", "alt": "大水溝二手屋改造後"},
-            {"full": "images/wanhua-after-2.jpg", "caption": "大水溝二手屋 · 改造後", "alt": "大水溝二手屋改造後"},
-            {"full": "images/wanhua-after-3.jpg", "caption": "大水溝二手屋 · 改造後", "alt": "大水溝二手屋改造後"},
-            {"full": "images/wanhua-after-4.jpg", "caption": "大水溝二手屋 · 改造後", "alt": "大水溝二手屋改造後"},
-            {"full": "images/wanhua-after-5.jpg", "caption": "大水溝二手屋 · 改造後", "alt": "大水溝二手屋改造後"},
-          ] },
-        ],
-      },
-    ],
-  },
-  {
     id: "tzuchi",
     heroImg: "images/hero-tzuchi.jpg", heroPos: "50% 55%", heroBadge: "🏆 2026 金點設計獎 年度最佳設計獎",
-    code: "NO. TZUCHI—03 · 2024–2026",
+    code: "NO. TZUCHI—01 · 2024–2026",
     methods: ["interview","observe","journey","tracking"],
-    cardCode: "NO. TZUCHI—03",
+    cardCode: "NO. TZUCHI—01",
     cardName: "慈濟基金會\n雙據點惜福屋",
     badge: {"type": "award", "text": "🏆 2026 金點設計獎 年度最佳設計獎"},
     title: "同一個品牌，\n兩種挑戰",
@@ -1049,11 +987,36 @@ const CASES = [
     ],
   },
   {
+    id: "eden",
+    heroMock: ["images/eden-collection-flow.png", "images/eden-ragic-flow.png"],
+    code: "NO. EDEN—02 · 2026",
+    methods: ["interview","journey","flow"],
+    cardCode: "NO. EDEN—02",
+    cardName: "伊甸基金會\n計畫徵件系統",
+    title: "伊甸基金會\n計畫徵件系統",
+    desc: "伊甸社會福利基金會的計畫申請審核，長期仰賴人工往返與紙本表單，資訊分散、進度難以追蹤。我接案協助將**紙本徵件審查改為線上**，以**第三方統籌角色**協調系統開發商與基金會窗口，與行政人員共創梳理流程，把會議紀錄與現場訪談轉譯成**兩份徵件流程泳道圖**，並定義**四種角色的欄位邏輯與權限**。過程中主導**三次介面迭代**——統一登入邏輯、整併預算欄位、為不同補助類型新增客製欄位；系統以 **Ragic** 為底層架構、**Figma** 為介面雛型，由工程師建置，建置後逐一驗證，後續**已正式上線**。",
+    tags: ["流程泳道圖", "Ragic 系統", "Figma Wireframe", "三次迭代設計"],
+    facts: [
+      ["Role", "流程統籌／介面規劃"],
+      ["Stack", "Ragic · Figma"],
+      ["Status", "已上線"],
+    ],
+    galleries: [
+      {
+        label: "實際交付文件 · 點擊放大", layout: "grid",
+        items: [
+          {"full": "images/eden-collection-flow.png", "caption": "伊甸整體收件流程圖", "alt": "伊甸整體收件流程圖"},
+          {"full": "images/eden-ragic-flow.png", "caption": "Ragic 使用者流程圖", "alt": "Ragic 使用者流程圖"},
+        ],
+      },
+    ],
+  },
+  {
     id: "zerozero",
     heroImg: "images/hero-zerozero.jpg", heroPos: "50% 50%",
-    code: "NO. ZEROZERO—04 · 2025–2026",
+    code: "NO. ZEROZERO—03 · 2025–2026",
     methods: ["interview","observe","journey"],
-    cardCode: "NO. ZEROZERO—04",
+    cardCode: "NO. ZEROZERO—03",
     cardName: "大豐環保科技\nzero zero 商城",
     badge: {"type": "live", "text": "LIVE · 上線營運中"},
     title: "大豐環保科技\nzero zero O2O商城",
@@ -1065,6 +1028,43 @@ const CASES = [
       ["Status", "上線中"],
     ],
     link: {"href": "https://shop.zerozero.com.tw", "text": "造訪 shop.zerozero.com.tw ↗"},
+  },
+  {
+    id: "dashuigou",
+    heroImg: "images/wanhua-after-3.jpg", heroPos: "50% 42%",
+    code: "NO. DASHUIGOU—04 · 2024",
+    methods: ["interview","observe","journey","tracking"],
+    cardCode: "NO. DASHUIGOU—04",
+    cardName: "大水溝\n二手屋場域改造",
+    title: "大水溝二手屋\n場域改造",
+    desc: "萬華大水溝二手屋，是我於台灣設計研究院推動循環經濟示範計畫中，數據最完整的一個場域案例。透過問卷調查、實地行為觀察與深度訪談，我精準定位出**「入口暗淡、指示不清」是核心流失痛點**，並據此主導**空間動線與陳列邏輯的重新設計**，產出一份可複製到其他二手服務空間的**設計指引文件**。改造後三個月的追蹤數據顯示：**顧客滿意度達 95%**，**新客佔比提升至 62%**，**月均到店人次由 900 人成長到 1,350 人**。",
+    tags: ["空間動線設計", "顧客旅程地圖", "設計指引文件", "前後數據追蹤"],
+    facts: [
+      ["Role", "場域改造規劃"],
+      ["Partner", "玩美文創"],
+      ["Status", "2024 完成 · 持續營運"],
+    ],
+    galleries: [
+      {
+        label: "改造前後實景 · 點擊放大", layout: "cols",
+        groups: [
+          { label: "改造前 BEFORE", items: [
+            {"full": "images/wanhua-before-1.jpg", "caption": "大水溝二手屋 · 改造前", "alt": "大水溝二手屋改造前"},
+            {"full": "images/wanhua-before-2.jpg", "caption": "大水溝二手屋 · 改造前", "alt": "大水溝二手屋改造前"},
+            {"full": "images/wanhua-before-3.jpg", "caption": "大水溝二手屋 · 改造前", "alt": "大水溝二手屋改造前"},
+            {"full": "images/wanhua-before-4.jpg", "caption": "大水溝二手屋 · 改造前", "alt": "大水溝二手屋改造前"},
+            {"full": "images/wanhua-before-5.jpg", "caption": "大水溝二手屋 · 改造前", "alt": "大水溝二手屋改造前"},
+          ] },
+          { label: "改造後 AFTER", items: [
+            {"full": "images/wanhua-after-1.jpg", "caption": "大水溝二手屋 · 改造後", "alt": "大水溝二手屋改造後"},
+            {"full": "images/wanhua-after-2.jpg", "caption": "大水溝二手屋 · 改造後", "alt": "大水溝二手屋改造後"},
+            {"full": "images/wanhua-after-3.jpg", "caption": "大水溝二手屋 · 改造後", "alt": "大水溝二手屋改造後"},
+            {"full": "images/wanhua-after-4.jpg", "caption": "大水溝二手屋 · 改造後", "alt": "大水溝二手屋改造後"},
+            {"full": "images/wanhua-after-5.jpg", "caption": "大水溝二手屋 · 改造後", "alt": "大水溝二手屋改造後"},
+          ] },
+        ],
+      },
+    ],
   },
   {
     id: "lightitup",
