@@ -218,7 +218,7 @@ svg{ display:block; max-width:100%; height:auto; }
 }
 .hero h1 .accent{ color:var(--ochre-bright); }
 
-.hero p.lede{
+.hero p.lede{ text-wrap:pretty; line-break:strict;
   font-family:var(--font-body);
   font-size:clamp(15px,1.6vw,17.5px);
   line-height:1.95;
@@ -726,7 +726,7 @@ html[data-theme="light"]{ --accent-ochre: var(--ochre); }
     <div>
       <div class="hero-eyebrow">SERVICE DESIGN / PROJECT MANAGEMENT</div>
       <h1>服務藍圖，<br>從人的故事<span class="accent">畫</span>起。</h1>
-      <p class="lede">潘昱霖，近三年的場域研究與服務設計經驗，曾任台灣設計研究院專案經理，把現場觀察與訪談整理成流程與系統規格。作品包含參與的慈濟鳳山工坊案（2026 金點設計獎年度最佳設計獎，整合設計類）、問卷 95% 受訪者滿意的二手空間改造，以及伊甸基金會的徵件流程數位化。目前找產品規劃或專案管理方向的工作。</p>
+      <p class="lede">潘昱霖，近三年的場域研究與服務設計經驗，曾任台灣設計研究院專案經理，把現場觀察與訪談整理成流程與系統規格。作品包含參與的慈濟鳳山工坊案（2026 金點設計獎年度最佳設計獎，整合設計類）、問卷 95% 受訪者滿意的二手空間改造，以及伊甸基金會的徵件流程數位化。目前找產品規劃或專案管理<span style="white-space:nowrap">方向的工作。</span></p>
       <div class="hero-stats">
         <div class="hero-stat"><div class="num"><span data-count="2" data-suffix="+">2+</span></div><div class="label">YEARS · 實戰經驗</div></div>
         <div class="hero-stat"><div class="num"><span data-count="5">5</span></div><div class="label">CASES · 精選案例</div></div>
@@ -1225,6 +1225,10 @@ const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
 navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
 navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+// Phones: browsers' built-in PDF viewers can hang on this file, so hand it to the phone's own PDF app instead
+if (window.matchMedia('(max-width: 760px), (pointer: coarse)').matches) {
+  document.querySelectorAll('a[href*="resume_2026.pdf"]').forEach(l => { l.setAttribute('download', 'Yuling_Pan_Resume.pdf'); l.removeAttribute('target'); });
+}
 
 // Scroll reveal
 const revealEls = document.querySelectorAll('.reveal');
