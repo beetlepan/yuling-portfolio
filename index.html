@@ -544,7 +544,14 @@ body.m-filter .sheet:not(.m-hit){ opacity:.28; }
 .contact-links a:hover{ border-color:var(--cyan); color:var(--cyan); }
 
 .foot-mark{ width:60px; height:60px; border-radius:50%; background:#9E00FF; display:grid; place-items:center; margin:0 var(--edge) 28px auto; max-width:none; }
-.foot-mark img{ width:38px; height:auto; transform:rotate(-6deg); }
+.foot-mark img{ width:38px; height:auto; transform:rotate(-6deg); transition:transform .35s cubic-bezier(.3,1.6,.5,1); }
+a.foot-mark{ position:relative; cursor:pointer; text-decoration:none; transition:transform .25s ease, box-shadow .25s ease; }
+a.foot-mark:hover, a.foot-mark:focus-visible{ transform:translateY(-4px); box-shadow:0 8px 24px rgba(158,0,255,.45); }
+a.foot-mark:hover img, a.foot-mark:focus-visible img{ transform:rotate(-24deg) translateY(-2px); }
+a.foot-mark:active{ transform:translateY(-1px) scale(.96); }
+a.foot-mark:focus-visible{ outline:2px solid #9E00FF; outline-offset:4px; }
+.foot-mark-tip{ position:absolute; bottom:calc(100% + 8px); left:50%; transform:translate(-50%,4px); font-family:var(--font-mono, "IBM Plex Mono", monospace); font-size:11px; letter-spacing:.08em; white-space:nowrap; color:#9E00FF; opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease; }
+a.foot-mark:hover .foot-mark-tip, a.foot-mark:focus-visible .foot-mark-tip{ opacity:1; transform:translate(-50%,0); }
 .titleblock-footer{
   border-top:1px solid var(--line-on-navy);
   padding:22px var(--edge) 26px;
@@ -719,7 +726,7 @@ html[data-theme="light"]{ --accent-ochre: var(--ochre); }
 </nav>
 
 <!-- ===================== HERO ===================== -->
-<header class="hero grid-navy">
+<header class="hero grid-navy" id="top">
   <div class="hero-ruler"></div>
   <div class="hero-ruler right"></div>
   <div class="hero-inner">
@@ -798,7 +805,7 @@ html[data-theme="light"]{ --accent-ochre: var(--ochre); }
       <a href="https://www.linkedin.com/in/ulinggggg/" target="_blank" rel="noopener">↗ LinkedIn</a>
     </div>
   </div>
-  <div class="foot-mark" aria-hidden="true"><img src="images/beetle.png" alt=""></div>
+  <a href="#top" class="foot-mark" aria-label="回到頁首" title="回到頁首"><img src="images/beetle.png" alt=""><span class="foot-mark-tip">TOP ↑</span></a>
   <div class="titleblock-footer">
     <span>YULING PAN — PORTFOLIO</span>
     <span>SHEET 01 OF 01</span>
@@ -868,7 +875,7 @@ html[data-theme="light"]{ --accent-ochre: var(--ochre); }
           <text x="30" y="198" font-family="IBM Plex Mono" font-size="10.5" opacity="0.5">首週 20+ 媒體報導 · IG Reels 觀看逾 8 萬次</text>
           <line x1="270" y1="30" x2="270" y2="185" stroke="currentColor" stroke-width="1" stroke-dasharray="2 6" opacity="0.45"/>
           <circle cx="375" cy="100" r="58" fill="none" stroke="currentColor" stroke-width="1.5"/>
-          <text x="375" y="84" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="12.5">鳳山工坊（南）</text>
+          <text x="379" y="84" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="12.5">鳳山工坊（南）</text>
           <text x="375" y="104" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk" font-size="13" font-weight="700">金點設計獎</text>
           <text x="375" y="121" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11" opacity="0.7">年度最佳設計獎</text>
           <text x="375" y="178" text-anchor="middle" font-family="IBM Plex Mono" font-size="11.5" opacity="0.6">從零規劃 · 三個子空間</text>
