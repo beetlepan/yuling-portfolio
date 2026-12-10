@@ -73,6 +73,8 @@ svg{ display:block; max-width:100%; height:auto; }
 :where(html[data-theme="light"]) .sheet .eyebrow{ color:var(--ochre); }
 .reveal{ opacity:0; transform:translateY(28px); transition:opacity 0.8s ease, transform 0.8s ease; }
 .reveal.is-visible{ opacity:1; transform:translateY(0); }
+.no-orphan{ white-space:nowrap; }
+.about-body p, .sheet-desc, .footer p.lede, .eden-note, .eden-meta-desc{ text-wrap:pretty; line-break:strict; }
 
 /* Blueprint dot-grid texture, dark sections */
 .grid-navy{
@@ -179,7 +181,7 @@ svg{ display:block; max-width:100%; height:auto; }
   color:var(--paper-warm);
   position:relative;
   display:flex; flex-direction:column; justify-content:center;
-  padding:120px var(--edge) 64px;
+  padding:120px 0 64px;
 }
 .hero-ruler{
   position:absolute; top:0; bottom:0; left:20px; width:1px;
@@ -196,6 +198,7 @@ svg{ display:block; max-width:100%; height:auto; }
   align-items:center;
   max-width:1280px;
   margin:0 auto;
+  padding:0 var(--edge);
   width:100%;
 }
 @media (max-width:940px){
@@ -203,48 +206,58 @@ svg{ display:block; max-width:100%; height:auto; }
 }
 
 .hero-eyebrow{
-  font-family:var(--font-mono); font-size:13px; letter-spacing:0.2em;
-  color:var(--cyan); text-transform:uppercase; margin-bottom:22px;
+  font-family:var(--font-mono); font-size:clamp(10px, 0.86vw, 11.5px); letter-spacing:0.1em;
+  color:var(--cyan); text-transform:uppercase; margin-bottom:20px;
   display:flex; align-items:center; gap:10px;
+  white-space:nowrap;
 }
-.hero-eyebrow::before{ content:''; width:24px; height:1px; background:var(--cyan); }
-@media (max-width:560px){ .hero-eyebrow{ font-size:10.5px; letter-spacing:0.1em; gap:10px; } }
+.hero-eyebrow::before{ content:''; width:20px; height:1px; background:var(--cyan); flex-shrink:0; }
+@media (max-width:640px){ .hero-eyebrow{ white-space:normal; line-height:1.5; font-size:10.5px; letter-spacing:0.08em; } }
 
 .hero h1{
-  font-size:clamp(34px, 5.4vw, 62px);
+  font-size:clamp(24px, 3vw, 42px);
+  line-height:1.25;
   letter-spacing:-0.01em;
   color:#fff;
-  margin-bottom:26px;
+  margin-bottom:22px;
 }
 .hero h1 .accent{ color:var(--ochre-bright); }
 
 .hero p.lede{ text-wrap:pretty; line-break:strict;
   font-family:var(--font-body);
-  font-size:clamp(15px,1.6vw,17.5px);
-  line-height:1.95;
+  font-size:clamp(14.5px, 1.25vw, 16px);
+  line-height:1.9;
   color:rgba(247,247,248,0.82);
-  max-width:52ch;
-  margin-bottom:36px;
+  max-width:58ch;
+  margin-bottom:30px;
   text-align:justify;
 }
 
 .hero-stats{
-  display:flex; flex-wrap:wrap; gap:0;
+  display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px 20px;
   border-top:1px solid var(--line-on-navy);
+  padding-top:18px;
 }
 .hero-stat{
-  padding:16px 26px 0 0;
-  margin-right:26px;
-  min-width:110px;
+  padding:0;
+  min-width:0;
 }
 .hero-stat .num{
   font-family:var(--font-display); font-weight:700;
-  font-size:26px; color:var(--paper-warm);
+  font-size:clamp(17px, 1.55vw, 22px); line-height:1.25;
+  color:var(--ochre-bright);
+  white-space:nowrap;
 }
-.hero-stat .num span{ color:var(--ochre-bright); }
+.hero-stat .num .sep{ color:rgba(247,247,248,0.42); font-weight:500; }
 .hero-stat .label{
-  font-family:var(--font-mono); font-size:11px; letter-spacing:0.06em;
-  color:rgba(247,247,248,0.55); margin-top:4px;
+  font-family:var(--font-mono); font-size:11px; letter-spacing:0.04em; line-height:1.5;
+  color:rgba(247,247,248,0.62); margin-top:6px;
+}
+@media (max-width:640px){
+  .hero-stats{ grid-template-columns:1fr; gap:14px; }
+  .hero-stat{ padding-bottom:14px; border-bottom:1px dashed var(--line-on-navy); }
+  .hero-stat:last-child{ padding-bottom:0; border-bottom:none; }
+  .hero-stat .num{ font-size:21px; }
 }
 
 /* ===================== HERO VIEWER (framed photo + numbered tabs) ===================== */
@@ -361,7 +374,7 @@ html[data-theme="light"] .hv-tab b{ color:var(--ochre); }
 .about-title{ margin-bottom:32px; }
 .about-title h2{
   font-family:var(--font-display); font-weight:700;
-  font-size:clamp(26px, 3.4vw, 38px);
+  font-size:clamp(24px, 2.8vw, 34px); line-height:1.28;
   margin-top:14px; color:var(--paper-warm);
 }
 .about-body p{ font-size:16px; color:rgba(247,247,248,0.8); max-width:56ch; margin-bottom:18px; text-align:justify; }
@@ -396,6 +409,8 @@ html[data-theme="light"] .hv-tab b{ color:var(--ochre); }
 
 .legend-list li{ padding:0; }
 .lg-btn{ display:flex; align-items:center; gap:12px; width:calc(100% + 16px); padding:9px 8px; margin:0 -8px; text-align:left; color:inherit; font:inherit; letter-spacing:inherit; border-radius:2px; transition:background .2s, color .2s; }
+.lg-text{ display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; line-height:1.5; min-width:0; }
+.lg-en{ font-size:11.5px; opacity:0.58; }
 .lg-btn:hover{ background:rgba(158,0,255,.12); }
 .lg-btn:focus-visible{ outline:2px solid var(--ochre-bright); outline-offset:1px; }
 .lg-btn[aria-pressed="true"]{ background:rgba(158,0,255,.22); color:var(--ochre-bright); }
@@ -528,22 +543,108 @@ body.m-filter .sheet:not(.m-hit){ opacity:.28; }
 /* ===================== FOOTER ===================== */
 .footer{
   color:var(--paper-warm);
-  padding:120px var(--edge) 0;
+  padding:112px 0 0;
+  border-top:1px solid var(--line-on-navy);
 }
-.footer-inner{ max-width:900px; margin:0 auto; text-align:left; }
-.footer h2{ font-size:clamp(30px,5vw,54px); margin:18px 0 26px; }
-.footer p.lede{ font-family:var(--font-body); font-size:16px; color:rgba(247,247,248,0.78); max-width:56ch; margin-bottom:44px; text-align:justify; }
+.footer-inner{
+  max-width:1280px; margin:0 auto; padding:0 var(--edge);
+  display:grid; grid-template-columns:0.95fr 1.05fr; gap:56px; align-items:start;
+  text-align:left;
+}
+@media (max-width:860px){
+  .footer-inner{ grid-template-columns:1fr; gap:40px; }
+}
+.footer h2{ font-size:clamp(30px, 4.2vw, 48px); line-height:1.18; margin:16px 0 22px; }
+.footer p.lede{ font-family:var(--font-body); font-size:15.5px; color:rgba(247,247,248,0.78); max-width:48ch; margin-bottom:28px; text-align:justify; }
 
-.contact-links{ display:flex; flex-wrap:wrap; gap:16px 40px; margin-bottom:80px; }
+.footer-cta{ display:flex; flex-wrap:wrap; gap:12px; margin-bottom:32px; }
+.cta-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  font-family:var(--font-mono); font-size:13px; letter-spacing:0.06em;
+  padding:11px 20px; border-radius:4px;
+  transition:transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.cta-primary{
+  background:#9E00FF; color:#fff; border:1px solid #9E00FF; font-weight:500;
+}
+.cta-primary:hover, .cta-primary:focus-visible{
+  transform:translateY(-2px); box-shadow:0 8px 22px rgba(158,0,255,0.38);
+}
+.cta-secondary{
+  border:1px solid var(--line-on-navy); color:var(--paper-warm); background:transparent;
+}
+.cta-secondary:hover, .cta-secondary:focus-visible{
+  border-color:var(--ochre-bright); color:var(--ochre-bright); background:rgba(158,0,255,0.10);
+}
+.cta-secondary.is-copied{
+  border-color:var(--ochre-bright); color:var(--ochre-bright); background:rgba(158,0,255,0.16);
+}
+.cta-btn:focus-visible{ outline:2px solid var(--ochre-bright); outline-offset:2px; }
+
+.contact-links{ display:flex; flex-wrap:wrap; gap:14px 28px; margin-bottom:0; }
 .contact-links a{
-  font-family:var(--font-mono); font-size:14px; letter-spacing:0.02em;
-  padding-bottom:6px; border-bottom:1px solid var(--line-on-navy);
+  font-family:var(--font-mono); font-size:13.5px; letter-spacing:0.02em;
+  padding-bottom:5px; border-bottom:1px solid var(--line-on-navy);
   display:inline-flex; align-items:center; gap:8px;
   transition:border-color 0.25s ease, color 0.25s ease;
 }
 .contact-links a:hover{ border-color:var(--cyan); color:var(--cyan); }
 
-.foot-mark{ width:60px; height:60px; border-radius:50%; background:#9E00FF; display:grid; place-items:center; margin:0 var(--edge) 28px auto; max-width:none; }
+.spec-box{
+  border:1px solid var(--line-on-navy);
+  padding:24px 28px;
+}
+.spec-title{
+  font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.12em;
+  text-transform:uppercase; color:var(--ochre-bright); margin-bottom:14px;
+  display:flex; justify-content:space-between; border-bottom:1px dashed var(--line-on-navy); padding-bottom:12px;
+}
+.spec-row{
+  display:grid; grid-template-columns:88px 1fr; gap:14px;
+  padding:11px 0; border-bottom:1px solid var(--line-on-navy);
+  font-size:13.5px; line-height:1.65;
+}
+.spec-row:last-child{ border-bottom:none; padding-bottom:0; }
+.spec-k{
+  font-family:var(--font-mono); font-size:11px; letter-spacing:0.1em;
+  text-transform:uppercase; color:var(--ochre-bright); padding-top:2px;
+}
+.spec-v{ color:rgba(247,247,248,0.88); min-width:0; }
+.spec-tools{ display:flex; flex-direction:column; gap:10px; }
+.spec-tool-group{ display:flex; flex-direction:column; gap:2px; }
+.spec-tool-cat{
+  font-family:var(--font-mono); font-size:11.5px; font-weight:500; letter-spacing:0.03em;
+  color:var(--paper-warm);
+}
+.spec-tools-val{
+  font-size:13px; line-height:1.65; color:rgba(247,247,248,0.72);
+  text-wrap:pretty; line-break:strict;
+}
+@media (max-width:560px){
+  .spec-box{ padding:20px; }
+  .spec-row{ grid-template-columns:1fr; gap:4px; }
+}
+
+.footer-bar{
+  max-width:1280px; margin:56px auto 24px; padding:0 var(--edge);
+  display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
+}
+.footer-index{
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px;
+  font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.05em;
+}
+.footer-index-label{
+  opacity:0.45; letter-spacing:0.12em; text-transform:uppercase; margin-right:4px;
+}
+.footer-index a{
+  color:rgba(247,247,248,0.68);
+  padding-bottom:2px; border-bottom:1px solid transparent;
+  transition:color 0.2s ease, border-color 0.2s ease;
+}
+.footer-index a:hover{ color:var(--ochre-bright); border-bottom-color:var(--ochre-bright); }
+.footer-index a b{ color:var(--ochre-bright); font-weight:500; margin-right:4px; }
+
+.foot-mark{ width:60px; height:60px; border-radius:50%; background:#9E00FF; display:grid; place-items:center; margin:0; max-width:none; flex-shrink:0; }
 .foot-mark img{ width:38px; height:auto; transform:rotate(-6deg); transition:transform .35s cubic-bezier(.3,1.6,.5,1); }
 a.foot-mark{ position:relative; cursor:pointer; text-decoration:none; transition:transform .25s ease, box-shadow .25s ease; }
 a.foot-mark:hover, a.foot-mark:focus-visible{ transform:translateY(-4px); box-shadow:0 8px 24px rgba(158,0,255,.45); }
@@ -674,10 +775,12 @@ html[data-theme="light"]{ --accent-ochre: var(--ochre); }
   :where(html[data-theme="light"]) .hero h1{ color:var(--navy); }
   :where(html[data-theme="light"]) .hero h1 .accent{ color:var(--ochre); }
   :where(html[data-theme="light"]) .hero p.lede{ color:var(--ink-soft); }
+  :where(html[data-theme="light"]) .hero .hl{ color:var(--ochre); }
   :where(html[data-theme="light"]) .hero-stats{ border-top:1px solid var(--line-on-paper); }
-  :where(html[data-theme="light"]) .hero-stat .num{ color:var(--navy); }
-  :where(html[data-theme="light"]) .hero-stat .num span{ color:var(--ochre); }
-  :where(html[data-theme="light"]) .hero-stat .label{ color:rgba(20,20,22,0.55); }
+  :where(html[data-theme="light"]) .hero-stat{ border-bottom-color:var(--line-on-paper); }
+  :where(html[data-theme="light"]) .hero-stat .num{ color:var(--ochre); }
+  :where(html[data-theme="light"]) .hero-stat .num .sep{ color:rgba(20,20,22,0.35); }
+  :where(html[data-theme="light"]) .hero-stat .label{ color:rgba(20,20,22,0.62); }
   :where(html[data-theme="light"]) .about{ color:var(--ink); }
   :where(html[data-theme="light"]) .about-title h2{ color:var(--ink); }
   :where(html[data-theme="light"]) .about-body p{ color:var(--ink-soft); }
@@ -691,11 +794,26 @@ html[data-theme="light"]{ --accent-ochre: var(--ochre); }
   :where(html[data-theme="light"]) .credentials .row .tag{ color:var(--ochre); }
   :where(html[data-theme="light"]) .work-transition{ background:linear-gradient(to bottom, var(--paper), var(--paper-warm)); }
   :where(html[data-theme="light"]) .sheet .sheet-visual{ color:var(--navy); }
-  :where(html[data-theme="light"]) .footer{ color:var(--ink); }
+  :where(html[data-theme="light"]) .footer{ color:var(--ink); border-top-color:var(--line-on-paper); }
   :where(html[data-theme="light"]) .footer .eyebrow{ color:var(--ochre); }
   :where(html[data-theme="light"]) .footer p.lede{ color:var(--ink-soft); }
+  :where(html[data-theme="light"]) .footer .cta-secondary{ border-color:var(--line-on-paper); color:var(--ink); }
+  :where(html[data-theme="light"]) .footer .cta-secondary:hover,
+  :where(html[data-theme="light"]) .footer .cta-secondary:focus-visible,
+  :where(html[data-theme="light"]) .footer .cta-secondary.is-copied{ border-color:var(--ochre); color:var(--ochre); background:rgba(138,0,224,0.08); }
+  :where(html[data-theme="light"]) .footer .cta-btn:focus-visible{ outline-color:var(--ochre); }
   :where(html[data-theme="light"]) .footer .contact-links a{ border-bottom-color:var(--line-on-paper); }
   :where(html[data-theme="light"]) .footer .contact-links a:hover{ border-color:var(--ochre); color:var(--ochre); }
+  :where(html[data-theme="light"]) .footer .spec-box{ border-color:var(--line-on-paper); }
+  :where(html[data-theme="light"]) .footer .spec-title{ color:var(--ochre); border-bottom-color:var(--line-on-paper); }
+  :where(html[data-theme="light"]) .footer .spec-row{ border-bottom-color:var(--line-on-paper); }
+  :where(html[data-theme="light"]) .footer .spec-k{ color:var(--ochre); }
+  :where(html[data-theme="light"]) .footer .spec-v{ color:var(--ink); }
+  :where(html[data-theme="light"]) .footer .spec-tool-cat{ color:var(--ink); }
+  :where(html[data-theme="light"]) .footer .spec-tools-val{ color:var(--ink-soft); }
+  :where(html[data-theme="light"]) .footer .footer-index a{ color:var(--ink-soft); }
+  :where(html[data-theme="light"]) .footer .footer-index a b{ color:var(--ochre); }
+  :where(html[data-theme="light"]) .footer .footer-index a:hover{ color:var(--ochre); border-bottom-color:var(--ochre); }
   :where(html[data-theme="light"]) .footer .titleblock-footer{ border-top-color:var(--line-on-paper); color:rgba(20,20,22,0.42); }
 
   /* light: section backgrounds (class names are theme-neutral: navy -> stone, navy-deep -> paper) */
@@ -709,6 +827,146 @@ html[data-theme="light"]{ --accent-ochre: var(--ochre); }
   :where(html[data-theme="light"]) .nav-links button.theme-toggle-link:hover{ color:var(--ink); }
   :where(html[data-theme="light"]) .work-intro .eyebrow{ color:var(--ochre); }
   :where(html[data-theme="light"]) .work-intro h2{ color:var(--ink); }
+
+/* ===================== EDEN 4-PAGE DELIVERABLE SWITCHER ===================== */
+.eden-deck.doc-gallery{ margin-top:0; }
+.eden-head{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  margin-bottom:12px;
+}
+.eden-head .doc-gallery-label{ margin-bottom:0; }
+.eden-nav{
+  display:inline-flex; align-items:center; gap:6px;
+  font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.08em;
+  flex-shrink:0;
+}
+.eden-nav-btn{
+  width:26px; height:26px;
+  display:inline-flex; align-items:center; justify-content:center;
+  border:1px solid var(--line-on-navy); border-radius:3px;
+  font-size:16px; line-height:1; color:var(--paper-warm);
+  transition:border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.eden-nav-btn:hover, .eden-nav-btn:focus-visible{
+  border-color:var(--ochre-bright); color:var(--ochre-bright);
+  background:rgba(158,0,255,0.12);
+}
+.eden-nav-btn:focus-visible{ outline:2px solid var(--ochre-bright); outline-offset:1px; }
+.eden-page-num{
+  min-width:52px; text-align:center; opacity:0.75;
+  font-variant-numeric:tabular-nums;
+}
+.eden-tabs{
+  display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px;
+  margin-bottom:16px;
+}
+.eden-tab{
+  font-family:var(--font-mono); font-size:11px; letter-spacing:0.03em;
+  padding:7px 8px; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  border:1px solid var(--line-on-navy); border-radius:3px;
+  color:rgba(247,247,248,0.68); background:transparent;
+  transition:border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.eden-tab:hover{ border-color:var(--cyan); color:var(--paper-warm); }
+.eden-tab:focus-visible{ outline:2px solid var(--ochre-bright); outline-offset:1px; }
+.eden-tab.is-active{
+  border-color:var(--ochre-bright);
+  background:rgba(158,0,255,0.18);
+  color:var(--paper-warm);
+  font-weight:500;
+}
+.eden-stage{ min-height:420px; }
+.eden-panel[hidden]{ display:none; }
+.eden-panel.is-active{ animation:eden-fade 0.28s ease; }
+@keyframes eden-fade{ from{ opacity:0; transform:translateY(4px); } to{ opacity:1; transform:none; } }
+.eden-note{
+  margin-top:12px; padding-top:10px;
+  border-top:1px dashed var(--line-on-navy);
+  font-size:12.5px; line-height:1.7;
+  color:rgba(247,247,248,0.62);
+}
+.thumb-btn.eden-shot-btn{
+  border-radius:6px;
+  border:1px solid var(--line-on-navy);
+  box-shadow:0 10px 26px rgba(0,0,0,0.34);
+  background:rgba(255,255,255,0.03);
+  min-height:200px;
+  display:flex; align-items:center; justify-content:center;
+}
+.thumb-btn.eden-shot-btn img{
+  width:100%; height:auto; object-fit:contain;
+  filter:brightness(0.95);
+  transition:transform 0.45s ease, filter 0.25s ease;
+  color:var(--cyan); font-family:var(--font-mono); font-size:12px; line-height:1.7; text-align:center;
+}
+.thumb-btn.eden-shot-btn:hover img{
+  transform:scale(1.02);
+  filter:brightness(1);
+}
+.eden-meta{
+  margin-top:14px; padding-top:14px;
+  border-top:1px dashed var(--line-on-navy);
+}
+.eden-meta-title{
+  font-family:var(--font-mono); font-size:13px; font-weight:500;
+  letter-spacing:0.03em; color:var(--paper-warm);
+  margin-bottom:8px; line-height:1.5;
+}
+.eden-meta-desc{
+  font-size:13.5px; line-height:1.8;
+  color:rgba(247,247,248,0.78);
+  text-align:justify;
+  margin-bottom:12px;
+}
+.eden-meta-tags{
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+  font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.04em;
+}
+.eden-meta-tag{
+  display:inline-flex; align-items:center;
+  padding:4px 10px;
+  border:1px solid rgba(184,77,255,0.65);
+  border-radius:4px;
+  background:rgba(158,0,255,0.14);
+  color:var(--paper-warm);
+  font-weight:500;
+  line-height:1.4;
+}
+
+:where(html[data-theme="light"]) .eden-nav-btn{ border-color:var(--line-on-paper); color:var(--ink); }
+:where(html[data-theme="light"]) .eden-nav-btn:hover,
+:where(html[data-theme="light"]) .eden-nav-btn:focus-visible{ border-color:var(--ochre); color:var(--ochre); background:rgba(138,0,224,0.08); }
+:where(html[data-theme="light"]) .eden-nav-btn:focus-visible,
+:where(html[data-theme="light"]) .eden-tab:focus-visible{ outline-color:var(--ochre); }
+:where(html[data-theme="light"]) .eden-tab{ border-color:var(--line-on-paper); color:var(--ink-soft); }
+:where(html[data-theme="light"]) .eden-tab:hover{ border-color:var(--ink); color:var(--ink); }
+:where(html[data-theme="light"]) .eden-tab.is-active{ border-color:var(--ochre); background:rgba(138,0,224,0.10); color:var(--ochre); }
+:where(html[data-theme="light"]) .eden-note{ border-top-color:var(--line-on-paper); color:var(--ink-soft); }
+:where(html[data-theme="light"]) .thumb-btn.eden-shot-btn{
+  border-color:var(--line-on-paper);
+  box-shadow:0 6px 18px rgba(20,20,22,0.10);
+  background:rgba(20,20,22,0.03);
+}
+:where(html[data-theme="light"]) .thumb-btn.eden-shot-btn img{ filter:none; color:var(--ink-soft); }
+:where(html[data-theme="light"]) .eden-meta{ border-top-color:var(--line-on-paper); }
+:where(html[data-theme="light"]) .eden-meta-title{ color:var(--ink); }
+:where(html[data-theme="light"]) .eden-meta-desc{ color:var(--ink-soft); }
+:where(html[data-theme="light"]) .eden-meta-tag{
+  border-color:rgba(138,0,224,0.45);
+  background:rgba(138,0,224,0.08);
+  color:var(--ochre);
+}
+
+@media (min-width:941px) and (max-width:1120px){
+  .eden-tabs{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width:760px){
+  .eden-stage{ min-height:auto; }
+}
+@media (max-width:560px){
+  .eden-tabs{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .eden-head{ flex-wrap:wrap; }
+}
 </style>
 </head>
 <body>
@@ -731,13 +989,13 @@ html[data-theme="light"]{ --accent-ochre: var(--ochre); }
   <div class="hero-ruler right"></div>
   <div class="hero-inner">
     <div>
-      <div class="hero-eyebrow">SERVICE DESIGN / PROJECT MANAGEMENT</div>
-      <h1>服務藍圖，<br>從人的故事<span class="accent">畫</span>起。</h1>
-      <p class="lede">潘昱霖，曾任台灣設計研究院專案經理，約三年專案管理與服務設計經驗，每年同時推動 3–4 件政府與企業專案。作品包含負責空間規劃的慈濟鳳山工坊（金點設計獎年度最佳設計獎）、月人流成長約 33% 的二手據點改造，以及伊甸基金會的徵件流程數位化。目前找專案管理、系統導入或數位轉型<span style="white-space:nowrap">方向的工作。</span></p>
+      <div class="hero-eyebrow">PROJECT MANAGEMENT / DIGITAL TRANSFORMATION / SERVICE DESIGN</div>
+      <h1>用服務設計梳理流程，<br>交付<span class="accent">可驗收</span>的數位與<span class="no-orphan">營運成果。</span></h1>
+      <p class="lede">潘昱霖，具備 <span class="hl">3 年</span>跨領域專案管理、服務設計與數位轉型經驗，曾任台灣設計研究院專案經理。擅長從現場需求診斷出發，將複雜作業收斂為工程與營運團隊可執行的<span class="hl">系統規格與流程</span>，落地涵蓋政府場域改造、非營利徵件系統上線與企業 O2O 平台規劃。目前尋找專案管理、系統導入或數位轉型<span class="no-orphan">方向的工作。</span></p>
       <div class="hero-stats">
-        <div class="hero-stat"><div class="num"><span data-count="3">3</span></div><div class="label">YEARS · 實戰經驗</div></div>
-        <div class="hero-stat"><div class="num"><span data-count="5">5</span></div><div class="label">CASES · 精選案例</div></div>
-        <div class="hero-stat"><div class="num"><span data-count="2">2</span></div><div class="label">PAPERS · 國際發表</div></div>
+        <div class="hero-stat"><div class="num">+<span data-count="46" data-suffix="%">46%</span><span class="sep"> / </span>+<span data-count="19" data-suffix="%">19%</span></div><div class="label">據點改造 · 月人流與營業額成長</div></div>
+        <div class="hero-stat"><div class="num"><span data-count="2">2</span> 個月<span class="sep"> · </span><span data-count="270" data-suffix="+">270+</span></div><div class="label">系統上線 · 支撐年度申請單位</div></div>
+        <div class="hero-stat"><div class="num">2026 金點獎</div><div class="label">年度最佳設計獎 · 整合設計類</div></div>
       </div>
     </div>
     <div class="hv" id="heroView"></div>
@@ -751,23 +1009,23 @@ html[data-theme="light"]{ --accent-ochre: var(--ochre); }
     <div class="about-left reveal">
       <div class="about-title">
         <span class="eyebrow">01 — About　關於我</span>
-        <h2>研究方法，是我畫圖的鉛筆。</h2>
+        <h2>從需求診斷到系統驗收，<br>讓每個改動都有<span class="no-orphan">數據可循。</span></h2>
       </div>
       <div class="about-body">
-      <p>從<span class="hl">使用者訪談</span>與<span class="hl">行為觀察</span>出發，釐清系統裡每一個角色實際的動線與痛點；再透過<span class="hl">服務藍圖</span>與<span class="hl">顧客旅程地圖</span>，把散落的洞察收斂成可以被開發、被驗收的規格；最後用<span class="hl">前後數據追蹤</span>，檢驗這些改動是否真的讓使用體驗變得更好一點。這是我在台灣設計研究院一年八個月間，持續打磨的一套工作方法，也是這份作品集裡五個案例共同的底稿。</p>
-      <p>碩士畢業於國立臺北商業大學創意設計與經營研究所，大學就讀銘傳大學資訊傳播工程學系。近幾年研究落在<span class="hl">二手市場經濟</span>、<span class="hl">循環經濟政策</span>與<span class="hl">公共服務設計</span>，並將這個視角延伸到<span class="hl">兩篇國際學術發表</span>。</p>
+      <p>從<span class="hl">需求分析與流程診斷</span>出發，釐清跨角色實際的作業痛點；再透過<span class="hl">服務設計與系統規格定義</span>，把散落的現場洞察收斂成工程與營運團隊都能執行的交付標準；最後以<span class="hl">情境驗收（UAT）與前後數據追蹤</span>，驗證改動是否真正帶來可量化的效率與成長。這套跨越三年的實務方法，是這份作品集裡五個案例共同的底稿。</p>
+      <p>具備<span class="hl">資訊傳播工程學士</span>與<span class="hl">設計碩士（MDes）</span>的雙重背景，讓我能同時站在使用者、商業目標與技術實作的交會點推動專案——從政府大型場域改造到企業系統數位化，並將系統設計思維延伸至兩篇國際學術發表。</p>
       </div>
     </div>
     <div class="reveal">
       <div class="legend-box">
         <div class="legend-title"><span>LEGEND</span><span>核心方法論</span></div>
         <ul class="legend-list" id="legendList">
-          <li><button type="button" class="lg-btn" data-m="interview" aria-pressed="false"><span class="mark dot"></span>使用者訪談 User Interview</button></li>
-          <li><button type="button" class="lg-btn" data-m="observe" aria-pressed="false"><span class="mark"></span>行為觀察 Behavioral Observation</button></li>
-          <li><button type="button" class="lg-btn" data-m="blueprint" aria-pressed="false"><span class="mark dot"></span>服務藍圖 Service Blueprint</button></li>
-          <li><button type="button" class="lg-btn" data-m="journey" aria-pressed="false"><span class="mark"></span>顧客旅程地圖 Customer Journey Map</button></li>
-          <li><button type="button" class="lg-btn" data-m="flow" aria-pressed="false"><span class="mark"></span>流程圖與規格定義 Flow &amp; Spec</button></li>
-          <li><button type="button" class="lg-btn" data-m="tracking" aria-pressed="false"><span class="mark tri"></span>前後數據追蹤 Before/After Tracking</button></li>
+          <li><button type="button" class="lg-btn" data-m="diagnosis" aria-pressed="false"><span class="mark dot"></span><span class="lg-text"><span>需求分析與流程診斷</span><span class="lg-en">Requirement &amp; Diagnosis</span></span></button></li>
+          <li><button type="button" class="lg-btn" data-m="spec" aria-pressed="false"><span class="mark"></span><span class="lg-text"><span>系統規格與架構定義</span><span class="lg-en">System Spec &amp; IA</span></span></button></li>
+          <li><button type="button" class="lg-btn" data-m="uat" aria-pressed="false"><span class="mark dot"></span><span class="lg-text"><span>數位導入與系統驗證</span><span class="lg-en">Implementation &amp; UAT</span></span></button></li>
+          <li><button type="button" class="lg-btn" data-m="research" aria-pressed="false"><span class="mark"></span><span class="lg-text"><span>使用者研究與流程優化</span><span class="lg-en">User Research &amp; Optimization</span></span></button></li>
+          <li><button type="button" class="lg-btn" data-m="stakeholder" aria-pressed="false"><span class="mark"></span><span class="lg-text"><span>跨部門利害關係人協作</span><span class="lg-en">Stakeholder Alignment</span></span></button></li>
+          <li><button type="button" class="lg-btn" data-m="tracking" aria-pressed="false"><span class="mark tri"></span><span class="lg-text"><span>專案管理與成效追蹤</span><span class="lg-en">PM &amp; Impact Tracking</span></span></button></li>
         </ul>
         <div class="lg-result" id="lgResult" aria-live="polite"></div>
       </div>
@@ -795,17 +1053,65 @@ html[data-theme="light"]{ --accent-ochre: var(--ochre); }
 
 <!-- ===================== FOOTER / CONTACT ===================== -->
 <footer id="contact" class="footer grid-navy">
-  <div class="footer-inner reveal">
-    <span class="eyebrow">03 — Contact　聯絡</span>
-    <h2>想聊聊<br>下一個案子嗎？</h2>
-    <p class="lede">目前正在尋找 專案經理（數位轉型、系統導入、服務設計方向） 的下一個機會，歡迎透過以下方式與我聯繫。</p>
-    <div class="contact-links">
-      <a href="mailto:yulinpan0118@gmail.com">✉ yulinpan0118@gmail.com</a>
-      <a href="tel:+886937936576">☎ 0937-936-576</a>
-      <a href="https://www.linkedin.com/in/ulinggggg/" target="_blank" rel="noopener">↗ LinkedIn</a>
+  <div class="footer-inner">
+    <div class="footer-left reveal">
+      <span class="eyebrow">03 — Contact　聯絡</span>
+      <h2>想聊聊<br>下一個案子嗎？</h2>
+      <p class="lede">目前正在尋找專案經理（數位轉型、系統導入、服務設計方向）的下一個機會，歡迎下載完整履歷或透過以下方式與我聯繫。</p>
+      <div class="footer-cta">
+        <a href="resume_2026.pdf?v=20261204" target="_blank" rel="noopener" class="cta-btn cta-primary">查看完整履歷 PDF ↗</a>
+        <button type="button" class="cta-btn cta-secondary" id="copyEmailBtn" data-email="yulinpan0118@gmail.com">複製 Email</button>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:yulinpan0118@gmail.com">✉ yulinpan0118@gmail.com</a>
+        <a href="tel:+886937936576">☎ 0937-936-576</a>
+        <a href="https://www.linkedin.com/in/ulinggggg/" target="_blank" rel="noopener">↗ LinkedIn</a>
+      </div>
+    </div>
+    <div class="spec-box reveal">
+      <div class="spec-title"><span>PROFILE SPEC</span><span>求職與工具規格</span></div>
+      <div class="spec-row">
+        <span class="spec-k">ROLE</span>
+        <span class="spec-v">專案經理（數位轉型／系統導入／服務設計）</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-k">LOCATION</span>
+        <span class="spec-v">台北 · 新竹 · 遠端皆可（Taipei / Hsinchu / Remote）</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-k">TOOLS</span>
+        <div class="spec-v spec-tools">
+          <div class="spec-tool-group">
+            <span class="spec-tool-cat">專案管理與協作</span>
+            <span class="spec-tools-val">Miro、Notion、Microsoft Office 365</span>
+          </div>
+          <div class="spec-tool-group">
+            <span class="spec-tool-cat">數位系統與平台</span>
+            <span class="spec-tools-val">Ragic</span>
+          </div>
+          <div class="spec-tool-group">
+            <span class="spec-tool-cat">AI 輔助開發</span>
+            <span class="spec-tools-val">Claude、Google AI Studio；網站及 App 功能實作、程式調整、除錯與部署</span>
+          </div>
+          <div class="spec-tool-group">
+            <span class="spec-tool-cat">UI/UX 與視覺設計</span>
+            <span class="spec-tools-val">Figma、Adobe Photoshop、Adobe Illustrator、Adobe InDesign</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-  <a href="#top" class="foot-mark" aria-label="回到頁首" title="回到頁首"><img src="images/beetle.png" alt=""><span class="foot-mark-tip">TOP ↑</span></a>
+  <div class="footer-bar reveal">
+    <nav class="footer-index" aria-label="案例快速索引">
+      <span class="footer-index-label">INDEX</span>
+      <a href="#case-tzuchi"><b>01</b>慈濟雙據點</a>
+      <a href="#case-eden"><b>02</b>伊甸徵件系統</a>
+      <a href="#case-zerozero"><b>03</b>大豐 zero zero</a>
+      <a href="#case-dashuigou"><b>04</b>大水溝二手屋</a>
+      <a href="#case-lightitup"><b>05</b>光的再造</a>
+    </nav>
+    <a href="#top" class="foot-mark" aria-label="回到頁首" title="回到頁首"><img src="images/beetle.png" alt=""><span class="foot-mark-tip">TOP ↑</span></a>
+  </div>
   <div class="titleblock-footer">
     <span>YULING PAN — PORTFOLIO</span>
     <span>SHEET 01 OF 01</span>
@@ -962,13 +1268,64 @@ html[data-theme="light"]{ --accent-ochre: var(--ochre); }
         </svg>
         <div class="doc-gallery-label" style="margin-top:10px; text-transform:none; letter-spacing:0.02em;">示意圖依 restyle2050 循環模式重新繪製，非原始素材</div>
 </template>
+<template id="vis-eden">
+<div class="doc-gallery eden-deck" data-eden-deck>
+  <div class="eden-head">
+    <span class="doc-gallery-label">實際交付文件 · 點擊放大</span>
+    <div class="eden-nav" aria-label="交付文件切換控制">
+      <button type="button" class="eden-nav-btn" data-eden-prev aria-label="上一頁">‹</button>
+      <span class="eden-page-num" data-eden-page aria-live="polite">01 / 04</span>
+      <button type="button" class="eden-nav-btn" data-eden-next aria-label="下一頁">›</button>
+    </div>
+  </div>
+  <div class="eden-tabs" role="tablist" aria-label="伊甸系統交付文件分頁">
+    <button type="button" class="eden-tab is-active" role="tab" id="eden-tab-0" aria-selected="true" aria-controls="eden-panel-0" data-eden-tab="0">01 流程泳道圖</button>
+    <button type="button" class="eden-tab" role="tab" id="eden-tab-1" aria-selected="false" aria-controls="eden-panel-1" data-eden-tab="1">02 行政端首頁</button>
+    <button type="button" class="eden-tab" role="tab" id="eden-tab-2" aria-selected="false" aria-controls="eden-panel-2" data-eden-tab="2">03 註冊防呆</button>
+    <button type="button" class="eden-tab" role="tab" id="eden-tab-3" aria-selected="false" aria-controls="eden-panel-3" data-eden-tab="3">04 經費表單</button>
+  </div>
+  <div class="eden-stage">
+    <div class="eden-panel is-active" role="tabpanel" id="eden-panel-0" aria-labelledby="eden-tab-0" data-eden-panel="0">
+      <div class="doc-grid">
+        <button type="button" class="thumb-btn" data-full="images/eden-collection-flow.png" data-caption="伊甸整體收件流程圖"><img src="images/eden-collection-flow-thumb.png" alt="伊甸整體收件流程圖" loading="lazy"></button>
+        <button type="button" class="thumb-btn" data-full="images/eden-ragic-flow.png" data-caption="Ragic 使用者流程圖"><img src="images/eden-ragic-flow-thumb.png" alt="Ragic 使用者流程圖" loading="lazy"></button>
+      </div>
+      <p class="eden-note">兩份跨角色徵件流程泳道圖（年度總覽與細部操作邏輯），作為需求收斂與工程開發之對齊基準。</p>
+    </div>
+    <div class="eden-panel" role="tabpanel" id="eden-panel-1" aria-labelledby="eden-tab-1" data-eden-panel="1" hidden>
+      <button type="button" class="thumb-btn eden-shot-btn" data-full="images/eden-ragic-01-dashboard.png" data-caption="02 / 行政端首頁 — 依徵件時程重構任務入口"><img src="images/eden-ragic-01-dashboard.png" alt="伊甸 Ragic 系統實機截圖：02 行政端首頁，依徵件時程重構三大任務入口" loading="lazy"></button>
+      <div class="eden-meta">
+        <div class="eden-meta-title">02 / 行政端首頁 — 依徵件時程重構任務入口</div>
+        <p class="eden-meta-desc">將原本分散且重複的功能入口整併，改依實際徵件時程切分為「計畫申請（9–12 月）」、「期初／期中資料匯出（12–1 月）」與「合作團體地址資訊（1 月）」三大任務區塊，並同步上方導覽列層級。行政人員不需記憶後台結構，照時間軸即可直覺完成審核、公文與收據列印等高頻作業。</p>
+        <div class="eden-meta-tags"><span class="eden-meta-tag">任務導向架構</span><span class="eden-meta-tag">整併重複入口</span><span class="eden-meta-tag">導覽層級同步</span></div>
+      </div>
+    </div>
+    <div class="eden-panel" role="tabpanel" id="eden-panel-2" aria-labelledby="eden-tab-2" data-eden-panel="2" hidden>
+      <button type="button" class="thumb-btn eden-shot-btn" data-full="images/eden-ragic-02-register.png" data-caption="03 / 單位註冊頁 — 統編自動比對與動態條件防呆"><img src="images/eden-ragic-02-register.png" alt="伊甸 Ragic 系統實機截圖：03 單位註冊頁，統編自動比對與動態條件防呆驗證" loading="lazy"></button>
+      <div class="eden-meta">
+        <div class="eden-meta-title">03 / 單位註冊頁 — 統編自動比對與動態條件防呆</div>
+        <p class="eden-meta-desc">針對過往人工核對資料易出錯的痛點，在表單送出階段導入「統一編號與公示組織名稱」自動比對機制，驗證不符即阻擋建檔並提示正確名稱；同時依組織類型動態切換必傳佐證文件（財團法人對應法人登記證書、社團法人對應立案證書），從源頭減少行政端退件與補件成本。</p>
+        <div class="eden-meta-tags"><span class="eden-meta-tag">統編自動驗證</span><span class="eden-meta-tag">動態必傳邏輯</span><span class="eden-meta-tag">即時錯誤回饋</span></div>
+      </div>
+    </div>
+    <div class="eden-panel" role="tabpanel" id="eden-panel-3" aria-labelledby="eden-tab-3" data-eden-panel="3" hidden>
+      <button type="button" class="thumb-btn eden-shot-btn" data-full="images/eden-ragic-03-budget.png" data-caption="04 / 經費預算表 — 四表合一與自動加總邏輯"><img src="images/eden-ragic-03-budget.png" alt="伊甸 Ragic 系統實機截圖：04 經費預算表，四表合一與自動加總檢核邏輯" loading="lazy"></button>
+      <div class="eden-meta">
+        <div class="eden-meta-title">04 / 經費預算表 — 四表合一與自動加總邏輯</div>
+        <p class="eden-meta-desc">將原本分散的四類支出表單整併為單一輸入表格，改以「課程性質」下拉選單區分日常服務、多元體驗課程、營隊與其他項目。系統依單價與數量自動計算小計與總金額，並獨立填寫欲申請補助額度，大幅簡化單位填報流程與後續財務核對負擔。</p>
+        <div class="eden-meta-tags"><span class="eden-meta-tag">表單整併</span><span class="eden-meta-tag">分類下拉標準化</span><span class="eden-meta-tag">自動加總檢核</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</template>
 
 <script>
 /* =====================================================================
    DATA — 案例內容都在這裡，改文字只需要改這一區
    ---------------------------------------------------------------------
    desc 內 **文字** = 金色強調；title / cardName / facts 內 \n = 換行
-   methods = 此案例用到的方法（對應 About 圖例：interview / observe / ab / blueprint / journey / tracking）
+   methods = 此案例用到的方法（對應 About 圖例：diagnosis / spec / uat / research / stakeholder / tracking）
    galleries 的 thumb 省略時，自動使用「檔名-thumb.副檔名」
    圖解 SVG 與影片放在頁尾的 <template id="vis-案例id"> 區塊
    heroImg / heroPos = 首頁右側取景框的照片與裁切焦點（x% y%）；heroBadge = 取景框左上角的獎項標示（可省略）；
@@ -980,7 +1337,7 @@ const CASES = [
     id: "tzuchi",
     heroImg: "images/hero-tzuchi.jpg", heroPos: "50% 55%", heroBadge: "🏆 2026 金點設計獎 年度最佳設計獎",
     code: "NO. TZUCHI—01 · 2024–2026",
-    methods: ["interview","observe","journey","tracking"],
+    methods: ["diagnosis","research","stakeholder","tracking"],
     cardCode: "NO. TZUCHI—01",
     cardName: "慈濟基金會\n雙據點惜福屋",
     badge: {"type": "award", "text": "🏆 2026 金點設計獎 年度最佳設計獎"},
@@ -1016,7 +1373,7 @@ const CASES = [
     id: "eden",
     heroMock: ["images/eden-collection-flow.png", "images/eden-ragic-flow.png"],
     code: "NO. EDEN—02 · 2026",
-    methods: ["interview","journey","flow"],
+    methods: ["diagnosis","spec","uat","stakeholder","tracking"],
     cardCode: "NO. EDEN—02",
     cardName: "伊甸基金會\n計畫徵件系統",
     title: "伊甸基金會\n計畫徵件系統",
@@ -1027,21 +1384,12 @@ const CASES = [
       ["Stack", "Ragic · Figma"],
       ["Status", "已上線"],
     ],
-    galleries: [
-      {
-        label: "實際交付文件 · 點擊放大", layout: "grid",
-        items: [
-          {"full": "images/eden-collection-flow.png", "caption": "伊甸整體收件流程圖", "alt": "伊甸整體收件流程圖"},
-          {"full": "images/eden-ragic-flow.png", "caption": "Ragic 使用者流程圖", "alt": "Ragic 使用者流程圖"},
-        ],
-      },
-    ],
   },
   {
     id: "zerozero",
     heroImg: "images/hero-zerozero.jpg", heroPos: "50% 50%",
     code: "NO. ZEROZERO—03 · 2025–2026",
-    methods: ["interview","observe","journey"],
+    methods: ["diagnosis","spec","uat","research","stakeholder"],
     cardCode: "NO. ZEROZERO—03",
     cardName: "大豐環保科技\nzero zero 商城",
     badge: {"type": "delivered", "text": "✓ 平台已交付上線"},
@@ -1059,7 +1407,7 @@ const CASES = [
     id: "dashuigou",
     heroImg: "images/wanhua-after-3.jpg", heroPos: "50% 42%",
     code: "NO. DASHUIGOU—04 · 2024",
-    methods: ["interview","observe","journey","tracking"],
+    methods: ["diagnosis","research","tracking"],
     cardCode: "NO. DASHUIGOU—04",
     cardName: "大水溝\n二手屋場域改造",
     title: "大水溝二手屋\n場域改造",
@@ -1096,7 +1444,7 @@ const CASES = [
     id: "lightitup",
     heroImg: "images/lightup-2.jpg", heroPos: "58% 50%",
     code: "NO. LIGHTUP—05 · 2024",
-    methods: ["interview","blueprint"],
+    methods: ["diagnosis","research","stakeholder"],
     cardCode: "NO. LIGHTUP—05",
     cardName: "光的再造\nLIGHT IT UP",
     title: "光的再造\nLIGHT IT UP",
@@ -1345,7 +1693,7 @@ lightbox.addEventListener('wheel', (e) => {
   var orb=document.querySelector('.orb'), ring=document.getElementById('orbDots'), tp=document.getElementById('orbTP');
   if(!orb||!ring||!tp) return;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches, tick=false, cur='', L=2*Math.PI*205;
-  var secs=[['.hero','SERVICE DESIGN / PROJECT MANAGEMENT','SERVICE DESIGN'],['#about','01 — ABOUT　關於我','01 — ABOUT'],['#work','02 — SELECTED WORK　精選專案','02 — WORK']]
+  var secs=[['.hero','PM / DIGITAL TRANSFORMATION','PM · DIGITAL'],['#about','01 — ABOUT　關於我','01 — ABOUT'],['#work','02 — SELECTED WORK　精選專案','02 — WORK']]
     .map(function(a){ return [document.querySelector(a[0]),a[1],a[2]]; }).filter(function(a){ return a[0]; });
   document.querySelectorAll('#work .sheet').forEach(function(sh){
     var c=sh.querySelector('.sheet-code'); if(!c) return;
@@ -1413,7 +1761,7 @@ lightbox.addEventListener('wheel', (e) => {
 (function(){
   var list=document.getElementById('legendList'), out=document.getElementById('lgResult');
   if(!list||!out||typeof CASES==='undefined') return;
-  var NAMES={interview:'使用者訪談',observe:'行為觀察',blueprint:'服務藍圖',journey:'顧客旅程地圖',flow:'流程圖與規格定義',tracking:'前後數據追蹤'};
+  var NAMES={diagnosis:'需求分析與流程診斷',spec:'系統規格與架構定義',uat:'數位導入與系統驗證',research:'使用者研究與流程優化',stakeholder:'跨部門利害關係人協作',tracking:'專案管理與成效追蹤'};
   var active=null;
   list.querySelectorAll('.lg-btn').forEach(function(b){ var n=b.querySelector('.lg-nums'); if(!n) return;
     n.textContent=CASES.map(function(c,i){ return (c.methods||[]).indexOf(b.dataset.m)>-1?('0'+(i+1)).slice(-2):null; }).filter(Boolean).join(' '); });
@@ -1441,6 +1789,130 @@ lightbox.addEventListener('wheel', (e) => {
   list.addEventListener('click',function(e){ var b=e.target.closest('.lg-btn'); if(b) pick(b.dataset.m); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&active) clear(); });
   clear();
+})();
+
+// eden 4-page deliverable switcher (tabs + prev/next + page counter)
+(function(){
+  var deck = document.querySelector('[data-eden-deck]');
+  if (!deck) return;
+  var tabs = Array.from(deck.querySelectorAll('[data-eden-tab]'));
+  var panels = Array.from(deck.querySelectorAll('[data-eden-panel]'));
+  var pageEl = deck.querySelector('[data-eden-page]');
+  var prevBtn = deck.querySelector('[data-eden-prev]');
+  var nextBtn = deck.querySelector('[data-eden-next]');
+  var tablist = deck.querySelector('[role="tablist"]');
+  var total = panels.length;
+  var cur = 0;
+
+  function show(nextIdx){
+    cur = (nextIdx + total) % total;
+    tabs.forEach(function(t, i){
+      var on = i === cur;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    panels.forEach(function(p, i){
+      var on = i === cur;
+      p.hidden = !on;
+      p.classList.toggle('is-active', on);
+    });
+    if (pageEl) pageEl.textContent = ('0' + (cur + 1)).slice(-2) + ' / ' + ('0' + total).slice(-2);
+  }
+
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ show(i); });
+  });
+  if (prevBtn) prevBtn.addEventListener('click', function(){ show(cur - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', function(){ show(cur + 1); });
+  if (tablist){
+    tablist.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight'){ e.preventDefault(); show(cur + 1); tabs[cur].focus(); }
+      else if (e.key === 'ArrowLeft'){ e.preventDefault(); show(cur - 1); tabs[cur].focus(); }
+    });
+  }
+  show(0);
+})();
+
+// prevent single-character orphans on the last line of all prose copy
+(function(){
+  var targets = document.querySelectorAll('.about-body p, .sheet-desc, .footer p.lede, .eden-note, .eden-meta-desc, .spec-tools-val');
+  var tailRe = /([\u4e00-\u9fff\u3000-\u303f\uff00-\uffefA-Za-z0-9%+\-]{4}[。！？…」』）】]*|[（(][^）)]{1,6}[）)][。！？…]*)$/;
+  targets.forEach(function(p){
+    var last = p.lastChild;
+    while (last && last.nodeType === 3 && !last.nodeValue.trim()) last = last.previousSibling;
+    if (!last) return;
+    if (last.nodeType === 3){
+      var txt = last.nodeValue;
+      var trimmed = txt.replace(/\s+$/, '');
+      if (trimmed.length <= 2 && last.previousSibling && last.previousSibling.nodeType === 1){
+        var prevEl = last.previousSibling;
+        var prevTxt = prevEl.textContent || '';
+        var mPrev = prevTxt.match(/([\u4e00-\u9fffA-Za-z0-9%+\-]{4}|[（(][^）)]{1,6}[）)])$/);
+        if (mPrev){
+          var splitAt = prevTxt.length - mPrev[0].length;
+          var wrap = document.createElement('span');
+          wrap.className = 'no-orphan';
+          if (splitAt > 0){
+            prevEl.textContent = prevTxt.slice(0, splitAt);
+            var clone = prevEl.cloneNode(false);
+            clone.textContent = mPrev[0];
+            wrap.appendChild(clone);
+          } else {
+            wrap.appendChild(prevEl);
+          }
+          wrap.appendChild(document.createTextNode(trimmed));
+          p.replaceChild(wrap, last);
+        }
+        return;
+      }
+      var m = trimmed.match(tailRe);
+      if (m && m.index > 0){
+        var frag = document.createDocumentFragment();
+        frag.appendChild(document.createTextNode(trimmed.slice(0, m.index)));
+        var sp = document.createElement('span');
+        sp.className = 'no-orphan';
+        sp.textContent = m[0];
+        frag.appendChild(sp);
+        p.replaceChild(frag, last);
+      }
+    }
+  });
+})();
+
+// copy email CTA in footer
+(function(){
+  var btn = document.getElementById('copyEmailBtn');
+  if (!btn) return;
+  var email = btn.dataset.email || 'yulinpan0118@gmail.com';
+  var defaultText = btn.textContent;
+  var timer = null;
+  function done(){
+    btn.textContent = '已複製 Email ✓';
+    btn.classList.add('is-copied');
+    clearTimeout(timer);
+    timer = setTimeout(function(){
+      btn.textContent = defaultText;
+      btn.classList.remove('is-copied');
+    }, 2200);
+  }
+  btn.addEventListener('click', function(){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done).catch(function(){ fallbackCopy(); });
+    } else {
+      fallbackCopy();
+    }
+  });
+  function fallbackCopy(){
+    var ta = document.createElement('textarea');
+    ta.value = email;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    ta.remove();
+  }
 })();
 </script>
 </body>
