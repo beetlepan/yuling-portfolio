@@ -734,13 +734,14 @@ body.m-filter .sheet:not(.m-hit){ opacity:.28; }
 }
 .sheet-inner{
   max-width:var(--container); margin:0 auto; padding:0 var(--edge); width:100%;
-  display:grid; grid-template-columns:0.92fr 1.08fr; gap:56px; align-items:start;
+  display:grid; grid-template-columns:minmax(0, 0.93fr) minmax(0, 1.07fr); gap:44px; align-items:start;
 }
-.sheet:nth-of-type(odd) .sheet-inner{ grid-template-columns:1.08fr 0.92fr; }
+.sheet-inner > *{ min-width:0; }
+.sheet:nth-of-type(odd) .sheet-inner{ grid-template-columns:minmax(0, 1.07fr) minmax(0, 0.93fr); }
 .sheet:nth-of-type(odd) .sheet-text{ order:2; }
 .sheet:nth-of-type(odd) .sheet-visual{ order:1; }
 @media (max-width:940px){
-  .sheet-inner, .sheet:nth-of-type(odd) .sheet-inner{ grid-template-columns:1fr; }
+  .sheet-inner, .sheet:nth-of-type(odd) .sheet-inner{ grid-template-columns:minmax(0, 1fr); gap:28px; align-items:start; }
   .sheet:nth-of-type(odd) .sheet-text, .sheet:nth-of-type(odd) .sheet-visual{ order:0; }
 }
 
@@ -766,10 +767,10 @@ body.m-filter .sheet:not(.m-hit){ opacity:.28; }
   font-family:var(--font-mono); font-size:12.5px; letter-spacing:0.14em;
   margin-bottom:0; display:inline-block;
 }
-.sheet-text h3{ font-size:clamp(22px,3vw,32px); margin-bottom:18px; }
-.sheet-desc{ font-size:15px; margin-bottom:26px; text-align:justify; }
+.sheet-text h3{ font-size:clamp(22px,3vw,32px); margin-bottom:14px; }
+.sheet-desc{ font-size:14.5px; line-height:1.78; margin-bottom:16px; text-align:justify; }
 
-.tag-row{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:30px; }
+.tag-row{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
 .tag-chip{
   font-family:var(--font-mono); font-size:11px; letter-spacing:0.03em;
   border:1px solid; padding:5px 13px; border-radius:999px;
@@ -780,14 +781,19 @@ body.m-filter .sheet:not(.m-hit){ opacity:.28; }
   display:grid; grid-template-columns:repeat(3,1fr);
   font-family:var(--font-mono);
 }
-.titleblock div{ padding:10px 14px; border-right:1px solid; border-color:inherit; display:flex; flex-direction:column; }
+.titleblock div{ padding:8px 12px; border-right:1px solid; border-color:inherit; display:flex; flex-direction:column; }
 .titleblock div:last-child{ border-right:none; }
 .titleblock .k{ font-size:9.5px; letter-spacing:0.1em; text-transform:uppercase; display:block; margin-bottom:5px; }
 .titleblock .v{ font-size:12.5px; flex:1; display:flex; align-items:center; }
 
 .sheet-visual{
   border:1px solid var(--line-on-navy);
-  padding:22px;
+  padding:22px 24px;
+  display:flex; flex-direction:column;
+  min-width:0;
+}
+@media (max-width:940px){
+  .sheet-visual{ padding:16px; }
 }
 :where(html[data-theme="light"]) .sheet .sheet-visual{ border-color:var(--line-on-paper); }
 .sheet-visual svg text:not([fill]){ fill:currentColor; }
@@ -824,7 +830,7 @@ body.m-filter .sheet:not(.m-hit){ opacity:.28; }
 .sheet-link{
   display:inline-flex; align-items:center; gap:8px;
   font-family:var(--font-mono); font-size:12.5px;
-  border-bottom:1px solid currentColor; padding-bottom:2px; margin-top:6px;
+  border-bottom:1px solid currentColor; padding-bottom:2px; margin-top:16px;
 }
 
 /* ===================== FOOTER ===================== */
@@ -889,7 +895,7 @@ body.m-filter .sheet:not(.m-hit){ opacity:.28; }
   display:flex; justify-content:space-between; border-bottom:1px dashed var(--line-on-navy); padding-bottom:12px;
 }
 .spec-row{
-  display:grid; grid-template-columns:88px 1fr; gap:14px;
+  display:grid; grid-template-columns:104px 1fr; gap:14px;
   padding:11px 0; border-bottom:1px solid var(--line-on-navy);
   font-size:13.5px; line-height:1.65;
 }
@@ -908,6 +914,28 @@ body.m-filter .sheet:not(.m-hit){ opacity:.28; }
 .spec-tools-val{
   font-size:13px; line-height:1.65; color:rgba(247,247,248,0.72);
   text-wrap:pretty; line-break:strict;
+}
+.spec-item-wrap{
+  display:block;
+  overflow:hidden;
+}
+.spec-item-list{
+  display:flex; flex-wrap:wrap; align-items:baseline;
+  row-gap:3px;
+  margin-left:-14px;
+}
+.spec-item{
+  white-space:nowrap;
+  display:inline-flex; align-items:baseline;
+}
+.spec-item::before{
+  content:'·';
+  display:inline-block;
+  width:14px;
+  text-align:center;
+  opacity:0.45;
+  flex-shrink:0;
+  pointer-events:none;
 }
 @media (max-width:560px){
   .spec-box{ padding:20px; }
@@ -996,7 +1024,44 @@ a.foot-mark:hover .foot-mark-tip, a.foot-mark:focus-visible .foot-mark-tip{ opac
 }
 .lightbox.open{ display:flex; }
 .lightbox-img{ max-width:min(1200px,92vw); max-height:76vh; object-fit:contain; border:1px solid rgba(183,183,192,0.4); }
-.lightbox-caption{ font-family:var(--font-mono); font-size:12px; letter-spacing:0.04em; color:#F7F7F8; margin-top:18px; }
+.lightbox-img[hidden]{ display:none; }
+.lightbox-pair{
+  display:grid; grid-template-columns:1fr 1fr; gap:18px;
+  width:min(1240px, 88vw);
+  align-items:start;
+}
+.lightbox-pair[hidden]{ display:none; }
+.lightbox-pair-item{
+  margin:0;
+  border:1px solid rgba(183,183,192,0.36);
+  background:rgba(255,255,255,0.03);
+  overflow:hidden;
+  display:flex; flex-direction:column;
+}
+.lightbox-pair-frame{
+  position:relative;
+  aspect-ratio:3/2;
+  background:#0a0a0c;
+  overflow:hidden;
+}
+.lightbox-pair-frame img{
+  width:100%; height:100%; object-fit:contain; display:block;
+}
+.lightbox-pair-cap{
+  padding:10px 14px;
+  border-top:1px solid rgba(183,183,192,0.22);
+  font-family:var(--font-mono); font-size:12px; letter-spacing:0.03em; line-height:1.45;
+  color:rgba(247,247,248,0.88);
+}
+@media (max-width:760px){
+  .lightbox-pair{
+    grid-template-columns:1fr; gap:10px;
+    width:min(520px, 90vw);
+    max-height:74vh; overflow-y:auto;
+  }
+  .lightbox-pair-cap{ padding:7px 10px; font-size:11px; }
+}
+.lightbox-caption{ font-family:var(--font-mono); font-size:12px; letter-spacing:0.04em; line-height:1.65; color:#F7F7F8; margin-top:16px; max-width:min(820px, 88vw); text-align:center; }
 .lightbox-close{
   position:absolute; top:22px; right:26px; font-size:18px; color:#F7F7F8;
   background:none; border:1px solid rgba(247,247,248,0.3); width:38px; height:38px; cursor:pointer;
@@ -1283,6 +1348,424 @@ html[data-theme="light"]{ --accent-ochre: var(--ochre); }
   .eden-head{ flex-wrap:wrap; }
 }
 
+/* ===================== 2-COLUMN BALANCED CASE LAYOUT ===================== */
+#case-dashuigou .sheet-inner,
+#case-tzuchi .sheet-inner,
+#case-zerozero .sheet-inner{
+  align-items:stretch;
+}
+#case-eden .sheet-inner,
+#case-lightitup .sheet-inner{
+  align-items:center;
+}
+#case-zerozero .video-demo{ margin-top:0; }
+.zz-video-frame{
+  border:1px solid var(--line-on-navy);
+  overflow:hidden;
+  background:#0f0f11;
+}
+:where(html[data-theme="light"]) .zz-video-frame{ border-color:var(--line-on-paper); }
+.zz-space-btn{ aspect-ratio:16/9; }
+.zz-pill-bg{
+  fill:rgba(20,20,24,0.88);
+  stroke:rgba(184,77,255,0.48);
+  stroke-width:1;
+}
+.zz-pill-bg--sub{
+  stroke:rgba(183,183,192,0.36);
+}
+:where(html[data-theme="light"]) .zz-pill-bg{
+  fill:rgba(247,247,248,0.94);
+  stroke:rgba(138,0,224,0.38);
+}
+:where(html[data-theme="light"]) .zz-pill-bg--sub{
+  stroke:rgba(20,20,22,0.26);
+}
+.zz-node-halo{
+  transform-box:fill-box; transform-origin:center;
+  filter:drop-shadow(0 0 6px rgba(184,77,255,0.48));
+  animation:zz-halo-soft 3.8s ease-in-out infinite;
+}
+:where(html[data-theme="light"]) .zz-node-halo{
+  filter:drop-shadow(0 0 5px rgba(138,0,224,0.32));
+}
+.zz-node-halo--r{ animation-delay:1.9s; }
+@keyframes zz-halo-soft{
+  0%,100%{ transform:scale(1); opacity:0.72; }
+  50%{ transform:scale(1.16); opacity:0.26; }
+}
+@media (prefers-reduced-motion: reduce){
+  .zz-node-halo{ animation:none; opacity:0.5; }
+}
+#case-lightitup .doc-gallery{ margin-top:14px; }
+@media (max-width:940px){
+  #case-dashuigou .sheet-inner,
+  #case-tzuchi .sheet-inner,
+  #case-eden .sheet-inner,
+  #case-zerozero .sheet-inner,
+  #case-lightitup .sheet-inner{ align-items:start; }
+}
+
+.dsg-data-box{
+  margin-top:14px;
+  border:1px solid var(--line-on-navy);
+  padding:13px 16px 10px;
+  color:var(--paper-warm);
+}
+.dsg-data-box svg text:not([fill]){ fill:currentColor; }
+:where(html[data-theme="light"]) .dsg-data-box{
+  border-color:var(--line-on-paper);
+  color:var(--navy);
+}
+
+.dsg-gallery.doc-gallery{
+  margin-top:0;
+  flex:1;
+  min-width:0;
+  width:100%;
+  display:flex; flex-direction:column;
+}
+.dsg-section-label{
+  display:block;
+  font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.08em;
+  color:rgba(247,247,248,0.52);
+  margin-bottom:8px;
+}
+.dsg-pair{
+  display:grid; grid-template-columns:1fr 1fr; gap:12px;
+}
+.dsg-fig{
+  margin:0;
+  border:1px solid var(--line-on-navy);
+  background:rgba(255,255,255,0.02);
+  overflow:hidden;
+  display:flex; flex-direction:column;
+}
+.dsg-fig .thumb-btn{
+  position:relative;
+  width:100%;
+  background:rgba(255,255,255,0.03);
+}
+.dsg-pair--hero .dsg-fig .thumb-btn{ aspect-ratio:4/3; }
+.dsg-pair--sub .dsg-fig .thumb-btn{ aspect-ratio:4/3; }
+.dsg-fig .thumb-btn img{
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+.dsg-badge{
+  position:absolute; top:8px; left:8px; z-index:2;
+  padding:2px 7px;
+  font-family:var(--font-mono); font-size:9.5px; letter-spacing:0.1em;
+  color:rgba(247,247,248,0.88);
+  background:rgba(15,15,17,0.74);
+  border:1px solid rgba(247,247,248,0.22);
+  backdrop-filter:blur(4px);
+  pointer-events:none;
+}
+.dsg-badge--after{
+  color:#E9DDFF;
+  border-color:rgba(184,77,255,0.58);
+  background:rgba(28,16,42,0.80);
+}
+.dsg-figcap{
+  padding:8px 10px;
+  border-top:1px solid var(--line-on-navy);
+  font-family:var(--font-mono); font-size:11px; line-height:1.45; letter-spacing:0.02em;
+  color:rgba(247,247,248,0.80);
+}
+.dsg-sub-wrap{
+  margin-top:16px;
+  padding-top:14px;
+  border-top:1px dashed var(--line-on-navy);
+}
+.dsg-marquee-wrap{
+  margin-top:auto;
+  padding-top:14px;
+  border-top:1px dashed var(--line-on-navy);
+  min-width:0;
+}
+.dsg-marquee-head{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  margin-bottom:8px;
+}
+.dsg-marquee-head .dsg-section-label{ margin-bottom:0; }
+.dsg-marquee-hint{
+  font-family:var(--font-mono); font-size:9.5px; letter-spacing:0.06em;
+  color:rgba(247,247,248,0.38); white-space:nowrap;
+}
+.dsg-marquee{
+  width:100%;
+  max-width:100%;
+  overflow:hidden;
+  position:relative;
+  -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask-image:linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+}
+.dsg-marquee-track{
+  display:flex;
+  width:max-content;
+  will-change:transform;
+  animation:dsg-marquee-scroll 24s linear infinite;
+}
+.dsg-marquee:hover .dsg-marquee-track,
+.dsg-marquee:focus-within .dsg-marquee-track{
+  animation-play-state:paused;
+}
+.dsg-marquee-group{
+  display:flex;
+  gap:10px;
+  padding-right:10px;
+  flex-shrink:0;
+}
+@keyframes dsg-marquee-scroll{
+  from{ transform:translate3d(0,0,0); }
+  to{ transform:translate3d(-50%,0,0); }
+}
+.dsg-mini-pair{
+  width:236px;
+  flex-shrink:0;
+  border:1px solid var(--line-on-navy);
+  background:rgba(255,255,255,0.02);
+  text-align:left;
+  transition:border-color 0.2s ease, background 0.2s ease;
+}
+.dsg-mini-pair:hover, .dsg-mini-pair:focus-visible{
+  border-color:var(--ochre-bright);
+  background:rgba(158,0,255,0.08);
+}
+.dsg-mini-pair:focus-visible{ outline:2px solid var(--ochre-bright); outline-offset:-1px; }
+.dsg-mini-imgs{
+  display:grid; grid-template-columns:1fr 1fr; gap:1px;
+  background:var(--line-on-navy);
+}
+.dsg-mini-cell{
+  position:relative;
+  aspect-ratio:3/2;
+  overflow:hidden;
+  background:rgba(255,255,255,0.03);
+}
+.dsg-mini-cell img{
+  width:100%; height:100%; object-fit:cover; display:block;
+  transition:transform 0.45s ease;
+}
+.dsg-mini-pair:hover .dsg-mini-cell img{ transform:scale(1.06); }
+.dsg-mini-tag{
+  position:absolute; top:4px; left:4px; z-index:2;
+  padding:1px 5px;
+  font-family:var(--font-mono); font-size:8.5px; letter-spacing:0.08em;
+  color:rgba(247,247,248,0.88);
+  background:rgba(15,15,17,0.74);
+  border:1px solid rgba(247,247,248,0.2);
+  pointer-events:none;
+}
+.dsg-mini-tag--a{
+  color:#E9DDFF;
+  border-color:rgba(184,77,255,0.6);
+  background:rgba(28,16,42,0.82);
+}
+.dsg-mini-cap{
+  display:block;
+  padding:5px 8px;
+  border-top:1px solid var(--line-on-navy);
+  font-family:var(--font-mono); font-size:10px; line-height:1.4; letter-spacing:0.02em;
+  color:rgba(247,247,248,0.74);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+@media (max-width:940px){
+  .dsg-marquee-wrap{ margin-top:16px; padding-top:14px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .dsg-marquee{ overflow-x:auto; -webkit-mask-image:none; mask-image:none; }
+  .dsg-marquee-track{ animation:none; }
+  .dsg-marquee-group[aria-hidden="true"]{ display:none; }
+}
+
+/* Tzu Chi BEFORE placeholder + grouped 3-up static thumbnail strips */
+.tz-placeholder{
+  position:relative;
+  aspect-ratio:4/3;
+  width:100%;
+  display:flex; align-items:center; justify-content:center;
+  padding:14px;
+  background:rgba(255,255,255,0.018);
+  user-select:none;
+}
+.tz-placeholder-inner{
+  width:100%; height:100%;
+  border:1px dashed rgba(183,183,192,0.34);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-mono); font-size:11px; letter-spacing:0.08em;
+  color:rgba(247,247,248,0.44);
+  text-align:center;
+}
+.tz-thumb-strip{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:8px;
+  margin-top:8px;
+}
+.tz-thumb-fig{
+  margin:0;
+  border:1px solid var(--line-on-navy);
+  background:rgba(255,255,255,0.02);
+  overflow:hidden;
+  display:flex; flex-direction:column;
+  transition:border-color 0.2s ease;
+}
+.tz-thumb-fig:hover,
+.tz-thumb-fig:focus-within{
+  border-color:var(--ochre-bright);
+}
+.tz-thumb-fig .thumb-btn{
+  aspect-ratio:16/9;
+  width:100%;
+  background:rgba(255,255,255,0.03);
+}
+.tz-thumb-cap{
+  padding:5px 7px;
+  border-top:1px solid var(--line-on-navy);
+  font-family:var(--font-mono); font-size:10px; line-height:1.38; letter-spacing:0.02em;
+  color:rgba(247,247,248,0.74);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+#case-tzuchi .dsg-sub-wrap{
+  margin-top:14px;
+  padding-top:14px;
+}
+#case-tzuchi .titleblock{
+  grid-template-columns:0.82fr 1.32fr 0.86fr;
+}
+@media (max-width:520px){
+  #case-tzuchi .titleblock{ grid-template-columns:1fr; }
+  #case-tzuchi .titleblock div{ border-right:none; border-bottom:1px solid; border-color:inherit; }
+  #case-tzuchi .titleblock div:last-child{ border-bottom:none; }
+}
+
+/* Continuous looping chart accents (all case diagrams) */
+.dsg-kpi-num{ transition:fill 0.35s ease; }
+.dsg-data-box.is-peak .dsg-kpi-num,
+svg.is-peak .dsg-kpi-num{ fill:var(--accent-ochre); }
+.dsg-bar-pulse{
+  animation:dsg-bar-breathe 4.8s ease-in-out infinite;
+}
+.dsg-bar-pulse--2{ animation-delay:0.55s; }
+@keyframes dsg-bar-breathe{
+  0%,100%{ opacity:0.86; }
+  50%{ opacity:1; }
+}
+.dsg-end-halo{
+  transform-box:fill-box; transform-origin:center;
+  animation:dsg-halo-ping 2.2s ease-out infinite;
+}
+@keyframes dsg-halo-ping{
+  0%{ transform:scale(0.8); opacity:0.78; }
+  80%,100%{ transform:scale(2.9); opacity:0; }
+}
+@media (prefers-reduced-motion: reduce){
+  .dsg-bar-pulse, .dsg-end-halo{ animation:none; }
+}
+
+/* Unified scroll-triggered chart micro-animations (play once entrance + hover) */
+svg[data-chart-anim].is-armed [data-anim-bar]{
+  transform-box:fill-box;
+  transform-origin:50% 100%;
+  transform:scaleY(0);
+}
+svg[data-chart-anim].is-animated [data-anim-bar]{
+  transform-box:fill-box;
+  transform-origin:50% 100%;
+  transform:scaleY(1);
+  transition:transform 850ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+}
+svg[data-chart-anim].is-settled [data-anim-bar]{
+  transition:transform 220ms cubic-bezier(0.16, 1, 0.3, 1), stroke 200ms ease, filter 200ms ease, opacity 200ms ease;
+  cursor:pointer;
+}
+svg[data-chart-anim].is-settled [data-anim-bar]:hover{
+  transform:scale(1.03);
+  stroke:var(--accent-ochre);
+  filter:drop-shadow(0 0 8px rgba(184,77,255,0.28));
+}
+
+svg[data-chart-anim].is-armed [data-anim-draw][marker-end]{ opacity:0; }
+svg[data-chart-anim].is-animated [data-anim-draw]{
+  stroke-dashoffset:0 !important;
+  transition:stroke-dashoffset var(--dur, 1000ms) cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+}
+svg[data-chart-anim].is-animated [data-anim-draw][marker-end]{
+  opacity:1;
+  transition:stroke-dashoffset var(--dur, 1000ms) cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms), opacity 220ms ease var(--d, 0ms);
+}
+svg[data-chart-anim].is-settled .chart-badge-ring{
+  transition:stroke 220ms ease, filter 220ms ease;
+}
+svg[data-chart-anim].is-settled .chart-badge-ring:hover{
+  stroke:var(--accent-ochre);
+  filter:drop-shadow(0 0 8px rgba(184,77,255,0.28));
+}
+
+svg[data-chart-anim].is-armed [data-anim-fade]{
+  opacity:0;
+  transform:translateY(6px);
+}
+svg[data-chart-anim].is-animated [data-anim-fade]{
+  opacity:1;
+  transform:translateY(0);
+  transition:opacity 600ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms), transform 600ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+}
+
+svg[data-chart-anim].is-armed [data-anim-dot]{
+  opacity:0;
+  transform-box:fill-box;
+  transform-origin:center;
+  transform:scale(0.35);
+}
+svg[data-chart-anim].is-animated [data-anim-dot]{
+  opacity:1;
+  transform-box:fill-box;
+  transform-origin:center;
+  transform:scale(1);
+  transition:opacity 400ms ease var(--d, 0ms), transform 460ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+}
+svg[data-chart-anim].is-settled [data-anim-dot]{
+  transition:transform 200ms cubic-bezier(0.16, 1, 0.3, 1), fill 180ms ease, filter 180ms ease;
+  cursor:pointer;
+}
+svg[data-chart-anim].is-settled [data-anim-dot]:hover{
+  transform:scale(1.55);
+  fill:var(--accent-ochre);
+  filter:drop-shadow(0 0 6px rgba(184,77,255,0.5));
+}
+
+:where(html[data-theme="light"]) .tz-placeholder{ background:rgba(20,20,22,0.024); }
+:where(html[data-theme="light"]) .tz-placeholder-inner{ border-color:rgba(20,20,22,0.24); color:rgba(20,20,22,0.46); }
+:where(html[data-theme="light"]) .tz-thumb-fig{ border-color:var(--line-on-paper); background:rgba(20,20,22,0.02); }
+:where(html[data-theme="light"]) .tz-thumb-fig:hover,
+:where(html[data-theme="light"]) .tz-thumb-fig:focus-within{ border-color:var(--ochre); }
+:where(html[data-theme="light"]) .tz-thumb-cap{ border-top-color:var(--line-on-paper); color:var(--ink-soft); }
+:where(html[data-theme="light"]) .dsg-section-label{ color:var(--ink-soft); opacity:0.75; }
+:where(html[data-theme="light"]) .dsg-fig{ border-color:var(--line-on-paper); background:rgba(20,20,22,0.02); }
+:where(html[data-theme="light"]) .dsg-figcap{ border-top-color:var(--line-on-paper); color:var(--ink-soft); }
+:where(html[data-theme="light"]) .dsg-sub-wrap{ border-top-color:var(--line-on-paper); }
+:where(html[data-theme="light"]) .dsg-marquee-wrap{ border-top-color:var(--line-on-paper); }
+:where(html[data-theme="light"]) .dsg-marquee-hint{ color:rgba(20,20,22,0.42); }
+:where(html[data-theme="light"]) .dsg-mini-pair{ border-color:var(--line-on-paper); background:rgba(20,20,22,0.02); }
+:where(html[data-theme="light"]) .dsg-mini-pair:hover,
+:where(html[data-theme="light"]) .dsg-mini-pair:focus-visible{ border-color:var(--ochre); background:rgba(138,0,224,0.06); }
+:where(html[data-theme="light"]) .dsg-mini-pair:focus-visible{ outline-color:var(--ochre); }
+:where(html[data-theme="light"]) .dsg-mini-imgs{ background:var(--line-on-paper); }
+:where(html[data-theme="light"]) .dsg-mini-cap{ border-top-color:var(--line-on-paper); color:var(--ink-soft); }
+
+@media (max-width:640px){
+  .dsg-pair--hero{ grid-template-columns:1fr; gap:10px; }
+  .dsg-pair--sub{ grid-template-columns:1fr 1fr; gap:8px; }
+  .dsg-mini-pair{ width:208px; }
+  .tz-thumb-strip{ gap:6px; margin-top:6px; }
+  .dsg-marquee-hint{ display:none; }
+}
+@media (max-width:460px){
+  .dsg-pair--sub{ grid-template-columns:1fr; gap:8px; }
+}
+
 /* ===================== MOBILE PROPORTIONAL SCALE (<=760px) ===================== */
 @media (max-width:760px){
   :root{ --edge: 18px; }
@@ -1377,6 +1860,14 @@ html[data-theme="light"]{ --accent-ochre: var(--ochre); }
   .eden-meta-desc{ font-size:12.5px; line-height:1.72; margin-bottom:10px; }
   .eden-meta-tags{ gap:6px; font-size:10.5px; }
   .eden-meta-tag{ padding:3px 8px; }
+
+  .dsg-data-box{ margin-top:14px; padding:12px 12px 10px; }
+  .dsg-gallery.doc-gallery{ margin-top:0; }
+  .dsg-section-label{ font-size:10px; margin-bottom:6px; }
+  .dsg-figcap{ padding:6px 8px; font-size:10.5px; }
+  .dsg-sub-wrap{ margin-top:14px; padding-top:12px; }
+  .dsg-marquee-wrap{ margin-top:14px; padding-top:12px; }
+  .dsg-mini-cap{ font-size:9.5px; padding:4px 7px; }
 
   .footer{ min-height:auto; padding:44px 0 0; }
   .footer-inner{ gap:28px; }
@@ -1514,7 +2005,7 @@ html[data-theme="light"]{ --accent-ochre: var(--ochre); }
   <div class="footer-inner">
     <div class="footer-left reveal">
       <span class="eyebrow">03 — Contact　聯絡我</span>
-      <h2>想聊聊<br>下一個案子嗎？</h2>
+      <h2>想聊聊<br>下一個機會嗎？</h2>
       <p class="lede">目前正在尋找專案經理（數位轉型、系統導入、服務設計方向）的下一個機會，歡迎下載完整履歷或透過以下方式與我聯繫。</p>
       <div class="footer-cta">
         <a href="resume_2026.pdf?v=20261211" target="_blank" rel="noopener" class="cta-btn cta-primary">查看完整履歷 PDF ↗</a>
@@ -1541,23 +2032,32 @@ html[data-theme="light"]{ --accent-ochre: var(--ochre); }
         <span class="spec-v">台北 · 新竹 · 遠端皆可（Taipei / Hsinchu / Remote）</span>
       </div>
       <div class="spec-row">
+        <span class="spec-k">CORE<br>CAPABILITIES</span>
+        <div class="spec-v spec-tools">
+          <div class="spec-tool-group">
+            <span class="spec-tool-cat">專案管理</span>
+            <span class="spec-tools-val spec-item-wrap"><span class="spec-item-list"><span class="spec-item">流程優化</span><span class="spec-item">資訊架構</span><span class="spec-item">需求轉譯</span><span class="spec-item">系統規格與權限</span><span class="spec-item">跨部門整合</span><span class="spec-item">時程控管</span><span class="spec-item">UAT 驗收</span></span></span>
+          </div>
+          <div class="spec-tool-group">
+            <span class="spec-tool-cat">研究與驗證</span>
+            <span class="spec-tools-val spec-item-wrap"><span class="spec-item-list"><span class="spec-item">現場觀察</span><span class="spec-item">深度訪談</span><span class="spec-item">顧客旅程</span><span class="spec-item">工作坊引導</span><span class="spec-item">標竿調研</span><span class="spec-item">量化成效驗證</span></span></span>
+          </div>
+        </div>
+      </div>
+      <div class="spec-row">
         <span class="spec-k">TOOLS</span>
         <div class="spec-v spec-tools">
           <div class="spec-tool-group">
-            <span class="spec-tool-cat">專案管理與協作</span>
-            <span class="spec-tools-val">Miro、Notion、Microsoft Office 365</span>
-          </div>
-          <div class="spec-tool-group">
-            <span class="spec-tool-cat">數位系統與平台</span>
-            <span class="spec-tools-val">Ragic</span>
+            <span class="spec-tool-cat">協作與系統</span>
+            <span class="spec-tools-val spec-item-wrap"><span class="spec-item-list"><span class="spec-item">Miro</span><span class="spec-item">Notion</span><span class="spec-item">Ragic</span><span class="spec-item">Office 365</span></span></span>
           </div>
           <div class="spec-tool-group">
             <span class="spec-tool-cat">AI 輔助開發</span>
-            <span class="spec-tools-val">Claude、Google AI Studio；網站及 App 功能實作、程式調整、除錯與部署</span>
+            <span class="spec-tools-val spec-item-wrap"><span class="spec-item-list"><span class="spec-item">Gemini</span><span class="spec-item">Antigravity</span><span class="spec-item">Claude（原型實作與部署）</span></span></span>
           </div>
           <div class="spec-tool-group">
-            <span class="spec-tool-cat">UI/UX 與視覺設計</span>
-            <span class="spec-tools-val">Figma、Adobe Photoshop、Adobe Illustrator、Adobe InDesign</span>
+            <span class="spec-tool-cat">UI/UX 與設計</span>
+            <span class="spec-tools-val spec-item-wrap"><span class="spec-item-list"><span class="spec-item">Figma</span><span class="spec-item">Photoshop</span><span class="spec-item">Illustrator</span><span class="spec-item">InDesign</span></span></span>
           </div>
         </div>
       </div>
@@ -1587,146 +2087,404 @@ html[data-theme="light"]{ --accent-ochre: var(--ochre); }
   <button type="button" class="lightbox-close" id="lightboxClose" aria-label="關閉">✕</button>
   <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="上一張">‹</button>
   <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <div class="lightbox-pair" id="lightboxPair" hidden>
+    <figure class="lightbox-pair-item">
+      <div class="lightbox-pair-frame">
+        <span class="dsg-badge">BEFORE</span>
+        <img id="lightboxBeforeImg" src="" alt="">
+      </div>
+      <figcaption class="lightbox-pair-cap" id="lightboxBeforeCap"></figcaption>
+    </figure>
+    <figure class="lightbox-pair-item">
+      <div class="lightbox-pair-frame">
+        <span class="dsg-badge dsg-badge--after">AFTER</span>
+        <img id="lightboxAfterImg" src="" alt="">
+      </div>
+      <figcaption class="lightbox-pair-cap" id="lightboxAfterCap"></figcaption>
+    </figure>
+  </div>
   <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="下一張">›</button>
   <div class="lightbox-caption" id="lightboxCaption"></div>
   <div class="lightbox-counter" id="lightboxCounter"></div>
 </div>
 
+<template id="extra-dashuigou">
+<div class="dsg-data-box" id="dsgDataBox">
+  <svg id="dsgChart" data-chart-anim="1" viewBox="0 0 480 294" width="100%">
+    <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+    <g font-family="IBM Plex Mono" font-size="12" opacity="0.75">
+      <text x="16" y="15">與改造前同期相比 VS. SAME PERIOD</text>
+    </g>
+    <g stroke="currentColor" stroke-width="1" opacity="0.3"><line x1="16" y1="124" x2="236" y2="124"/></g>
+    <rect class="dsg-bar-pulse" data-anim-bar="1" style="--d:0ms" x="56" y="48" width="44" height="76" fill="currentColor" opacity="0.9"/>
+    <text class="dsg-kpi-num" x="78" y="38" text-anchor="middle" font-family="IBM Plex Mono" font-size="14.5" font-weight="700">+<tspan data-count="46" data-suffix="%" data-delay="0">46%</tspan></text>
+    <text x="78" y="140" text-anchor="middle" font-family="IBM Plex Mono" font-size="11.5" opacity="0.65">月均人流</text>
+    <rect class="dsg-bar-pulse dsg-bar-pulse--2" data-anim-bar="1" style="--d:120ms" x="136" y="92" width="44" height="32" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <text class="dsg-kpi-num" x="158" y="82" text-anchor="middle" font-family="IBM Plex Mono" font-size="14.5" font-weight="700">+<tspan data-count="19" data-suffix="%" data-delay="120">19%</tspan></text>
+    <text x="158" y="140" text-anchor="middle" font-family="IBM Plex Mono" font-size="11.5" opacity="0.65">營業額</text>
+    <text x="16" y="160" font-family="IBM Plex Mono" font-size="10" opacity="0.5">約略值 · 2024/07–08 vs. 2025/07–08</text>
+    <circle cx="355" cy="78" r="44" fill="none" stroke="currentColor" stroke-width="7.5" opacity="0.15"/>
+    <circle class="chart-badge-ring" data-anim-draw="1" data-arc-pct="0.95" style="--dur:1000ms;--d:80ms" cx="355" cy="78" r="44" fill="none" stroke="currentColor" stroke-width="7.5" stroke-dasharray="263 277" stroke-linecap="round" transform="rotate(-90 355 78)"/>
+    <circle id="dsgRingDot" class="oc-f" cx="355" cy="34" r="3.4" opacity="0.9"/>
+    <text class="dsg-kpi-num" x="355" y="74" text-anchor="middle" font-family="Space Grotesk" font-size="22" font-weight="700" data-count="95" data-suffix="%" data-delay="80">95%</text>
+    <text x="355" y="91" text-anchor="middle" font-family="IBM Plex Mono" font-size="10.5" opacity="0.65">滿意度</text>
+    <text x="355" y="144" text-anchor="middle" font-family="IBM Plex Mono" font-size="11.5">新客佔比 <tspan class="dsg-kpi-num" font-weight="700" data-count="62" data-suffix="%" data-delay="220">62%</tspan></text>
+    <line x1="16" y1="172" x2="464" y2="172" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" opacity="0.22"/>
+    <g font-family="IBM Plex Mono" font-size="11.5" opacity="0.75"><text x="16" y="191">月營運趨勢 MONTHLY TREND</text></g>
+    <g font-family="IBM Plex Mono" font-size="10.5" opacity="0.8">
+      <line x1="308" y1="187" x2="326" y2="187" stroke="currentColor" stroke-width="1.8"/><text x="330" y="191">人流</text>
+      <line x1="374" y1="187" x2="392" y2="187" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.7"/><text x="396" y="191">營業額</text>
+    </g>
+    <clipPath id="dsgReveal"><rect id="dsgRevealRect" x="16" y="196" width="448" height="66"/></clipPath>
+    <line x1="16" y1="258" x2="464" y2="258" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+    <line x1="177.7" y1="198" x2="177.7" y2="258" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" opacity="0.5"/>
+    <text x="181.7" y="252" font-family="IBM Plex Mono" font-size="10" opacity="0.6">完工</text>
+    <g opacity="0.14">
+      <polyline points="30.6,222.8 63.3,243.9 96.0,249.5 128.7,228.8 161.3,214.6 194.1,207.1 226.8,213.2 259.5,253.3 292.2,239.2 324.9,234.9 357.5,227.8 390.2,226.0 423.0,222.0 455.7,220.7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <polyline points="30.6,223.6 63.3,245.2 96.0,250.6 128.7,228.0 161.3,217.4 194.1,203.4 226.8,210.1 259.5,254.3 292.2,235.9 324.9,226.5 357.5,214.2 390.2,211.3 423.0,210.1 455.7,203.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </g>
+    <g id="dsgTrendLive" clip-path="url(#dsgReveal)">
+      <polyline points="30.6,222.8 63.3,243.9 96.0,249.5 128.7,228.8 161.3,214.6 194.1,207.1 226.8,213.2 259.5,253.3 292.2,239.2 324.9,234.9 357.5,227.8 390.2,226.0 423.0,222.0 455.7,220.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.6"/>
+      <polyline points="30.6,223.6 63.3,245.2 96.0,250.6 128.7,228.0 161.3,217.4 194.1,203.4 226.8,210.1 259.5,254.3 292.2,235.9 324.9,226.5 357.5,214.2 390.2,211.3 423.0,210.1 455.7,203.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle data-anim-dot="1" style="--d:0ms" cx="30.6" cy="223.6" r="2.8" fill="currentColor"/>
+      <circle data-anim-dot="1" style="--d:0ms" cx="63.3" cy="245.2" r="2.8" fill="currentColor"/>
+      <circle data-anim-dot="1" style="--d:0ms" cx="423.0" cy="210.1" r="2.8" fill="currentColor"/>
+      <circle data-anim-dot="1" style="--d:0ms" cx="455.7" cy="203.4" r="2.8" fill="currentColor"/>
+    </g>
+    <line id="dsgScanLine" class="oc-s" x1="30.6" y1="198" x2="30.6" y2="258" stroke-width="1" opacity="0"/>
+    <circle id="dsgScanDot" class="oc-f" cx="30.6" cy="223.6" r="3.6" opacity="0"/>
+    <circle id="dsgEndHalo" class="oc-s dsg-end-halo" cx="455.7" cy="203.4" r="4" fill="none" stroke-width="1.3" opacity="0"/>
+    <text x="30.6" y="272" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" opacity="0.55">24/07</text><text x="194.1" y="272" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" opacity="0.55">24/12</text><text x="259.5" y="272" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" opacity="0.55">25/02 年節</text><text x="455.7" y="272" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" opacity="0.55">25/08</text>
+    <text x="464" y="288" text-anchor="end" font-family="IBM Plex Mono" font-size="9.5" opacity="0.48">趨勢示意（未揭露絕對值）</text>
+  </svg>
+</div>
+</template>
 <template id="vis-dashuigou">
-<svg viewBox="0 0 480 336" width="100%">
-          <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
-          <g font-family="IBM Plex Mono" font-size="12.5" opacity="0.75">
-            <text x="30" y="16">與改造前同期相比 VS. SAME PERIOD</text>
-          </g>
-          <g stroke="currentColor" stroke-width="1" opacity="0.3"><line x1="30" y1="150" x2="250" y2="150"/></g>
-          <rect data-grow="1" x="70" y="58" width="46" height="92" fill="currentColor" opacity="0.9"/>
-          <text x="93" y="46" text-anchor="middle" font-family="IBM Plex Mono" font-size="15" font-weight="700">+<tspan data-count="46" data-suffix="%">46%</tspan></text>
-          <text x="93" y="168" text-anchor="middle" font-family="IBM Plex Mono" font-size="11.5" opacity="0.65">月均人流</text>
-          <rect data-grow="1" x="150" y="112" width="46" height="38" fill="none" stroke="currentColor" stroke-width="1.4"/>
-          <text x="173" y="100" text-anchor="middle" font-family="IBM Plex Mono" font-size="15" font-weight="700">+<tspan data-count="19" data-suffix="%">19%</tspan></text>
-          <text x="173" y="168" text-anchor="middle" font-family="IBM Plex Mono" font-size="11.5" opacity="0.65">營業額</text>
-          <text x="30" y="196" font-family="IBM Plex Mono" font-size="10.5" opacity="0.5">約略值 · 2024/07–08 vs. 2025/07–08</text>
-          <circle cx="345" cy="100" r="52" fill="none" stroke="currentColor" stroke-width="8" opacity="0.15"/>
-          <circle cx="345" cy="100" r="52" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="311 327" stroke-linecap="round" transform="rotate(-90 345 100)" data-ring="311 327"/>
-          <text x="345" y="94" text-anchor="middle" font-family="Space Grotesk" font-size="24" font-weight="700" data-count="95" data-suffix="%">95%</text>
-          <text x="345" y="112" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" opacity="0.65">滿意度</text>
-          <text x="345" y="176" text-anchor="middle" font-family="IBM Plex Mono" font-size="12">新客佔比 <tspan font-weight="700" data-count="62" data-suffix="%">62%</tspan></text>
-          <g font-family="IBM Plex Mono" font-size="11.5" opacity="0.75"><text x="30" y="222">月營運趨勢 MONTHLY TREND</text></g>
-          <g font-family="IBM Plex Mono" font-size="10.5" opacity="0.8">
-            <line x1="300" y1="218" x2="318" y2="218" stroke="currentColor" stroke-width="1.8"/><text x="322" y="222">人流</text>
-            <line x1="366" y1="218" x2="384" y2="218" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.7"/><text x="388" y="222">營業額</text>
-          </g>
-          <clipPath id="dsgReveal"><rect data-reveal="1" x="30" y="226" width="440" height="92"/></clipPath>
-          <line x1="30" y1="312" x2="460" y2="312" stroke="currentColor" stroke-width="1" opacity="0.3"/>
-          <line x1="185.2" y1="232" x2="185.2" y2="312" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" opacity="0.5"/>
-          <text x="189.2" y="306" font-family="IBM Plex Mono" font-size="10" opacity="0.6">完工</text>
-          <g clip-path="url(#dsgReveal)"><polyline points="44.0,263.5 75.4,292.5 106.8,300.3 138.2,271.7 169.5,252.2 200.9,241.8 232.3,250.2 263.7,305.5 295.1,286.0 326.5,280.1 357.8,270.4 389.2,267.8 420.6,262.3 452.0,260.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.6"/>
-          <polyline points="44.0,264.5 75.4,294.4 106.8,301.8 138.2,270.6 169.5,256.0 200.9,236.7 232.3,245.9 263.7,306.9 295.1,281.5 326.5,268.6 357.8,251.6 389.2,247.6 420.6,245.9 452.0,236.7" fill="none" stroke="currentColor" stroke-width="1.8"/>
-          <circle cx="44.0" cy="264.5" r="3" fill="currentColor"/><circle cx="75.4" cy="294.4" r="3" fill="currentColor"/><circle cx="420.6" cy="245.9" r="3" fill="currentColor"/><circle cx="452.0" cy="236.7" r="3" fill="currentColor"/></g>
-          <text x="44.0" y="328" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" opacity="0.55">24/07</text><text x="200.9" y="328" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" opacity="0.55">24/12</text><text x="263.7" y="328" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" opacity="0.55">25/02 年節</text><text x="452.0" y="328" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" opacity="0.55">25/08</text>
-        </svg>
+<div class="doc-gallery dsg-gallery" data-pair-gallery="1">
+  <span class="doc-gallery-label">改造前後實景 · 點擊並排放大</span>
+  <span class="dsg-section-label">01 / 地下室入口照明與視覺導引</span>
+  <div class="dsg-pair dsg-pair--hero">
+    <figure class="dsg-fig">
+      <button type="button" class="thumb-btn" data-pair-idx="0" data-before="images/wanhua-before-3.jpg" data-after="images/wanhua-after-3.jpg" data-before-label="入口改造前" data-after-label="入口改造後｜大型燈箱與指標牆" data-caption="大水溝二手屋 · 01 地下室入口改造前後對比">
+        <span class="dsg-badge">BEFORE</span>
+        <img src="images/wanhua-before-3-thumb.jpg" alt="大水溝二手屋地下室入口改造前" loading="lazy">
+      </button>
+      <figcaption class="dsg-figcap">入口改造前</figcaption>
+    </figure>
+    <figure class="dsg-fig">
+      <button type="button" class="thumb-btn" data-pair-idx="0" data-before="images/wanhua-before-3.jpg" data-after="images/wanhua-after-3.jpg" data-before-label="入口改造前" data-after-label="入口改造後｜大型燈箱與指標牆" data-caption="大水溝二手屋 · 01 地下室入口改造前後對比">
+        <span class="dsg-badge dsg-badge--after">AFTER</span>
+        <img src="images/wanhua-after-3-thumb.jpg" alt="大水溝二手屋地下室入口改造後：大型燈箱與指標牆" loading="lazy">
+      </button>
+      <figcaption class="dsg-figcap">入口改造後｜大型燈箱與指標牆</figcaption>
+    </figure>
+  </div>
+  <div class="dsg-sub-wrap">
+    <span class="dsg-section-label">02 / 內部維修站與動線重整</span>
+    <div class="dsg-pair dsg-pair--sub">
+      <figure class="dsg-fig">
+        <button type="button" class="thumb-btn" data-pair-idx="1" data-before="images/wanhua-before-5.jpg" data-after="images/wanhua-after-5.jpg" data-before-label="維修站改造前" data-after-label="維修站改造後｜以回收料再製" data-caption="大水溝二手屋 · 02 內部維修站改造前後對比">
+          <span class="dsg-badge">BEFORE</span>
+          <img src="images/wanhua-before-5-thumb.jpg" alt="大水溝二手屋內部維修站改造前" loading="lazy">
+        </button>
+        <figcaption class="dsg-figcap">維修站改造前</figcaption>
+      </figure>
+      <figure class="dsg-fig">
+        <button type="button" class="thumb-btn" data-pair-idx="1" data-before="images/wanhua-before-5.jpg" data-after="images/wanhua-after-5.jpg" data-before-label="維修站改造前" data-after-label="維修站改造後｜以回收料再製" data-caption="大水溝二手屋 · 02 內部維修站改造前後對比">
+          <span class="dsg-badge dsg-badge--after">AFTER</span>
+          <img src="images/wanhua-after-5-thumb.jpg" alt="大水溝二手屋維修站改造後：以回收料再製" style="object-position:50% 45%" loading="lazy">
+        </button>
+        <figcaption class="dsg-figcap">維修站改造後｜以回收料再製</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="dsg-marquee-wrap">
+    <div class="dsg-marquee-head">
+      <span class="dsg-section-label">03–05 / 更多改造前後實景</span>
+      <span class="dsg-marquee-hint">HOVER 暫停 · 點擊放大 B/A</span>
+    </div>
+    <div class="dsg-marquee">
+      <div class="dsg-marquee-track">
+        <div class="dsg-marquee-group">
+          <button type="button" class="thumb-btn dsg-mini-pair" data-pair-idx="2" data-before="images/wanhua-before-1.jpg" data-after="images/wanhua-after-1.jpg" data-before-label="外圍廊道改造前" data-after-label="入口指標牆改造後" data-caption="大水溝二手屋 · 03 外圍廊道與入口導引對比">
+            <span class="dsg-mini-imgs">
+              <span class="dsg-mini-cell"><span class="dsg-mini-tag">B</span><img src="images/wanhua-before-1-thumb.jpg" alt="外圍廊道改造前" loading="lazy"></span>
+              <span class="dsg-mini-cell"><span class="dsg-mini-tag dsg-mini-tag--a">A</span><img src="images/wanhua-after-1-thumb.jpg" alt="入口指標牆改造後" loading="lazy"></span>
+            </span>
+            <span class="dsg-mini-cap">03 外圍廊道 → 入口指標牆</span>
+          </button>
+          <button type="button" class="thumb-btn dsg-mini-pair" data-pair-idx="3" data-before="images/wanhua-before-2.jpg" data-after="images/wanhua-after-2.jpg" data-before-label="街口入口改造前" data-after-label="入口階梯與扶手改造後" data-caption="大水溝二手屋 · 04 街口視覺與階梯扶手對比">
+            <span class="dsg-mini-imgs">
+              <span class="dsg-mini-cell"><span class="dsg-mini-tag">B</span><img src="images/wanhua-before-2-thumb.jpg" alt="街口入口改造前" loading="lazy"></span>
+              <span class="dsg-mini-cell"><span class="dsg-mini-tag dsg-mini-tag--a">A</span><img src="images/wanhua-after-2-thumb.jpg" alt="入口階梯與扶手改造後" loading="lazy"></span>
+            </span>
+            <span class="dsg-mini-cap">04 街口入口 → 階梯扶手</span>
+          </button>
+          <button type="button" class="thumb-btn dsg-mini-pair" data-pair-idx="4" data-before="images/wanhua-before-4.jpg" data-after="images/wanhua-after-4.jpg" data-before-label="內部陳列區改造前" data-after-label="內部陳列區改造後" data-caption="大水溝二手屋 · 05 商品陳列調整（整理師）對比">
+            <span class="dsg-mini-imgs">
+              <span class="dsg-mini-cell"><span class="dsg-mini-tag">B</span><img src="images/wanhua-before-4-thumb.jpg" alt="內部陳列區改造前" loading="lazy"></span>
+              <span class="dsg-mini-cell"><span class="dsg-mini-tag dsg-mini-tag--a">A</span><img src="images/wanhua-after-4-thumb.jpg" alt="內部陳列區改造後" loading="lazy"></span>
+            </span>
+            <span class="dsg-mini-cap">05 商品陳列調整（整理師）</span>
+          </button>
+        </div>
+        <div class="dsg-marquee-group" aria-hidden="true">
+          <button type="button" class="thumb-btn dsg-mini-pair" tabindex="-1" data-pair-idx="2" data-before="images/wanhua-before-1.jpg" data-after="images/wanhua-after-1.jpg" data-before-label="外圍廊道改造前" data-after-label="入口指標牆改造後" data-caption="大水溝二手屋 · 03 外圍廊道與入口導引對比">
+            <span class="dsg-mini-imgs">
+              <span class="dsg-mini-cell"><span class="dsg-mini-tag">B</span><img src="images/wanhua-before-1-thumb.jpg" alt=""></span>
+              <span class="dsg-mini-cell"><span class="dsg-mini-tag dsg-mini-tag--a">A</span><img src="images/wanhua-after-1-thumb.jpg" alt=""></span>
+            </span>
+            <span class="dsg-mini-cap">03 外圍廊道 → 入口指標牆</span>
+          </button>
+          <button type="button" class="thumb-btn dsg-mini-pair" tabindex="-1" data-pair-idx="3" data-before="images/wanhua-before-2.jpg" data-after="images/wanhua-after-2.jpg" data-before-label="街口入口改造前" data-after-label="入口階梯與扶手改造後" data-caption="大水溝二手屋 · 04 街口視覺與階梯扶手對比">
+            <span class="dsg-mini-imgs">
+              <span class="dsg-mini-cell"><span class="dsg-mini-tag">B</span><img src="images/wanhua-before-2-thumb.jpg" alt=""></span>
+              <span class="dsg-mini-cell"><span class="dsg-mini-tag dsg-mini-tag--a">A</span><img src="images/wanhua-after-2-thumb.jpg" alt=""></span>
+            </span>
+            <span class="dsg-mini-cap">04 街口入口 → 階梯扶手</span>
+          </button>
+          <button type="button" class="thumb-btn dsg-mini-pair" tabindex="-1" data-pair-idx="4" data-before="images/wanhua-before-4.jpg" data-after="images/wanhua-after-4.jpg" data-before-label="內部陳列區改造前" data-after-label="內部陳列區改造後" data-caption="大水溝二手屋 · 05 商品陳列調整（整理師）對比">
+            <span class="dsg-mini-imgs">
+              <span class="dsg-mini-cell"><span class="dsg-mini-tag">B</span><img src="images/wanhua-before-4-thumb.jpg" alt=""></span>
+              <span class="dsg-mini-cell"><span class="dsg-mini-tag dsg-mini-tag--a">A</span><img src="images/wanhua-after-4-thumb.jpg" alt=""></span>
+            </span>
+            <span class="dsg-mini-cap">05 商品陳列調整（整理師）</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</template>
+<template id="extra-tzuchi">
+<div class="dsg-data-box" id="tzDataBox">
+  <svg id="tzChart" data-chart-anim="1" viewBox="0 0 480 206" width="100%">
+    <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+    <text x="16" y="16" font-family="IBM Plex Mono" font-size="12" opacity="0.75">中山八德惜福屋（北）· 月人流</text>
+    <g stroke="currentColor" stroke-width="1" opacity="0.3"><line x1="16" y1="154" x2="246" y2="154"/></g>
+    <rect class="dsg-bar-pulse" data-anim-bar="1" style="--d:0ms" x="54" y="80" width="44" height="74" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <text class="dsg-kpi-num" x="76" y="70" text-anchor="middle" font-family="IBM Plex Mono" font-size="14.5" data-count="912" data-delay="0">912</text>
+    <text x="76" y="171" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" opacity="0.65">2024/12</text>
+    <rect class="dsg-bar-pulse dsg-bar-pulse--2" data-anim-bar="1" style="--d:120ms" x="132" y="55" width="44" height="99" fill="currentColor" opacity="0.9"/>
+    <text class="dsg-kpi-num" x="154" y="45" text-anchor="middle" font-family="IBM Plex Mono" font-size="14.5" font-weight="700" data-count="1217" data-comma="1" data-delay="120">1,217</text>
+    <text x="154" y="171" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" opacity="0.65">2025/06</text>
+    <path d="M102,70 C116,52 122,52 130,56" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.22"/>
+    <path id="tzArrowLive" d="M102,70 C116,52 122,52 130,56" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.82" marker-end="url(#a2)"/>
+    <circle id="tzArrowDot" class="oc-f" cx="102" cy="70" r="3.4" opacity="0"/>
+    <circle id="tzPeakHalo" class="oc-s dsg-end-halo" cx="154" cy="55" r="4" fill="none" stroke-width="1.3" opacity="0"/>
+    <text class="dsg-kpi-num" x="188" y="106" text-anchor="start" font-family="Space Grotesk" font-size="16.5" font-weight="700">+<tspan data-count="33" data-suffix="%" data-delay="220">33%</tspan></text>
+    <text x="16" y="194" font-family="IBM Plex Mono" font-size="10" opacity="0.52">首週 20+ 媒體報導 · IG Reels 觀看逾 8 萬次</text>
+    <line x1="264" y1="26" x2="264" y2="184" stroke="currentColor" stroke-width="1" stroke-dasharray="2 6" opacity="0.45"/>
+    <circle class="chart-badge-ring" data-anim-draw="1" style="--dur:1000ms;--d:140ms" cx="370" cy="96" r="56" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-90 370 96)"/>
+    <circle id="tzRingDot" class="oc-f" cx="370" cy="40" r="3.4" opacity="0.9"/>
+    <text x="370" y="80" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="12">鳳山工坊（南）</text>
+    <text class="dsg-kpi-num" x="370" y="100" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk" font-size="13" font-weight="700">金點設計獎</text>
+    <text x="370" y="117" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="10.5" opacity="0.7">年度最佳設計獎</text>
+    <text x="370" y="174" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" opacity="0.6">從零規劃 · 三個子空間</text>
+  </svg>
+</div>
 </template>
 <template id="vis-tzuchi">
-<svg viewBox="0 0 480 205" width="100%">
-          <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
-          <text x="30" y="16" font-family="IBM Plex Mono" font-size="12.5" opacity="0.75">中山八德惜福屋（北）· 月人流</text>
-          <g stroke="currentColor" stroke-width="1" opacity="0.3"><line x1="30" y1="160" x2="250" y2="160"/></g>
-          <rect data-grow="1" x="70" y="84" width="46" height="76" fill="none" stroke="currentColor" stroke-width="1.4"/>
-          <text x="93" y="74" text-anchor="middle" font-family="IBM Plex Mono" font-size="15" data-count="912">912</text>
-          <text x="93" y="178" text-anchor="middle" font-family="IBM Plex Mono" font-size="11.5" opacity="0.65">2024/12</text>
-          <rect data-grow="1" x="150" y="59" width="46" height="101" fill="currentColor" opacity="0.9"/>
-          <text x="173" y="49" text-anchor="middle" font-family="IBM Plex Mono" font-size="15" font-weight="700" data-count="1217" data-comma="1">1,217</text>
-          <text x="173" y="178" text-anchor="middle" font-family="IBM Plex Mono" font-size="11.5" opacity="0.65">2025/06</text>
-          <g stroke="currentColor" stroke-width="1.3" fill="none" marker-end="url(#a2)">
-            <path d="M120,74 C135,56 140,56 148,60" opacity="0.6"/>
-          </g>
-          <text x="206" y="112" text-anchor="start" font-family="Space Grotesk" font-size="17" font-weight="700">+<tspan data-count="33" data-suffix="%">33%</tspan></text>
-          <text x="30" y="198" font-family="IBM Plex Mono" font-size="10.5" opacity="0.5">首週 20+ 媒體報導 · IG Reels 觀看逾 8 萬次</text>
-          <line x1="270" y1="30" x2="270" y2="185" stroke="currentColor" stroke-width="1" stroke-dasharray="2 6" opacity="0.45"/>
-          <circle cx="375" cy="100" r="58" fill="none" stroke="currentColor" stroke-width="1.5"/>
-          <text x="379" y="84" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="12.5">鳳山工坊（南）</text>
-          <text x="375" y="104" text-anchor="middle" dominant-baseline="central" font-family="Space Grotesk" font-size="13" font-weight="700">金點設計獎</text>
-          <text x="375" y="121" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono" font-size="11" opacity="0.7">年度最佳設計獎</text>
-          <text x="375" y="178" text-anchor="middle" font-family="IBM Plex Mono" font-size="11.5" opacity="0.6">從零規劃 · 三個子空間</text>
-        </svg>
+<div class="doc-gallery dsg-gallery">
+  <span class="doc-gallery-label">兩據點現場實景 · 點擊放大</span>
+  <span class="dsg-section-label">01 / 中山八德惜福屋（北）</span>
+  <div class="dsg-pair dsg-pair--hero">
+    <figure class="dsg-fig">
+      <button type="button" class="thumb-btn" data-full="images/zhongshan-before.jpg" data-caption="中山八德惜福屋（北）｜BEFORE 入口改造前">
+        <span class="dsg-badge">BEFORE</span>
+        <img src="images/zhongshan-before-thumb.jpg" alt="中山八德惜福屋入口改造前" style="object-position:62% 50%" loading="lazy">
+      </button>
+      <figcaption class="dsg-figcap">入口改造前</figcaption>
+    </figure>
+    <figure class="dsg-fig">
+      <button type="button" class="thumb-btn" data-full="images/zhongshan-4.jpg" data-caption="中山八德惜福屋（北）｜AFTER 入口改造後：門面與品牌識別更新">
+        <span class="dsg-badge dsg-badge--after">AFTER</span>
+        <img src="images/zhongshan-4-thumb.jpg" alt="中山八德惜福屋入口改造後" style="object-position:56% 50%" loading="lazy">
+      </button>
+      <figcaption class="dsg-figcap">入口改造後｜門面與識別更新</figcaption>
+    </figure>
+  </div>
+  <div class="tz-thumb-strip" aria-label="中山八德惜福屋其餘現場實景">
+    <figure class="tz-thumb-fig">
+      <button type="button" class="thumb-btn" data-full="images/zhongshan-2.jpg" data-caption="中山八德惜福屋（北）｜回收物再製傢俱（舊浴缸改製茶几、回收網球改製座椅）"><img src="images/zhongshan-2-thumb.jpg" alt="中山八德惜福屋回收物再製傢俱：舊浴缸茶几與回收網球椅" loading="lazy"></button>
+      <figcaption class="tz-thumb-cap" title="回收物再製傢俱（舊浴缸茶几・網球椅）">回收物再製傢俱</figcaption>
+    </figure>
+    <figure class="tz-thumb-fig">
+      <button type="button" class="thumb-btn" data-full="images/zhongshan-1.jpg" data-caption="中山八德惜福屋（北）｜品牌主牆與閱讀區"><img src="images/zhongshan-1-thumb.jpg" alt="中山八德惜福屋品牌主牆與閱讀區" loading="lazy"></button>
+      <figcaption class="tz-thumb-cap">品牌主牆與閱讀區</figcaption>
+    </figure>
+    <figure class="tz-thumb-fig">
+      <button type="button" class="thumb-btn" data-full="images/zhongshan-3.jpg" data-caption="中山八德惜福屋（北）｜永續材料展示牆"><img src="images/zhongshan-3-thumb.jpg" alt="中山八德惜福屋永續材料展示牆" loading="lazy"></button>
+      <figcaption class="tz-thumb-cap">永續材料展示牆</figcaption>
+    </figure>
+  </div>
+  <div class="dsg-sub-wrap">
+    <span class="dsg-section-label">02 / 鳳山工坊（南）</span>
+    <div class="dsg-pair dsg-pair--sub">
+      <figure class="dsg-fig">
+        <button type="button" class="thumb-btn" data-full="images/fongshan-before.jpg" data-caption="鳳山工坊（南）｜BEFORE 空間改造施工前">
+          <span class="dsg-badge">BEFORE</span>
+          <img src="images/fongshan-before-thumb.jpg" alt="鳳山工坊空間改造施工前" loading="lazy">
+        </button>
+        <figcaption class="dsg-figcap">空間改造前</figcaption>
+      </figure>
+      <figure class="dsg-fig">
+        <button type="button" class="thumb-btn" data-full="images/fongshan-after-wide.jpg" data-caption="鳳山工坊（南）｜AFTER 改造後：丹寧循環工坊全景">
+          <span class="dsg-badge dsg-badge--after">AFTER</span>
+          <img src="images/fongshan-after-wide-thumb.jpg" alt="鳳山工坊改造後丹寧循環工坊全景" loading="lazy">
+        </button>
+        <figcaption class="dsg-figcap">改造後｜丹寧循環工坊全景</figcaption>
+      </figure>
+    </div>
+    <div class="tz-thumb-strip" aria-label="鳳山工坊其餘現場實景">
+      <figure class="tz-thumb-fig">
+        <button type="button" class="thumb-btn" data-full="images/fongshan-workshop.jpg" data-caption="鳳山工坊（南）｜丹寧再製與工藝實作現場"><img src="images/fongshan-workshop-thumb.jpg" alt="鳳山工坊丹寧再製與工藝實作現場" loading="lazy"></button>
+        <figcaption class="tz-thumb-cap">丹寧再製實作現場</figcaption>
+      </figure>
+      <figure class="tz-thumb-fig">
+        <button type="button" class="thumb-btn" data-full="images/fongshan-4.jpg" data-caption="鳳山工坊（南）｜青年中心移動圓環座（可拆為四半並附滾輪依活動彈性調整，上方坐墊由慈濟師姐以回收牛仔布手工縫製）"><img src="images/fongshan-4-thumb.jpg" alt="鳳山工坊青年中心可移動丹寧圓環座" loading="lazy"></button>
+        <figcaption class="tz-thumb-cap" title="青年中心｜可移動丹寧圓環座">青年中心｜移動圓環座</figcaption>
+      </figure>
+      <figure class="tz-thumb-fig">
+        <button type="button" class="thumb-btn" data-full="images/fongshan-1.jpg" data-caption="鳳山工坊（南）｜工坊入口意象"><img src="images/fongshan-1-thumb.jpg" alt="鳳山工坊入口意象" loading="lazy"></button>
+        <figcaption class="tz-thumb-cap">工坊入口意象</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+</template>
+<template id="extra-zerozero">
+<div class="dsg-data-box">
+  <svg id="zzChart" data-chart-anim="1" viewBox="0 0 480 176" width="100%">
+    <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+    <!-- Top arc: Online -> Offline (exact mirror across cy=88) -->
+    <path id="zzArcTop" d="M106,68 C162,10 318,10 374,68" fill="none" stroke="currentColor" stroke-width="1.35" opacity="0.62" marker-end="url(#a3)"/>
+    <!-- Bottom arc: Offline -> Online (exact mirror across cy=88) -->
+    <path id="zzArcBot" d="M374,108 C318,166 162,166 106,108" fill="none" stroke="currentColor" stroke-width="1.25" stroke-dasharray="4 3" opacity="0.48" marker-end="url(#a3)"/>
+    <!-- Simultaneous dual-direction flywheel dots -->
+    <circle id="zzDotTop" class="oc-f" cx="106" cy="68" r="3.6" opacity="0"/>
+    <circle id="zzDotBot" cx="374" cy="108" r="2.9" fill="currentColor" opacity="0"/>
+    <!-- Top Pill Badge (centered on exact top apex y=24.5) -->
+    <g>
+      <rect class="zz-pill-bg" x="171" y="13.5" width="138" height="22" rx="11"/>
+      <text x="240" y="24.5" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, Noto Sans TC" font-size="9.5" letter-spacing="0.03em" opacity="0.92">導流到站 · 預約取貨</text>
+    </g>
+    <!-- Bottom Pill Badge (centered on exact bottom apex y=151.5) -->
+    <g>
+      <rect class="zz-pill-bg zz-pill-bg--sub" x="171" y="140.5" width="138" height="22" rx="11"/>
+      <text x="240" y="151.5" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, Noto Sans TC" font-size="9.5" letter-spacing="0.03em" opacity="0.82">回收上架 · 會員積點</text>
+    </g>
+    <!-- Left Node: 線上商城 (cy=88) -->
+    <circle id="zzHaloL" class="oc-s zz-node-halo" cx="76" cy="88" r="36" fill="none" stroke-width="1.5"/>
+    <circle class="chart-badge-ring" data-anim-draw="1" style="--dur:850ms;--d:0ms" cx="76" cy="88" r="31" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(-90 76 88)"/>
+    <text x="76" y="80" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" letter-spacing="0.08em" opacity="0.52">ONLINE</text>
+    <text class="dsg-kpi-num" x="76" y="97" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="11.5" font-weight="700">線上商城</text>
+    <text x="76" y="141" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="8.2" opacity="0.62">二手惜物 · 再生商品 · 透明物況</text>
+    <!-- Right Node: 實體據點 (cy=88) -->
+    <circle id="zzHaloR" class="oc-s zz-node-halo zz-node-halo--r" cx="404" cy="88" r="36" fill="none" stroke-width="1.5"/>
+    <circle class="chart-badge-ring" data-anim-draw="1" style="--dur:850ms;--d:160ms" cx="404" cy="88" r="31" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(-90 404 88)"/>
+    <text x="404" y="80" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" letter-spacing="0.08em" opacity="0.52">OFFLINE</text>
+    <text class="dsg-kpi-num" x="404" y="97" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="11.5" font-weight="700">實體據點</text>
+    <text x="404" y="141" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="8.0" opacity="0.62">ReUseShop · 資源回收 · 環境教育</text>
+    <!-- Center Hub: uppercase O2O (centered on cy=88) -->
+    <text class="dsg-kpi-num" x="240" y="87" text-anchor="middle" font-family="Noto Sans TC, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="700" letter-spacing="0.08em">O2O</text>
+    <text x="240" y="104" text-anchor="middle" font-family="IBM Plex Mono, Noto Sans TC" font-size="10" opacity="0.6">循環體驗</text>
+  </svg>
+</div>
 </template>
 <template id="vis-zerozero">
-<svg viewBox="0 0 480 260" width="100%">
-          <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
-          <circle cx="240" cy="130" r="88" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 7" opacity="0.55"/>
-          <path d="M240,42 A88,88 0 0 1 320,150" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#a2)"/>
-          <path d="M240,218 A88,88 0 0 1 160,110" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#a2)"/>
-          <circle cx="240" cy="42" r="26" fill="none" stroke="currentColor" stroke-width="1.4"/>
-          <text x="240" y="38" text-anchor="middle" font-family="IBM Plex Mono" font-size="11.5">線上</text>
-          <text x="240" y="50" text-anchor="middle" font-family="IBM Plex Mono" font-size="10.5" opacity="0.6">下單</text>
-          <circle cx="240" cy="218" r="26" fill="none" stroke="currentColor" stroke-width="1.4"/>
-          <text x="240" y="214" text-anchor="middle" font-family="IBM Plex Mono" font-size="11.5">線下</text>
-          <text x="240" y="226" text-anchor="middle" font-family="IBM Plex Mono" font-size="10.5" opacity="0.6">取貨</text>
-          <text x="240" y="134" text-anchor="middle" font-family="Space Grotesk" font-size="16" font-weight="700">O2O</text>
-          <text x="240" y="148" text-anchor="middle" font-family="IBM Plex Mono" font-size="10.5" opacity="0.6">循環體驗</text>
-        </svg>
-        <div class="video-demo">
-          <video autoplay loop muted playsinline poster="images/dafeng-demo-poster.jpg">
-            <source src="images/dafeng-demo.mp4" type="video/mp4">
-          </video>
-          <span class="video-demo-label">zero zero 商城操作實錄</span>
-        </div>
+<div class="doc-gallery dsg-gallery">
+  <span class="doc-gallery-label">O2O 雙軌落地 · 點擊實景放大</span>
+  <span class="dsg-section-label">01 / ONLINE · zero zero 商城操作實錄</span>
+  <div class="video-demo">
+    <div class="zz-video-frame">
+      <video autoplay loop muted playsinline poster="images/dafeng-demo-poster.jpg">
+        <source src="images/dafeng-demo.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+  <div class="dsg-sub-wrap">
+    <span class="dsg-section-label">02 / OFFLINE · 線下實體循環據點</span>
+    <figure class="dsg-fig">
+      <button type="button" class="thumb-btn zz-space-btn" data-full="images/zerozero-space.jpg" data-caption="大豐環保科技 zero zero｜線下實體循環據點（翻轉回收站負面印象，結合零浪費／零消費分區陳列與取貨體驗）">
+        <span class="dsg-badge dsg-badge--after">OFFLINE</span>
+        <img src="images/zerozero-space-thumb.jpg" alt="大豐環保 zero zero 線下實體循環據點實景" style="object-position:50% 48%" loading="lazy">
+      </button>
+      <figcaption class="dsg-figcap">實體循環據點｜零浪費分區陳列與線下取貨空間</figcaption>
+    </figure>
+  </div>
+</div>
 </template>
 <template id="vis-lightitup">
-<svg viewBox="0 0 620 236" width="100%">
-          <g stroke="currentColor" stroke-width="1" opacity="0.5">
-            <line x1="112" y1="48" x2="187" y2="48" marker-end="url(#a1)"/>
-            <line x1="247" y1="48" x2="322" y2="48" marker-end="url(#a1)"/>
+<svg id="luChart" data-chart-anim="1" viewBox="0 0 620 236" width="100%">
+          <g stroke="currentColor" stroke-width="1" opacity="0.24">
+            <line x1="112" y1="48" x2="187" y2="48"/>
+            <line x1="247" y1="48" x2="322" y2="48"/>
+          </g>
+          <g stroke="currentColor" stroke-width="1.1" opacity="0.6">
+            <line id="luArrow1" data-anim-draw="1" style="--dur:650ms;--d:220ms" x1="112" y1="48" x2="187" y2="48" marker-end="url(#a1)"/>
+            <line id="luArrow2" data-anim-draw="1" style="--dur:650ms;--d:380ms" x1="247" y1="48" x2="322" y2="48" marker-end="url(#a1)"/>
           </g>
           <g fill="none" stroke="currentColor" stroke-width="1.4">
-            <circle cx="80" cy="48" r="28"/>
-            <circle cx="215" cy="48" r="28"/>
-            <circle cx="350" cy="48" r="28"/>
+            <circle class="chart-badge-ring" data-anim-draw="1" style="--dur:850ms;--d:0ms" cx="80" cy="48" r="28" transform="rotate(-90 80 48)"/>
+            <circle class="chart-badge-ring" data-anim-draw="1" style="--dur:850ms;--d:160ms" cx="215" cy="48" r="28" transform="rotate(-90 215 48)"/>
+            <circle class="chart-badge-ring" data-anim-draw="1" style="--dur:850ms;--d:320ms" cx="350" cy="48" r="28" transform="rotate(-90 350 48)"/>
           </g>
+          <!-- Orbital purple dots around the 3 circular-economy stages -->
+          <circle id="luOrb1" class="oc-f" cx="80" cy="20" r="3.2" opacity="0.85"/>
+          <circle id="luOrb2" class="oc-f" cx="215" cy="20" r="3.2" opacity="0.85"/>
+          <circle id="luOrb3" class="oc-f" cx="350" cy="20" r="3.2" opacity="0.85"/>
           <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
-            <path d="M84.1,36.7 A12,12 0 1 1 72.3,38.8"/>
-            <path d="M219.1,36.7 A12,12 0 1 1 207.3,38.8"/>
-            <path d="M354.1,36.7 A12,12 0 1 1 342.3,38.8"/>
+            <path data-anim-draw="1" style="--dur:700ms;--d:180ms" d="M84.1,36.7 A12,12 0 1 1 72.3,38.8"/>
+            <path data-anim-draw="1" style="--dur:700ms;--d:320ms" d="M219.1,36.7 A12,12 0 1 1 207.3,38.8"/>
+            <path data-anim-draw="1" style="--dur:700ms;--d:460ms" d="M354.1,36.7 A12,12 0 1 1 342.3,38.8"/>
           </g>
-          <g fill="currentColor">
+          <g fill="currentColor" data-anim-fade="1" style="--d:480ms">
             <polygon points="75.3,36.3 68.1,37.2 73.2,43.2"/>
             <polygon points="210.3,36.3 203.1,37.2 208.2,43.2"/>
             <polygon points="345.3,36.3 338.1,37.2 343.2,43.2"/>
           </g>
-          <g font-family="IBM Plex Mono" text-anchor="middle">
+          <g font-family="IBM Plex Mono" text-anchor="middle" data-anim-fade="1" style="--d:300ms">
             <text x="80" y="93" font-size="12" opacity="0.85">消費影響力循環</text>
             <text x="80" y="105" font-size="10.5" opacity="0.55">賦予不完美價值</text>
             <text x="215" y="93" font-size="12" opacity="0.85">生命週期再延長</text>
             <text x="215" y="105" font-size="10.5" opacity="0.55">舊機整新再售</text>
             <text x="350" y="93" font-size="12" opacity="0.85">產品新生新循環</text>
             <text x="350" y="105" font-size="10.5" opacity="0.55">分解再生原料</text>
-            <text x="80" y="126" font-size="12" font-weight="500" letter-spacing="0.5">A+ A A-</text>
-            <text x="215" y="126" font-size="12" font-weight="500" letter-spacing="0.5">R1 R2</text>
-            <text x="350" y="126" font-size="12" font-weight="500" letter-spacing="0.5">Rn</text>
+            <text class="dsg-kpi-num" x="80" y="126" font-size="12" font-weight="500" letter-spacing="0.5">A+ A A-</text>
+            <text class="dsg-kpi-num" x="215" y="126" font-size="12" font-weight="500" letter-spacing="0.5">R1 R2</text>
+            <text class="dsg-kpi-num" x="350" y="126" font-size="12" font-weight="500" letter-spacing="0.5">Rn</text>
           </g>
 
           <!-- Emphasis: design regeneration & member reward loop -->
-          <path d="M362,120 C420,150 440,95 495,62" fill="none" class="oc-s" stroke="#B84DFF" stroke-width="1.3" stroke-dasharray="1 5" opacity="0.9"/>
-          <rect x="385" y="150" width="168" height="24" fill="none" class="oc-s" stroke="#B84DFF" stroke-width="1" opacity="0.85"/>
-          <text x="469" y="166" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" class="oc-f" fill="#B84DFF" font-weight="500">報廢產品再製轉化會員贈品</text>
-          <g transform="translate(497,55) rotate(45)" fill="none" class="oc-s" stroke="#B84DFF" stroke-width="1.4">
-            <rect x="-8" y="-8" width="16" height="16"/>
+          <g data-anim-fade="1" style="--d:520ms">
+            <path d="M362,120 C420,150 440,95 495,62" fill="none" class="oc-s" stroke="#B84DFF" stroke-width="1.2" stroke-dasharray="1 5" opacity="0.28"/>
+            <path id="luRegenLive" d="M362,120 C420,150 440,95 495,62" fill="none" class="oc-s" stroke="#B84DFF" stroke-width="1.6" stroke-dasharray="1 5" opacity="0.95"/>
+            <circle id="luRegenDot" class="oc-f" cx="362" cy="120" r="3.6" opacity="0"/>
+            <circle id="luDiamondHalo" class="oc-s dsg-end-halo" cx="497" cy="55" r="7" fill="none" stroke-width="1.3" opacity="0"/>
+            <rect x="385" y="150" width="168" height="24" fill="none" class="oc-s" stroke="#B84DFF" stroke-width="1" opacity="0.85"/>
+            <text x="469" y="166" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" class="oc-f" fill="#B84DFF" font-weight="500">報廢產品再製轉化會員贈品</text>
+            <g transform="translate(497,55) rotate(45)" fill="none" class="oc-s" stroke="#B84DFF" stroke-width="1.4">
+              <rect x="-8" y="-8" width="16" height="16"/>
+            </g>
+            <text x="520" y="52" font-family="IBM Plex Mono" font-size="13" font-weight="700" class="oc-f" fill="#B84DFF">設計再生與</text>
+            <text x="520" y="67" font-family="IBM Plex Mono" font-size="13" font-weight="700" class="oc-f" fill="#B84DFF">會員回饋機制</text>
+            <text x="520" y="84" font-family="IBM Plex Mono" font-size="10.5" class="oc-f" fill="#B84DFF" opacity="0.75">廢棄機身以設計</text>
+            <text x="520" y="98" font-family="IBM Plex Mono" font-size="10.5" class="oc-f" fill="#B84DFF" opacity="0.75">轉譯再利用</text>
           </g>
-          <text x="520" y="52" font-family="IBM Plex Mono" font-size="13" font-weight="700" class="oc-f" fill="#B84DFF">設計再生與</text>
-          <text x="520" y="67" font-family="IBM Plex Mono" font-size="13" font-weight="700" class="oc-f" fill="#B84DFF">會員回饋機制</text>
-          <text x="520" y="84" font-family="IBM Plex Mono" font-size="10.5" class="oc-f" fill="#B84DFF" opacity="0.75">廢棄機身以設計</text>
-          <text x="520" y="98" font-family="IBM Plex Mono" font-size="10.5" class="oc-f" fill="#B84DFF" opacity="0.75">轉譯再利用</text>
 
           <line x1="30" y1="141" x2="380" y2="141" stroke="currentColor" stroke-width="1" opacity="0.2"/>
-          <text x="215" y="158" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" opacity="0.5">循環經濟商業模式 · RESTYLE 2050</text>
-          <text x="215" y="180" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" opacity="0.7">工作坊參與者 WORKSHOP</text>
-          <g stroke="currentColor" stroke-width="1.2" fill="none">
-            <circle cx="215" cy="195" r="9"/><circle cx="187" cy="208" r="9"/><circle cx="243" cy="208" r="9"/>
-            <circle cx="215" cy="221" r="9"/>
-            <line x1="194" y1="211" x2="208" y2="218" opacity="0.4"/>
-            <line x1="222" y1="218" x2="236" y2="211" opacity="0.4"/>
-            <line x1="194" y1="205" x2="208" y2="198" opacity="0.4"/>
-            <line x1="222" y1="198" x2="236" y2="205" opacity="0.4"/>
+          <g data-anim-fade="1" style="--d:600ms">
+            <text x="215" y="158" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" opacity="0.5">循環經濟商業模式 · RESTYLE 2050</text>
+            <text x="215" y="180" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" opacity="0.7">工作坊參與者 WORKSHOP</text>
+            <g stroke="currentColor" stroke-width="1.2" fill="none">
+              <circle cx="215" cy="195" r="9"/><circle cx="187" cy="208" r="9"/><circle cx="243" cy="208" r="9"/>
+              <circle cx="215" cy="221" r="9"/>
+              <line x1="194" y1="211" x2="208" y2="218" opacity="0.4"/>
+              <line x1="222" y1="218" x2="236" y2="211" opacity="0.4"/>
+              <line x1="194" y1="205" x2="208" y2="198" opacity="0.4"/>
+              <line x1="222" y1="198" x2="236" y2="205" opacity="0.4"/>
+            </g>
           </g>
         </svg>
         <div class="doc-gallery-label" style="margin-top:10px; text-transform:none; letter-spacing:0.02em;">示意圖依 restyle2050 循環模式重新繪製，非原始素材</div>
@@ -1802,34 +2560,15 @@ const CASES = [
     code: "NO. TZUCHI—01 · 2024–2026",
     methods: ["diagnosis","research","stakeholder","tracking"],
     cardCode: "NO. TZUCHI—01",
-    cardName: "慈濟基金會\n雙據點惜福屋",
+    cardName: "慈濟基金會\n鳳山工坊",
     badge: {"type": "award", "text": "🏆 2026 金點設計獎 年度最佳設計獎"},
     title: "同一個品牌，\n兩種挑戰",
-    desc: "同一個慈濟品牌，北部的中山八德惜福屋與南部的鳳山工坊，面對截然不同的挑戰——前者需要優化既有據點，後者要從零建立服務模式。北部惜福屋面對**志工高齡化、流程未標準化**等問題，我以訪談與志工工作坊釐清現況，後續內裝與傢俱皆以回收物再製，並導入**人流追蹤機制**驗證成效：改造後 7 個月內，**月人流由 912 人次成長至 1,217 人次（約 +33%）**，上線一週內獲得**超過 20 則媒體報導**，設研院官方 IG Reels 累計**觀看逾 8 萬次**。南部鳳山靜思堂由我負責從零規劃空間，確立以**丹寧循環**為主軸的「鳳山工坊」，整合**丹寧再製、家電維修、青年中心**三個子空間，內裝與傢俱**約 90% 以回收物再製**（廢棄課桌椅、角鋼、木角料等），並於 2026 年**榮獲金點設計獎年度最佳設計獎（整合設計類）**。",
-    tags: ["雙據點策略", "人流追蹤", "媒體聲量"],
+    desc: "同一個慈濟品牌，北部的中山八德惜福屋與南部的鳳山工坊，面對截然不同的挑戰——前者需優化既有據點營運，後者需從零建立服務模式。北部惜福屋面對志工高齡化與流程未標準化等痛點，透過訪談與志工工作坊釐清現況，優化場域動線與作業配置（內裝與傢俱皆以回收材打造），並導入人流追蹤機制驗證成效：改造後 7 個月內，月人流由 **912 人次成長至 1,217 人次（約 +33%）**，上線一週內獲**逾 20 則媒體報導**，設研院官方 IG Reels 累計**觀看逾 8 萬次**。南部鳳山靜思堂則延續中山八德的改造經驗，以在地既有的丹寧回收為基礎，從零規劃服務動線與空間機能，打造「鳳山工坊」，整合丹寧再製、家電維修與青年中心三個子空間；內裝與傢俱**約 90% 以回收物再製**（廢棄課桌椅、角鋼、木角料等），並於 **2026 年榮獲金點設計獎年度最佳設計獎**（整合設計類）。",
+    tags: ["雙據點策略", "服務設計", "回收材再製", "人流數據追蹤"],
     facts: [
-      ["Role", "空間規劃／跨據點協調"],
-      ["Partner", "Atelier AGI\n廢物救星"],
+      ["Role", "專案管理\n流程規劃\n跨據點協調"],
+      ["Partner", "Atelier AGI（空間設計）\n廢物救星（產品設計）"],
       ["Status", "北部 2024 完工\n南部 2026 完工"],
-    ],
-    galleries: [
-      {
-        label: "兩據點現場實景 · 點擊放大", layout: "cols",
-        groups: [
-          { label: "中山八德惜福屋（北）", items: [
-            {"full": "images/zhongshan-1.jpg", "caption": "中山八德惜福屋", "alt": "中山八德惜福屋"},
-            {"full": "images/zhongshan-2.jpg", "caption": "中山八德惜福屋", "alt": "中山八德惜福屋"},
-            {"full": "images/zhongshan-3.jpg", "caption": "中山八德惜福屋", "alt": "中山八德惜福屋"},
-            {"full": "images/zhongshan-4.jpg", "caption": "中山八德惜福屋", "alt": "中山八德惜福屋"},
-          ] },
-          { label: "鳳山工坊（南）", items: [
-            {"full": "images/fongshan-1.jpg", "caption": "鳳山工坊", "alt": "鳳山工坊"},
-            {"full": "images/fongshan-2.jpg", "caption": "鳳山工坊", "alt": "鳳山工坊"},
-            {"full": "images/fongshan-3.jpg", "caption": "鳳山工坊", "alt": "鳳山工坊"},
-            {"full": "images/fongshan-4.jpg", "caption": "鳳山工坊", "alt": "鳳山工坊"},
-          ] },
-        ],
-      },
     ],
   },
   {
@@ -1856,11 +2595,11 @@ const CASES = [
     cardCode: "NO. ZEROZERO—03",
     cardName: "大豐環保科技\nzero zero 商城",
     badge: {"type": "delivered", "text": "✓ 平台已交付上線"},
-    title: "大豐環保科技\nzero zero O2O商城",
-    desc: "在五個案例中，zero zero 是唯一從研究走進電商前台的作品。大豐環保科技希望把傳統回收站轉型為具備數位流通與社群連結能力的循環基地，我參與線上商城 zero zero 的產品規劃與服務設計，透過**顧客旅程共創工作坊**，串接線上下單與線下據點取貨的 **O2O 體驗**，逐步解決資訊不透明、場域負面印象與人力依賴等痛點，並以顧客旅程地圖分析三類使用者需求，規劃**商城資訊架構與會員點數機制**，打造數位商城與實體營運雙軌模式，朝**零廢棄、零污染**的資源循環目標邁進。商城平台已建置上線交付，商品上架與營運由企業端接手。",
-    tags: ["O2O 體驗設計", "資訊架構規劃", "已交付上線"],
+    title: "大豐環保科技\nzero zero O2O 商城",
+    desc: "大豐環保科技希望翻轉傳統回收站的嫌惡印象，轉型為具備數位流通與社群連結能力的循環基地。本案中，我主導**前期產品規劃與服務設計**，透過與大豐團隊共創，整合「回收本業、二手選物與環境教育」三大目標，解決回收去向不明、場域體驗不佳與有價值二手物缺乏流通管道等痛點；並以金馬站 ReUseShop 示範貨櫃為實體據點，規劃 **zero zero 線上商城資訊架構**（涵蓋二手惜物與再生商品），串接線上下單、據點取貨的 **O2O 雙軌營運模式**。平台已於 2026 年初建置上線交付，後續商品上架與營運由企業端接手。",
+    tags: ["O2O 體驗設計", "資訊架構規劃", "循環電商規劃", "利害關係人共創"],
     facts: [
-      ["Role", "需求分析\n資訊架構規劃"],
+      ["Role", "專案管理\n需求分析\n資訊架構"],
       ["Partner", "白質設計"],
       ["Status", "平台已交付\n商品上架由企業端進行"],
     ],
@@ -1874,33 +2613,12 @@ const CASES = [
     cardCode: "NO. DASHUIGOU—04",
     cardName: "大水溝\n二手屋場域改造",
     title: "大水溝二手屋\n場域改造",
-    desc: "萬華大水溝二手屋，是我於台灣設計研究院推動循環經濟示範計畫中，數據最完整的一個場域案例。透過問卷調查、實地行為觀察與深度訪談，我精準定位出**「入口暗淡、指示不清」是核心流失痛點**，並據此將改造重點**由內部陳列轉向入口體驗與指引**，產出一份可複製到其他二手服務空間的**設計指引文件**。改造前建立人流與營業額基準，改造後持續追蹤：與改造前同期相比，**月均人流成長約 46%**、**營業額成長約 19%**；2025 年 2 月的低谷經店長訪談確認為年節季節性影響，排除後整體趨勢持續向上。問卷**顧客滿意度達 95%**，**62% 為首次到訪顧客**。",
-    tags: ["入口體驗優化", "顧客旅程地圖", "設計指引文件", "前後數據追蹤"],
+    desc: "萬華大水溝二手屋，是我於台灣設計研究院推動循環經濟示範計畫中，數據最完整的一個場域改造案例。透過問卷調查、實地行為觀察與深度訪談，定位出**『地下室入口昏暗、標示不清』**是核心流失痛點，並據此將改造重心優先放在**入口照明與視覺導引**，內部空間則同步重整維修站（導入回收材製作之桌櫃與動線規劃）及部分視覺輸出。改造前建立人流與營業額基準，改造後持續追蹤：與改造前同期相比，**月均人流成長約 46%**、**營業額成長約 19%**；2025 年 2 月的低谷經店長訪談確認為年節季節性影響，排除後整體趨勢持續向上。問卷顯示**顧客滿意度達 95%**，且 **62% 為首次到訪新客**，驗證入口改造有效降低進店門檻。",
+    tags: ["入口體驗優化", "指標設計", "回收物再利用", "前後數據追蹤"],
     facts: [
-      ["Role", "使用者研究\n成效追蹤"],
-      ["Partner", "玩美文創"],
-      ["Status", "2024 完成 · 持續營運"],
-    ],
-    galleries: [
-      {
-        label: "改造前後實景 · 點擊放大", layout: "cols",
-        groups: [
-          { label: "改造前 BEFORE", items: [
-            {"full": "images/wanhua-before-1.jpg", "caption": "大水溝二手屋 · 改造前", "alt": "大水溝二手屋改造前"},
-            {"full": "images/wanhua-before-2.jpg", "caption": "大水溝二手屋 · 改造前", "alt": "大水溝二手屋改造前"},
-            {"full": "images/wanhua-before-3.jpg", "caption": "大水溝二手屋 · 改造前", "alt": "大水溝二手屋改造前"},
-            {"full": "images/wanhua-before-4.jpg", "caption": "大水溝二手屋 · 改造前", "alt": "大水溝二手屋改造前"},
-            {"full": "images/wanhua-before-5.jpg", "caption": "大水溝二手屋 · 改造前", "alt": "大水溝二手屋改造前"},
-          ] },
-          { label: "改造後 AFTER", items: [
-            {"full": "images/wanhua-after-1.jpg", "caption": "大水溝二手屋 · 改造後", "alt": "大水溝二手屋改造後"},
-            {"full": "images/wanhua-after-2.jpg", "caption": "大水溝二手屋 · 改造後", "alt": "大水溝二手屋改造後"},
-            {"full": "images/wanhua-after-3.jpg", "caption": "大水溝二手屋 · 改造後", "alt": "大水溝二手屋改造後"},
-            {"full": "images/wanhua-after-4.jpg", "caption": "大水溝二手屋 · 改造後", "alt": "大水溝二手屋改造後"},
-            {"full": "images/wanhua-after-5.jpg", "caption": "大水溝二手屋 · 改造後", "alt": "大水溝二手屋改造後"},
-          ] },
-        ],
-      },
+      ["Role", "專案管理 /\n使用者研究 / 成效追蹤"],
+      ["Partner", "玩美文創\n（空間設計與施工）"],
+      ["Status", "2024.12 完工 ·\n持續營運"],
     ],
   },
   {
@@ -1958,6 +2676,7 @@ function badgeHTML(b){
 }
 function caseHTML(c, i){
   const tpl = document.getElementById('vis-' + c.id);
+  const extraTpl = document.getElementById('extra-' + c.id);
   const visual = (tpl ? tpl.innerHTML : '') + (c.galleries || []).map(galleryHTML).join('');
   return `
   <article class="sheet ${i % 2 === 0 ? 'grid-navy-deep' : 'grid-navy'}" id="case-${c.id}">
@@ -1969,6 +2688,7 @@ function caseHTML(c, i){
         <p class="sheet-desc">${md(c.desc)}</p>
         <div class="tag-row">${c.tags.map(t => `<span class="tag-chip">${t}</span>`).join('')}</div>
         <div class="titleblock">${c.facts.map(f => `<div><span class="k">${f[0]}</span><span class="v">${nl(f[1])}</span></div>`).join('')}</div>
+        ${extraTpl ? extraTpl.innerHTML : ''}
         ${c.link ? `<a class="sheet-link" href="${c.link.href}" target="_blank" rel="noopener">${c.link.text}</a>` : ''}
       </div>
       <div class="sheet-visual reveal">${visual}</div>
@@ -2103,9 +2823,14 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 revealEls.forEach(el => io.observe(el));
 
-// Lightbox
+// Lightbox (supports both single-image and side-by-side Before/After pair mode)
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightboxImg');
+const lightboxPair = document.getElementById('lightboxPair');
+const lightboxBeforeImg = document.getElementById('lightboxBeforeImg');
+const lightboxAfterImg = document.getElementById('lightboxAfterImg');
+const lightboxBeforeCap = document.getElementById('lightboxBeforeCap');
+const lightboxAfterCap = document.getElementById('lightboxAfterCap');
 const lightboxCaption = document.getElementById('lightboxCaption');
 const lightboxCounter = document.getElementById('lightboxCounter');
 const lightboxPrev = document.getElementById('lightboxPrev');
@@ -2118,8 +2843,25 @@ let lbWheelLock = false;
 function renderLightbox(){
   const btn = lbGroup[lbIndex];
   if (!btn) return;
-  lightboxImg.src = btn.dataset.full;
-  lightboxImg.alt = btn.dataset.caption || '';
+  const isPair = !!(btn.dataset.before && btn.dataset.after);
+  if (isPair){
+    lightboxImg.hidden = true;
+    lightboxImg.src = '';
+    lightboxPair.hidden = false;
+    lightboxBeforeImg.src = btn.dataset.before;
+    lightboxBeforeImg.alt = btn.dataset.beforeLabel || '改造前';
+    lightboxAfterImg.src = btn.dataset.after;
+    lightboxAfterImg.alt = btn.dataset.afterLabel || '改造後';
+    lightboxBeforeCap.textContent = btn.dataset.beforeLabel || '改造前';
+    lightboxAfterCap.textContent = btn.dataset.afterLabel || '改造後';
+  } else {
+    lightboxPair.hidden = true;
+    lightboxBeforeImg.src = '';
+    lightboxAfterImg.src = '';
+    lightboxImg.hidden = false;
+    lightboxImg.src = btn.dataset.full;
+    lightboxImg.alt = btn.dataset.caption || '';
+  }
   lightboxCaption.textContent = btn.dataset.caption || '';
   const multi = lbGroup.length > 1;
   lightboxCounter.textContent = multi ? (lbIndex + 1) + ' / ' + lbGroup.length : '';
@@ -2137,15 +2879,49 @@ function closeLightbox(){
   lightbox.classList.remove('open');
   lightbox.setAttribute('aria-hidden', 'true');
   lightboxImg.src = '';
+  lightboxBeforeImg.src = '';
+  lightboxAfterImg.src = '';
 }
 function lbNext(){ if (!lbGroup.length) return; lbIndex = (lbIndex + 1) % lbGroup.length; renderLightbox(); }
 function lbPrev(){ if (!lbGroup.length) return; lbIndex = (lbIndex - 1 + lbGroup.length) % lbGroup.length; renderLightbox(); }
 
 document.querySelectorAll('.doc-gallery').forEach(gallery => {
   const btns = Array.from(gallery.querySelectorAll('.thumb-btn'));
-  btns.forEach((btn, i) => {
-    btn.addEventListener('click', () => openLightbox(btns, i));
-  });
+  if (gallery.hasAttribute('data-pair-gallery')){
+    const pairMap = new Map();
+    btns.forEach(btn => {
+      const idx = btn.dataset.pairIdx;
+      if (idx !== undefined && !pairMap.has(idx)) pairMap.set(idx, btn);
+    });
+    const uniquePairs = Array.from(pairMap.entries())
+      .sort((a, b) => Number(a[0]) - Number(b[0]))
+      .map(entry => entry[1]);
+    btns.forEach(btn => {
+      const targetIdx = uniquePairs.findIndex(u => u.dataset.pairIdx === btn.dataset.pairIdx);
+      if (targetIdx >= 0){
+        btn.addEventListener('click', () => openLightbox(uniquePairs, targetIdx));
+      }
+    });
+  } else if (gallery.hasAttribute('data-dedupe-gallery')){
+    const itemMap = new Map();
+    btns.forEach(btn => {
+      const idx = btn.dataset.itemIdx;
+      if (idx !== undefined && !itemMap.has(idx)) itemMap.set(idx, btn);
+    });
+    const uniqueItems = Array.from(itemMap.entries())
+      .sort((a, b) => Number(a[0]) - Number(b[0]))
+      .map(entry => entry[1]);
+    btns.forEach(btn => {
+      const targetIdx = uniqueItems.findIndex(u => u.dataset.itemIdx === btn.dataset.itemIdx);
+      if (targetIdx >= 0){
+        btn.addEventListener('click', () => openLightbox(uniqueItems, targetIdx));
+      }
+    });
+  } else {
+    btns.forEach((btn, i) => {
+      btn.addEventListener('click', () => openLightbox(btns, i));
+    });
+  }
 });
 
 document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
@@ -2232,42 +3008,385 @@ lightbox.addEventListener('wheel', (e) => {
   upd();
 })();
 
-// count-up numbers + donut ring when scrolled into view
+// Unified scroll-triggered chart micro-animations (play once, threshold 0.3, cubic-bezier(0.16, 1, 0.3, 1))
 (function(){
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var els=document.querySelectorAll('[data-count]'), rings=document.querySelectorAll('[data-ring]');
-  if(reduce||!('IntersectionObserver' in window)) return;
-  function fmt(el,v){ var t=Math.round(v); return (el.dataset.comma?t.toLocaleString('en-US'):String(t))+(el.dataset.suffix||''); }
-  function run(el){
-    var to=+el.dataset.count, t0=null, dur=1100;
-    (function step(ts){ if(t0===null) t0=ts; var p=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-p,3);
-      el.textContent=fmt(el,to*e); if(p<1) requestAnimationFrame(step); })(performance.now());
+  var svgs = Array.from(document.querySelectorAll('svg[data-chart-anim]'));
+  if (!svgs.length) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)){
+    svgs.forEach(function(svg){ svg.classList.add('is-animated', 'is-settled'); });
+    return;
   }
-  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); run(e.target); } }); },{threshold:.6});
-  els.forEach(function(el){ el.textContent=fmt(el,0); io.observe(el); });
-  rings.forEach(function(r){ var full=r.dataset.ring; r.style.strokeDasharray='0 327'; r.style.transition='stroke-dasharray 1.4s cubic-bezier(.2,.7,.2,1)';
-    var io2=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io2.disconnect(); r.style.strokeDasharray=full; } },{threshold:.6}); io2.observe(r); });
+
+  function fmt(el, v){
+    var t = Math.round(v);
+    return (el.dataset.comma ? t.toLocaleString('en-US') : String(t)) + (el.dataset.suffix || '');
+  }
+  function countUp(el){
+    var to = +el.dataset.count;
+    var delay = +(el.dataset.delay || 0);
+    var dur = 800;
+    setTimeout(function(){
+      var t0 = null;
+      (function step(ts){
+        if (t0 === null) t0 = ts;
+        var p = Math.max(0, Math.min(1, (ts - t0) / dur));
+        var e = 1 - Math.pow(1 - p, 4);
+        el.textContent = fmt(el, to * e);
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = fmt(el, to);
+      })(performance.now());
+    }, delay);
+  }
+
+  // Arm each SVG without shifting layout (CLS = 0)
+  svgs.forEach(function(svg){
+    svg.querySelectorAll('[data-anim-draw]').forEach(function(el){
+      if (typeof el.getTotalLength !== 'function') return;
+      var total = el.getTotalLength();
+      if (!total || !isFinite(total)) return;
+      var pct = parseFloat(el.dataset.arcPct || '1');
+      if (pct < 1){
+        var vis = total * pct;
+        el.style.strokeDasharray = vis.toFixed(2) + ' ' + total.toFixed(2);
+        el.style.strokeDashoffset = vis.toFixed(2);
+      } else {
+        var len = Math.ceil(total) + 1;
+        el.style.strokeDasharray = String(len);
+        el.style.strokeDashoffset = String(len);
+      }
+    });
+    svg.querySelectorAll('[data-count]').forEach(function(el){
+      el.textContent = fmt(el, 0);
+    });
+    svg.classList.add('is-armed');
+    void svg.getBoundingClientRect();
+  });
+
+  var chartIo = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (!entry.isIntersecting) return;
+      var svg = entry.target;
+      chartIo.unobserve(svg);
+      requestAnimationFrame(function(){
+        svg.classList.remove('is-armed');
+        svg.classList.add('is-animated');
+        svg.querySelectorAll('[data-count]').forEach(countUp);
+        setTimeout(function(){ svg.classList.add('is-settled'); }, 1450);
+      });
+    });
+  }, { threshold: 0.3 });
+
+  svgs.forEach(function(svg){ chartIo.observe(svg); });
 })();
 
-// bars grow + line reveal when scrolled into view
+// Continuous looping micro-animations for all case charts (pauses when off-screen)
 (function(){
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce||!('IntersectionObserver' in window)) return;
-  function tween(dur,fn){ var t0=null; (function step(ts){ if(t0===null) t0=ts; var p=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-p,3); fn(e); if(p<1) requestAnimationFrame(step); })(performance.now()); }
-  document.querySelectorAll('[data-grow]').forEach(function(r){
-    var h=+r.getAttribute('height'), y=+r.getAttribute('y'), base=y+h;
-    r.setAttribute('height',0); r.setAttribute('y',base);
-    var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect();
-      tween(1100,function(e){ r.setAttribute('height',h*e); r.setAttribute('y',base-h*e); }); } },{threshold:.4});
-    io.observe(r.closest('svg'));
-  });
-  document.querySelectorAll('[data-reveal]').forEach(function(r){
-    var w=+r.getAttribute('width'); r.setAttribute('width',0);
-    var target=r.closest('svg');
-    var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect();
-      tween(1600,function(e){ r.setAttribute('width',w*e); }); } },{threshold:.4});
-    io.observe(target);
-  });
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce){
+    ['dsgRingDot', 'tzRingDot', 'dsgScanDot', 'tzArrowDot', 'zzDotTop', 'zzDotBot', 'luOrb1', 'luOrb2', 'luOrb3', 'luRegenDot'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.setAttribute('opacity', '0');
+    });
+    return;
+  }
+
+  // 1. Dashuigou: looping L->R trend sweep + scanner dot + pulsing 25/08 beacon + orbital 95% dot
+  (function(){
+    var chart = document.getElementById('dsgChart');
+    var box = document.getElementById('dsgDataBox');
+    var clipRect = document.getElementById('dsgRevealRect');
+    var liveGroup = document.getElementById('dsgTrendLive');
+    var scanLine = document.getElementById('dsgScanLine');
+    var scanDot = document.getElementById('dsgScanDot');
+    var endHalo = document.getElementById('dsgEndHalo');
+    var ringDot = document.getElementById('dsgRingDot');
+    if (!chart || !clipRect || !liveGroup) return;
+
+    var pts = [
+      [30.6,223.6],[63.3,245.2],[96.0,250.6],[128.7,228.0],[161.3,217.4],
+      [194.1,203.4],[226.8,210.1],[259.5,254.3],[292.2,235.9],[324.9,226.5],
+      [357.5,214.2],[390.2,211.3],[423.0,210.1],[455.7,203.4]
+    ];
+    var X0 = pts[0][0], X1 = pts[pts.length - 1][0];
+    function yAt(x){
+      if (x <= X0) return pts[0][1];
+      if (x >= X1) return pts[pts.length - 1][1];
+      for (var i = 1; i < pts.length; i++){
+        if (x <= pts[i][0]){
+          var t = (x - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0]);
+          return pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t;
+        }
+      }
+      return pts[pts.length - 1][1];
+    }
+
+    var DRAW_MS = 2800, HOLD_MS = 2800, FADE_MS = 700;
+    var CYCLE_MS = DRAW_MS + HOLD_MS + FADE_MS;
+    var RING_MS = 5600;
+    var inView = false, raf = null, startT = null;
+
+    function frame(now){
+      if (!inView){ raf = null; return; }
+      if (startT === null) startT = now;
+      var elapsed = now - startT;
+      var t = elapsed % CYCLE_MS;
+
+      if (ringDot){
+        var rp = (elapsed % RING_MS) / RING_MS;
+        var ang = -Math.PI / 2 + rp * (Math.PI * 2 * 0.95);
+        ringDot.setAttribute('cx', (355 + 44 * Math.cos(ang)).toFixed(2));
+        ringDot.setAttribute('cy', (78 + 44 * Math.sin(ang)).toFixed(2));
+      }
+
+      if (t < DRAW_MS){
+        var p = t / DRAW_MS;
+        var ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        var curX = X0 + (X1 - X0) * ease;
+        var curY = yAt(curX);
+        clipRect.setAttribute('width', Math.max(0, curX - 16 + 4).toFixed(1));
+        liveGroup.setAttribute('opacity', '1');
+        if (scanLine){
+          scanLine.setAttribute('x1', curX.toFixed(1));
+          scanLine.setAttribute('x2', curX.toFixed(1));
+          scanLine.setAttribute('opacity', '0.42');
+        }
+        if (scanDot){
+          scanDot.setAttribute('cx', curX.toFixed(1));
+          scanDot.setAttribute('cy', curY.toFixed(1));
+          scanDot.setAttribute('opacity', '0.95');
+        }
+        if (endHalo) endHalo.setAttribute('opacity', '0');
+        if (box) box.classList.remove('is-peak');
+      } else if (t < DRAW_MS + HOLD_MS){
+        clipRect.setAttribute('width', '448');
+        liveGroup.setAttribute('opacity', '1');
+        if (scanLine) scanLine.setAttribute('opacity', '0');
+        if (scanDot) scanDot.setAttribute('opacity', '0');
+        if (endHalo) endHalo.setAttribute('opacity', '0.85');
+        if (box) box.classList.toggle('is-peak', (t - DRAW_MS) < 1100);
+      } else {
+        var fp = (t - DRAW_MS - HOLD_MS) / FADE_MS;
+        clipRect.setAttribute('width', '448');
+        liveGroup.setAttribute('opacity', Math.max(0, 1 - fp).toFixed(3));
+        if (scanLine) scanLine.setAttribute('opacity', '0');
+        if (scanDot) scanDot.setAttribute('opacity', '0');
+        if (endHalo) endHalo.setAttribute('opacity', '0');
+        if (box) box.classList.remove('is-peak');
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    var visIo = new IntersectionObserver(function(entries){
+      inView = entries[0].isIntersecting;
+      if (inView && !raf){
+        startT = null;
+        raf = requestAnimationFrame(frame);
+      }
+    }, { threshold: 0.25 });
+    visIo.observe(chart);
+  })();
+
+  // 2. Tzu Chi: matching looping growth-arc traveler + 1,217 peak beacon + synced purple KPI glow + orbital Golden Pin ring dot
+  (function(){
+    var chart = document.getElementById('tzChart');
+    var box = document.getElementById('tzDataBox');
+    var arrowLive = document.getElementById('tzArrowLive');
+    var arrowDot = document.getElementById('tzArrowDot');
+    var peakHalo = document.getElementById('tzPeakHalo');
+    var ringDot = document.getElementById('tzRingDot');
+    if (!chart || !arrowLive) return;
+
+    var arrowLen = Math.ceil(arrowLive.getTotalLength()) + 1;
+    arrowLive.style.strokeDasharray = String(arrowLen);
+    var DRAW_MS = 1800, HOLD_MS = 2800, FADE_MS = 700;
+    var CYCLE_MS = DRAW_MS + HOLD_MS + FADE_MS;
+    var RING_MS = 6000;
+    var inView = false, raf = null, startT = null;
+
+    function frame(now){
+      if (!inView){ raf = null; return; }
+      if (startT === null) startT = now;
+      var elapsed = now - startT;
+      var t = elapsed % CYCLE_MS;
+
+      if (ringDot){
+        var rp = (elapsed % RING_MS) / RING_MS;
+        var ang = -Math.PI / 2 + rp * (Math.PI * 2);
+        ringDot.setAttribute('cx', (370 + 56 * Math.cos(ang)).toFixed(2));
+        ringDot.setAttribute('cy', (96 + 56 * Math.sin(ang)).toFixed(2));
+      }
+
+      if (t < DRAW_MS){
+        var p = t / DRAW_MS;
+        var ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        arrowLive.style.strokeDashoffset = (arrowLen * (1 - ease)).toFixed(1);
+        arrowLive.setAttribute('opacity', '0.85');
+        if (arrowDot){
+          var pt = arrowLive.getPointAtLength(arrowLen * ease);
+          arrowDot.setAttribute('cx', pt.x.toFixed(1));
+          arrowDot.setAttribute('cy', pt.y.toFixed(1));
+          arrowDot.setAttribute('opacity', '0.95');
+        }
+        if (peakHalo) peakHalo.setAttribute('opacity', '0');
+        if (box) box.classList.remove('is-peak');
+      } else if (t < DRAW_MS + HOLD_MS){
+        arrowLive.style.strokeDashoffset = '0';
+        arrowLive.setAttribute('opacity', '0.85');
+        if (arrowDot) arrowDot.setAttribute('opacity', '0');
+        if (peakHalo) peakHalo.setAttribute('opacity', '0.85');
+        if (box) box.classList.toggle('is-peak', (t - DRAW_MS) < 1100);
+      } else {
+        var fp = (t - DRAW_MS - HOLD_MS) / FADE_MS;
+        arrowLive.style.strokeDashoffset = '0';
+        arrowLive.setAttribute('opacity', Math.max(0, 0.85 * (1 - fp)).toFixed(3));
+        if (arrowDot) arrowDot.setAttribute('opacity', '0');
+        if (peakHalo) peakHalo.setAttribute('opacity', '0');
+        if (box) box.classList.remove('is-peak');
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    var visIo = new IntersectionObserver(function(entries){
+      inView = entries[0].isIntersecting;
+      if (inView && !raf){
+        startT = null;
+        raf = requestAnimationFrame(frame);
+      }
+    }, { threshold: 0.25 });
+    visIo.observe(chart);
+  })();
+
+  // 3. Zero Zero (O2O): simultaneous dual-direction closed-loop flywheel (purple L->R top + subtle white R->L bottom)
+  (function(){
+    var chart = document.getElementById('zzChart');
+    var arcTop = document.getElementById('zzArcTop');
+    var arcBot = document.getElementById('zzArcBot');
+    var dotTop = document.getElementById('zzDotTop');
+    var dotBot = document.getElementById('zzDotBot');
+    if (!chart || !arcTop || !arcBot) return;
+
+    var lenTop = arcTop.getTotalLength();
+    var lenBot = arcBot.getTotalLength();
+    var LOOP_MS = 3800;
+    var inView = false, raf = null, startT = null;
+
+    function easeIO(p){ return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
+    function env(p){ return Math.sin(Math.PI * Math.max(0, Math.min(1, p))); }
+
+    function frame(now){
+      if (!inView){ raf = null; return; }
+      if (startT === null) startT = now;
+      var elapsed = now - startT;
+
+      // Top dot (primary purple): Left -> Right
+      var p1 = (elapsed % LOOP_MS) / LOOP_MS;
+      var e1 = easeIO(p1);
+      if (dotTop){
+        var pt1 = arcTop.getPointAtLength(lenTop * e1);
+        dotTop.setAttribute('cx', pt1.x.toFixed(1));
+        dotTop.setAttribute('cy', pt1.y.toFixed(1));
+        dotTop.setAttribute('opacity', (0.95 * Math.pow(env(p1), 0.35)).toFixed(3));
+      }
+
+      // Bottom dot (low-contrast soft white/ink): Right -> Left simultaneously (half-cycle offset for continuous flywheel balance)
+      var p2 = ((elapsed + LOOP_MS * 0.5) % LOOP_MS) / LOOP_MS;
+      var e2 = easeIO(p2);
+      if (dotBot){
+        var pt2 = arcBot.getPointAtLength(lenBot * e2);
+        dotBot.setAttribute('cx', pt2.x.toFixed(1));
+        dotBot.setAttribute('cy', pt2.y.toFixed(1));
+        dotBot.setAttribute('opacity', (0.58 * Math.pow(env(p2), 0.35)).toFixed(3));
+      }
+
+      // Gentle synced purple accent pulse on O2O / node titles
+      chart.classList.toggle('is-peak', p1 > 0.78 || p2 > 0.78);
+      raf = requestAnimationFrame(frame);
+    }
+
+    var visIo = new IntersectionObserver(function(entries){
+      inView = entries[0].isIntersecting;
+      if (inView && !raf){
+        startT = null;
+        raf = requestAnimationFrame(frame);
+      }
+    }, { threshold: 0.25 });
+    visIo.observe(chart);
+  })();
+
+  // 4. Light It Up (restyle2050): orbital dots on 3 cycles + regeneration curve traveler + diamond beacon
+  (function(){
+    var chart = document.getElementById('luChart');
+    var orb1 = document.getElementById('luOrb1');
+    var orb2 = document.getElementById('luOrb2');
+    var orb3 = document.getElementById('luOrb3');
+    var regenLive = document.getElementById('luRegenLive');
+    var regenDot = document.getElementById('luRegenDot');
+    var diamondHalo = document.getElementById('luDiamondHalo');
+    if (!chart || !regenLive) return;
+
+    var regenLen = regenLive.getTotalLength();
+    var RING_MS = 5200;
+    var DRAW_MS = 2200, HOLD_MS = 2400, FADE_MS = 600;
+    var CYCLE_MS = DRAW_MS + HOLD_MS + FADE_MS;
+    var inView = false, raf = null, startT = null;
+
+    function setOrb(dot, cx, cy, r, phase){
+      if (!dot) return;
+      var ang = -Math.PI / 2 + phase * Math.PI * 2;
+      dot.setAttribute('cx', (cx + r * Math.cos(ang)).toFixed(2));
+      dot.setAttribute('cy', (cy + r * Math.sin(ang)).toFixed(2));
+    }
+
+    function frame(now){
+      if (!inView){ raf = null; return; }
+      if (startT === null) startT = now;
+      var elapsed = now - startT;
+
+      // 3 staggered orbital dots on the 3 circular-economy rings
+      var rp = (elapsed % RING_MS) / RING_MS;
+      setOrb(orb1, 80, 48, 28, rp);
+      setOrb(orb2, 215, 48, 28, (rp + 0.33) % 1);
+      setOrb(orb3, 350, 48, 28, (rp + 0.66) % 1);
+
+      // Regeneration curve purple traveler -> diamond halo & synced label pulse
+      var t = elapsed % CYCLE_MS;
+      if (t < DRAW_MS){
+        var p = t / DRAW_MS;
+        var ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        if (regenDot){
+          var pt = regenLive.getPointAtLength(regenLen * ease);
+          regenDot.setAttribute('cx', pt.x.toFixed(1));
+          regenDot.setAttribute('cy', pt.y.toFixed(1));
+          regenDot.setAttribute('opacity', '0.95');
+        }
+        regenLive.setAttribute('opacity', '0.95');
+        if (diamondHalo) diamondHalo.setAttribute('opacity', '0');
+        chart.classList.remove('is-peak');
+      } else if (t < DRAW_MS + HOLD_MS){
+        if (regenDot) regenDot.setAttribute('opacity', '0');
+        regenLive.setAttribute('opacity', '0.95');
+        if (diamondHalo) diamondHalo.setAttribute('opacity', '0.85');
+        chart.classList.toggle('is-peak', (t - DRAW_MS) < 1100);
+      } else {
+        var fp = (t - DRAW_MS - HOLD_MS) / FADE_MS;
+        if (regenDot) regenDot.setAttribute('opacity', '0');
+        regenLive.setAttribute('opacity', Math.max(0.25, 0.95 - fp * 0.7).toFixed(3));
+        if (diamondHalo) diamondHalo.setAttribute('opacity', '0');
+        chart.classList.remove('is-peak');
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    var visIo = new IntersectionObserver(function(entries){
+      inView = entries[0].isIntersecting;
+      if (inView && !raf){
+        startT = null;
+        raf = requestAnimationFrame(frame);
+      }
+    }, { threshold: 0.25 });
+    visIo.observe(chart);
+  })();
 })();
 
 // legend: click a method to highlight the cases that used it
@@ -2519,7 +3638,7 @@ lightbox.addEventListener('wheel', (e) => {
   }, { passive: true });
   document.addEventListener('mouseover', function(e){
     var zoom = e.target.closest('.thumb-btn');
-    var inter = e.target.closest('a, button, [role="tab"]');
+    var inter = e.target.closest('a, button, summary, [role="tab"]');
     root.classList.toggle('cur-zoom', !!zoom);
     root.classList.toggle('cur-hover', !zoom && !!inter);
   }, { passive: true });
