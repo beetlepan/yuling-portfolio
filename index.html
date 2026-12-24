@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" data-theme="light">
 <head>
-<script>(function(){var t="dark";try{var s=localStorage.getItem("yp-theme");if(s==="dark"||s==="light")t=s;}catch(e){}document.documentElement.setAttribute("data-theme",t);})();</script>
+<script>(function(){var t=null;try{localStorage.removeItem("yp-theme");var s=sessionStorage.getItem("yp-theme-override");if(s==="dark"||s==="light")t=s;}catch(e){}if(!t){if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){t="dark";}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches){t="light";}else{var h=new Date().getHours();t=(h>=6&&h<18)?"light":"dark";}}document.documentElement.setAttribute("data-theme",t);})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>潘昱霖 Yuling Pan — 服務設計 / 專案管理 作品集</title>
@@ -359,6 +359,9 @@ html[data-theme="light"] .theme-toggle-link:hover .ico-moon{ transform:rotate(-1
   width:22px; height:2.5px; background:var(--ochre-bright); opacity:1;
   box-shadow:0 0 12px rgba(184,77,255,0.8);
 }
+@media (max-width:1540px){
+  .bp-stop.is-sub.is-active .bp-lbl{ opacity:0; transform:translateX(8px); pointer-events:none; }
+}
 @media (max-width:1420px){
   .bp-stop.is-active .bp-lbl{ opacity:0; transform:translateX(8px); pointer-events:none; }
 }
@@ -371,7 +374,7 @@ html[data-theme="light"] .theme-toggle-link:hover .ico-moon{ transform:rotate(-1
   color:var(--paper-warm);
   position:relative;
   display:flex; flex-direction:column; justify-content:center;
-  padding:64px 0 48px;
+  padding:clamp(44px, 6vh, 72px) 0 clamp(36px, 5vh, 56px);
 }
 .hero-ruler{
   position:absolute; top:0; bottom:0; left:20px; width:1px;
@@ -383,43 +386,44 @@ html[data-theme="light"] .theme-toggle-link:hover .ico-moon{ transform:rotate(-1
 
 .hero-inner{
   display:grid;
-  grid-template-columns:1.15fr 1fr;
-  gap:52px 56px;
-  align-items:start;
-  max-width:var(--container);
+  grid-template-columns:1.12fr 1fr;
+  gap:clamp(44px, 5.5vh, 68px) clamp(40px, 4.2vw, 68px);
+  align-items:center;
+  max-width:1580px;
   margin:0 auto;
-  padding:0 var(--edge);
+  padding:0 clamp(24px, 8.3vw, 120px);
   width:100%;
 }
-.hero-copy{ padding-top:14px; }
-.hero-cta{ margin-top:26px; display:flex; flex-wrap:wrap; gap:12px; }
+.hero-copy{ padding-top:0; }
+.hero-cta{ margin-top:30px; display:flex; flex-wrap:wrap; gap:12px; }
+.hero-cta .cta-btn{ padding:13px 26px; font-size:14px; }
 @media (max-width:940px){
-  .hero-inner{ grid-template-columns:1fr; gap:36px; }
+  .hero-inner{ grid-template-columns:1fr; gap:36px; align-items:start; }
   .hero-copy{ padding-top:0; }
 }
 
 .hero-eyebrow{
-  font-family:var(--font-mono); font-size:clamp(10px, 0.85vw, 11.5px); letter-spacing:0.1em;
-  color:var(--cyan); text-transform:uppercase; margin-bottom:20px;
+  font-family:var(--font-mono); font-size:clamp(10.5px, 0.9vw, 12.5px); letter-spacing:0.11em;
+  color:var(--cyan); text-transform:uppercase; margin-bottom:22px;
   display:flex; align-items:center; gap:10px;
   white-space:nowrap;
 }
-.hero-eyebrow::before{ content:''; width:20px; height:1px; background:var(--cyan); flex-shrink:0; }
+.hero-eyebrow::before{ content:''; width:22px; height:1px; background:var(--cyan); flex-shrink:0; }
 @media (max-width:640px){ .hero-eyebrow{ white-space:normal; line-height:1.5; font-size:10.5px; letter-spacing:0.08em; } }
 
 .hero h1{
-  font-size:clamp(24px, 3vw, 42px);
-  line-height:1.24;
+  font-size:clamp(24px, 2.85vw, 45px);
+  line-height:1.22;
   letter-spacing:-0.01em;
   color:#fff;
-  margin-bottom:22px;
+  margin-bottom:26px;
 }
 .hero h1 .accent{ color:var(--ochre-bright); }
 
 .hero p.lede{ text-wrap:pretty; line-break:strict;
   font-family:var(--font-body);
-  font-size:clamp(14.5px, 1.15vw, 16px);
-  line-height:1.9;
+  font-size:clamp(15px, 1.18vw, 17px);
+  line-height:1.92;
   color:rgba(247,247,248,0.82);
   max-width:none;
   margin-bottom:0;
@@ -428,13 +432,13 @@ html[data-theme="light"] .theme-toggle-link:hover .ico-moon{ transform:rotate(-1
 
 .hero-stats{
   grid-column:1 / -1;
-  display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px;
+  display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:clamp(18px, 2vw, 28px);
   border-top:1px solid var(--line-on-navy);
-  padding-top:18px;
+  padding-top:clamp(20px, 2.4vh, 28px);
 }
 .hero-stat{
   display:flex; flex-direction:column;
-  padding:20px 22px 22px;
+  padding:clamp(20px, 2.2vh, 26px) 24px clamp(22px, 2.4vh, 28px);
   min-width:0;
   position:relative;
   overflow:hidden;
@@ -476,11 +480,11 @@ html[data-theme="light"] .theme-toggle-link:hover .ico-moon{ transform:rotate(-1
   margin-bottom:10px;
 }
 .hero-stat-tag{
-  font-family:var(--font-mono); font-size:11px; letter-spacing:0.1em;
+  font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.1em;
   color:rgba(247,247,248,0.52);
 }
 .hero-stat-go{
-  font-family:var(--font-mono); font-size:11px; letter-spacing:0.06em;
+  font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.06em;
   color:rgba(247,247,248,0.38); white-space:nowrap;
   transition:color 0.25s ease, transform 0.25s ease;
 }
@@ -491,19 +495,20 @@ html[data-theme="light"] .theme-toggle-link:hover .ico-moon{ transform:rotate(-1
 .hero-stat .num{
   position:relative; z-index:1;
   font-family:var(--font-display); font-weight:700;
-  font-size:clamp(22px, 2.05vw, 30px); line-height:1.18;
+  font-size:clamp(24px, 2.3vw, 34px); line-height:1.18;
   color:var(--ochre-bright);
   display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
   white-space:nowrap;
 }
 .hero-stat .num .unit{
-  font-family:var(--font-body); font-size:clamp(13px, 1.02vw, 14.5px); font-weight:500;
+  font-family:var(--font-body); font-size:clamp(13.5px, 1.08vw, 15.5px); font-weight:500;
   color:var(--paper-warm); letter-spacing:0.02em;
 }
 .hero-stat .label{
   position:relative; z-index:1;
-  font-family:var(--font-body); font-size:13px; letter-spacing:0.01em; line-height:1.6;
-  color:rgba(247,247,248,0.68); margin-top:8px;
+  font-family:var(--font-body); font-size:clamp(12.5px, 0.9vw, 13.5px); letter-spacing:0.01em; line-height:1.6;
+  color:rgba(247,247,248,0.68); margin-top:10px;
+  text-wrap:pretty; line-break:strict;
 }
 @media (max-width:860px){
   .hero-stats{ grid-template-columns:1fr; gap:8px; padding-top:12px; }
@@ -523,7 +528,7 @@ html[data-theme="light"]{ --hv-line:var(--cyan-dim); }
 .hv-tick.bl{ left:0; bottom:0; border-bottom-width:1px; border-left-width:1px; }
 .hv-tick.br{ right:0; bottom:0; border-bottom-width:1px; border-right-width:1px; }
 .hv-frame{
-  position:relative; display:block; aspect-ratio:3 / 2; background:var(--hv-line);
+  position:relative; display:block; aspect-ratio:16 / 11; background:var(--hv-line);
   clip-path:polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%);
   filter:drop-shadow(0 14px 26px rgba(0,0,0,0.28));
 }
@@ -570,13 +575,13 @@ html[data-theme="light"]{ --hv-line:var(--cyan-dim); }
   color:#F7F7F8; display:flex; justify-content:space-between; align-items:flex-end; gap:12px;
 }
 .hv-cap-code{ display:block; font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; color:var(--ochre-bright); margin-bottom:4px; }
-.hv-cap-name{ display:block; font-family:var(--font-display); font-weight:700; font-size:clamp(15px, 1.5vw, 19px); line-height:1.3; }
-.hv-cap-go{ font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.06em; white-space:nowrap; opacity:0.85; }
+.hv-cap-name{ display:block; font-family:var(--font-display); font-weight:700; font-size:clamp(16px, 1.6vw, 21px); line-height:1.3; }
+.hv-cap-go{ font-family:var(--font-mono); font-size:11px; letter-spacing:0.06em; white-space:nowrap; opacity:0.85; }
 .hv-frame:hover .hv-cap-go{ opacity:1; color:var(--ochre-bright); }
-.hv-tabs{ display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; padding:0 14px; }
+.hv-tabs{ display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; padding:0 14px; }
 .hv-tab{
   position:relative; text-align:left; cursor:pointer; background:none; border:0;
-  padding:12px 0 0; color:inherit; font-family:var(--font-mono); font-size:11px; letter-spacing:0.03em;
+  padding:12px 0 0; color:inherit; font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.03em;
   opacity:0.55; transition:opacity 0.25s ease; min-width:0;
 }
 .hv-tab::before{ content:''; position:absolute; left:0; right:0; top:0; height:2px; background:var(--line-on-navy); }
@@ -619,73 +624,163 @@ html[data-theme="light"] .hv-tab b{ color:var(--ochre); }
 .about{ color:var(--paper-warm); }
 .about-grid{
   max-width:var(--container); margin:0 auto; padding:0 var(--edge); width:100%;
-  display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; align-items:start;
+  display:grid;
+  grid-template-columns:minmax(0, 1.04fr) minmax(0, 0.96fr);
+  grid-template-areas:
+    "intro legend"
+    "exp   cred";
+  column-gap:56px;
+  row-gap:32px;
+  align-items:stretch;
 }
-@media (max-width:860px){ .about-grid{ grid-template-columns:1fr; gap:44px; } }
+.about-intro{ grid-area:intro; display:flex; flex-direction:column; justify-content:center; }
+@media (max-width:860px){
+  .about-grid{
+    grid-template-columns:1fr;
+    grid-template-areas:
+      "intro"
+      "exp"
+      "legend"
+      "cred";
+    row-gap:32px;
+  }
+}
 
-.about-title{ margin-bottom:32px; }
+.about-title{ margin-bottom:24px; }
 .about-title h2{
   font-family:var(--font-display); font-weight:700;
   font-size:clamp(24px, 2.8vw, 34px); line-height:1.28;
   margin-top:14px; color:var(--paper-warm);
 }
-.about-body p{ font-size:16px; color:rgba(247,247,248,0.8); max-width:56ch; margin-bottom:18px; text-align:justify; }
+.about-body p{ font-size:15.5px; color:rgba(247,247,248,0.8); margin-bottom:16px; text-align:justify; }
 .hl{ font-weight:700; color:var(--ochre-bright); }
 :where(html[data-theme="light"]) .sheet .hl{ color:var(--ochre); }
 :where(html[data-theme="light"]) .footer .hl{ color:var(--ochre); }
 .about-body p:last-child{ margin-bottom:0; }
 
+/* Shared sub-block header for Experience (left) & Education/Publications (right) */
+.about-sub-head{
+  font-family:var(--font-mono); font-size:11px; letter-spacing:0.12em;
+  text-transform:uppercase; color:var(--ochre-bright);
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  padding-bottom:10px;
+  border-bottom:1px dashed var(--line-on-navy);
+}
+.about-exp{
+  grid-area:exp;
+  display:flex; flex-direction:column;
+}
+.exp-list{ flex:1; display:flex; flex-direction:column; }
+.exp-row{
+  flex:1;
+  display:grid; grid-template-columns:142px 1fr; gap:12px; align-items:center;
+  padding:10px 0;
+  border-bottom:1px solid var(--line-on-navy);
+  font-size:13.5px; line-height:1.5;
+}
+.exp-date{
+  font-family:var(--font-mono); font-size:12px; letter-spacing:0.02em;
+  font-variant-numeric:tabular-nums;
+  color:rgba(247,247,248,0.56);
+  white-space:nowrap;
+}
+.exp-main{ color:rgba(247,247,248,0.86); min-width:0; display:flex; flex-direction:column; gap:3px; }
+.exp-head{ line-height:1.45; }
+.exp-org{ font-weight:700; color:var(--paper-warm); }
+.exp-sep{ opacity:0.42; margin:0 2px; }
+.exp-role{ color:rgba(247,247,248,0.78); }
+.exp-desc{
+  font-size:11.5px; line-height:1.5;
+  color:rgba(247,247,248,0.50);
+  text-wrap:pretty; line-break:strict;
+}
+@media (max-width:860px){
+  .exp-row{ flex:initial; }
+}
+@media (max-width:560px){
+  .exp-row{ grid-template-columns:1fr; gap:3px; padding:10px 0; }
+}
+
 .legend-box{
+  grid-area:legend;
+  display:flex; flex-direction:column;
   border:1px solid var(--line-on-navy);
-  padding:26px 28px;
+  padding:24px 26px;
 }
 .legend-title{
   font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.12em;
-  text-transform:uppercase; color:var(--ochre-bright); margin-bottom:18px;
-  display:flex; justify-content:space-between; border-bottom:1px dashed var(--line-on-navy); padding-bottom:12px;
+  text-transform:uppercase; color:var(--ochre-bright); margin-bottom:12px;
+  display:flex; justify-content:space-between; align-items:center; border-bottom:1px dashed var(--line-on-navy); padding-bottom:12px;
 }
-.legend-list{ display:flex; flex-direction:column; gap:0; }
+.legend-list{ margin:auto 0; display:flex; flex-direction:column; gap:0; }
 .legend-list li{
-  display:flex; align-items:center; gap:12px;
-  padding:9px 0; border-bottom:1px solid var(--line-on-navy);
+  padding:0; border-bottom:1px solid var(--line-on-navy);
   font-family:var(--font-mono); font-size:13px; letter-spacing:0.02em;
   color:var(--paper-warm);
 }
 .legend-list li:last-child{ border-bottom:none; }
-.legend-list .mark{ width:9px; height:9px; border:1.4px solid var(--cyan); flex-shrink:0; }
-.legend-list .mark.dot{ border-radius:50%; }
-.legend-list .mark.tri{ border:none; width:0; height:0; border-left:5px solid transparent; border-right:5px solid transparent; border-bottom:9px solid var(--cyan); }
 
-
-/* legend filter */
-
-.legend-list li{ padding:0; }
-.lg-btn{ display:flex; align-items:center; gap:12px; width:calc(100% + 16px); padding:9px 8px; margin:0 -8px; text-align:left; color:inherit; font:inherit; letter-spacing:inherit; border-radius:2px; transition:background .2s, color .2s; }
-.lg-text{ display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; line-height:1.5; min-width:0; }
-.lg-en{ font-size:11.5px; opacity:0.58; }
+/* legend filter (4 lifecycle stages) */
+.lg-btn{
+  display:flex; align-items:center; gap:12px;
+  width:calc(100% + 16px); padding:13px 8px; margin:0 -8px;
+  text-align:left; color:inherit; font:inherit; letter-spacing:inherit; line-height:1.4;
+  border-radius:2px; transition:background .2s, color .2s;
+}
+.lg-step{
+  display:inline-flex; align-items:center;
+  font-family:var(--font-mono); font-size:11.5px; font-weight:500; letter-spacing:0.06em; line-height:1.4;
+  color:var(--ochre-bright); min-width:22px; flex-shrink:0;
+  transition:color .2s;
+}
+.lg-text{ display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px; line-height:1.4; min-width:0; }
+.lg-en{ font-size:11px; opacity:0.56; }
+.lg-count{
+  margin-left:auto; padding-left:8px;
+  display:inline-flex; align-items:center;
+  font-family:var(--font-mono); font-size:11px; letter-spacing:0.04em; line-height:1.4;
+  color:rgba(247,247,248,0.52); white-space:nowrap; flex-shrink:0;
+  transition:color .2s ease, transform .2s ease;
+}
 .lg-btn:hover{ background:rgba(158,0,255,.12); }
+.lg-btn:hover .lg-count,
+.lg-btn:focus-visible .lg-count{ color:var(--ochre-bright); transform:translateX(3px); }
 .lg-btn:focus-visible{ outline:2px solid var(--ochre-bright); outline-offset:1px; }
 .lg-btn[aria-pressed="true"]{ background:rgba(158,0,255,.22); color:var(--ochre-bright); }
-.lg-btn[aria-pressed="true"] .mark{ border-color:var(--ochre-bright); background:var(--ochre-bright); }
-.lg-btn[aria-pressed="true"] .mark.tri{ background:none; border-bottom-color:var(--ochre-bright); }
-.lg-result{ margin-top:14px; font-family:var(--font-mono); font-size:12px; line-height:1.9; color:inherit; opacity:.85; min-height:1.9em; }
+.lg-btn[aria-pressed="true"] .lg-count{ color:var(--ochre-bright); transform:translateX(2px); }
+.lg-result{ margin-top:12px; padding-top:12px; border-top:1px dashed var(--line-on-navy); font-family:var(--font-mono); font-size:12px; line-height:1.85; color:inherit; min-height:2.2em; }
 .lg-result a{ color:var(--ochre-bright); border-bottom:1px solid currentColor; margin-right:12px; white-space:nowrap; }
-.lg-hint{ opacity:.55; }
+.lg-hint{ color:rgba(247,247,248,0.78); }
 .sheet{ transition:opacity .35s ease; }
 body.m-filter .sheet:not(.m-hit){ opacity:.28; }
 .method-flag{ display:inline-flex; align-items:center; margin:0; padding:3px 11px; font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; line-height:1.4; color:#fff; background:#9E00FF; border-radius:999px; flex-shrink:0; }
+:where(html[data-theme="light"]) .about-sub-head{ color:var(--ochre); border-bottom-color:var(--line-on-paper); }
+:where(html[data-theme="light"]) .exp-row{ border-bottom-color:var(--line-on-paper); }
+:where(html[data-theme="light"]) .exp-date{ color:var(--ink-soft); }
+:where(html[data-theme="light"]) .exp-org{ color:var(--ink); }
+:where(html[data-theme="light"]) .exp-role{ color:var(--ink-soft); }
+:where(html[data-theme="light"]) .exp-desc{ color:rgba(20,20,22,0.56); }
+:where(html[data-theme="light"]) .lg-step{ color:var(--ochre); }
+:where(html[data-theme="light"]) .lg-count{ color:rgba(20,20,22,0.50); }
+:where(html[data-theme="light"]) .lg-btn:hover .lg-count,
+:where(html[data-theme="light"]) .lg-btn:focus-visible .lg-count,
+:where(html[data-theme="light"]) .lg-btn[aria-pressed="true"] .lg-count{ color:var(--ochre); }
 :where(html[data-theme="light"]) .lg-btn[aria-pressed="true"]{ color:var(--ochre); }
-:where(html[data-theme="light"]) .lg-btn[aria-pressed="true"] .mark{ border-color:var(--ochre); background:var(--ochre); }
-:where(html[data-theme="light"]) .lg-btn[aria-pressed="true"] .mark.tri{ background:none; border-bottom-color:var(--ochre); }
+:where(html[data-theme="light"]) .lg-result{ border-top-color:var(--line-on-paper); }
 :where(html[data-theme="light"]) .lg-result a{ color:var(--ochre); }
-.credentials{ margin-top:28px; }
+:where(html[data-theme="light"]) .lg-hint{ color:var(--ink-soft); }
+.credentials{ grid-area:cred; display:flex; flex-direction:column; }
 .credentials .row{
-  display:flex; justify-content:space-between; gap:16px;
-  padding:12px 0; border-top:1px solid var(--line-on-navy);
-  font-size:13.5px; color:rgba(247,247,248,0.8);
+  flex:1;
+  display:flex; justify-content:space-between; align-items:center; gap:16px;
+  padding:10px 0; border-bottom:1px solid var(--line-on-navy);
+  font-size:13.5px; color:rgba(247,247,248,0.82); line-height:1.55;
+}
+@media (max-width:860px){
+  .credentials .row{ flex:initial; }
 }
 .credentials .row span:first-child{ min-width:0; }
-.credentials .row .tag{ font-family:var(--font-mono); font-size:11px; color:var(--ochre-bright); white-space:nowrap; padding-top:2px;}
+.credentials .row .tag{ font-family:var(--font-mono); font-size:11px; color:var(--ochre-bright); white-space:nowrap; }
 
 /* ===================== WORK / COMPACT FADE BANNER (PLAN C) & SHEETS ===================== */
 #work{ border-top:1px solid var(--line-on-navy); position:relative; }
@@ -1138,9 +1233,7 @@ html[data-theme="light"]{ --accent-ochre: var(--ochre); }
   :where(html[data-theme="light"]) .legend-box{ border:1px solid var(--line-on-paper); }
   :where(html[data-theme="light"]) .legend-title{ color:var(--ochre); border-bottom:1px dashed var(--line-on-paper); }
   :where(html[data-theme="light"]) .legend-list li{ border-bottom:1px solid var(--line-on-paper); color:var(--ink); }
-  :where(html[data-theme="light"]) .legend-list .mark{ border:1.4px solid var(--navy); }
-  :where(html[data-theme="light"]) .legend-list .mark.tri{ border-bottom:9px solid var(--navy); }
-  :where(html[data-theme="light"]) .credentials .row{ border-top:1px solid var(--line-on-paper); color:var(--ink-soft); }
+  :where(html[data-theme="light"]) .credentials .row{ border-bottom:1px solid var(--line-on-paper); color:var(--ink-soft); }
   :where(html[data-theme="light"]) .credentials .row .tag{ color:var(--ochre); }
   :where(html[data-theme="light"]) .work-transition{ background:linear-gradient(to bottom, var(--paper), var(--paper-warm)); }
   :where(html[data-theme="light"]) .sheet .sheet-visual{ color:var(--navy); }
@@ -1779,12 +1872,14 @@ svg[data-chart-anim].is-settled [data-anim-dot]:hover{
   .theme-toggle-link svg{ width:15px; height:15px; }
 
   .hero{ min-height:auto; padding:66px 0 32px; }
-  .hero-inner{ gap:24px; }
+  .hero-inner{ gap:24px; padding:0 var(--edge); }
   .hero-eyebrow{ font-size:9.5px; letter-spacing:0.08em; margin-bottom:14px; }
   .hero-eyebrow::before{ width:14px; }
   .hero h1{ font-size:22px; line-height:1.26; margin-bottom:14px; }
   .hero p.lede{ font-size:13.5px; line-height:1.75; }
   .hero-cta{ margin-top:18px; }
+  .hero-cta .cta-btn{ font-size:12px; padding:9px 16px; }
+  .hv-frame{ aspect-ratio:3 / 2; }
 
   .cta-btn{ font-size:12px; padding:9px 16px; }
 
@@ -1806,18 +1901,23 @@ svg[data-chart-anim].is-settled [data-anim-dot]:hover{
   .hero-stat .label{ font-size:12px; line-height:1.55; margin-top:5px; }
 
   .section-wrap{ min-height:auto; padding:44px 0; }
-  .about-grid{ gap:28px; }
+  .about-grid{ row-gap:28px; }
   .about-title{ margin-bottom:18px; }
   .about-title h2{ font-size:21px; line-height:1.3; margin-top:10px; }
   .about-body p{ font-size:13.5px; line-height:1.78; margin-bottom:14px; }
+  .about-sub-head{ font-size:10px; padding-bottom:8px; }
+  .exp-row{ font-size:12.5px; padding:9px 0; }
+  .exp-date{ font-size:11px; }
+  .exp-desc{ font-size:11px; }
 
   .legend-box{ padding:18px; }
   .legend-title{ font-size:10.5px; margin-bottom:12px; padding-bottom:9px; }
   .legend-list li{ font-size:12px; }
-  .lg-btn{ gap:10px; padding:7px 6px; width:calc(100% + 12px); margin:0 -6px; }
+  .lg-btn{ gap:9px; padding:9px 6px; width:calc(100% + 12px); margin:0 -6px; }
+  .lg-step{ font-size:10.5px; min-width:18px; }
   .lg-en{ font-size:10.5px; }
-  .lg-result{ font-size:11px; margin-top:10px; line-height:1.7; }
-  .credentials{ margin-top:20px; }
+  .lg-count{ font-size:10px; }
+  .lg-result{ font-size:11px; margin-top:10px; padding-top:9px; line-height:1.7; }
   .credentials .row{ font-size:12px; line-height:1.65; padding:9px 0; gap:10px; }
   .credentials .row .tag{ font-size:10px; }
 
@@ -1938,7 +2038,7 @@ svg[data-chart-anim].is-settled [data-anim-dot]:hover{
         <span class="stat-reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <div class="hero-stat-top"><span class="hero-stat-tag">02 · 系統落地</span><span class="hero-stat-go">查看案例 ↗</span></div>
         <div class="num"><span>約 <span data-count="270">270</span> 家</span><span class="unit">年度申請規模</span></div>
-        <div class="label">伊甸徵件系統改版 · 2 個月完成 Ragic 流程重構與上線</div>
+        <div class="label">伊甸徵件系統改版 · 2 個月完成 Ragic 流程重構<span class="no-orphan">與上線</span></div>
       </a>
       <a href="#case-tzuchi" class="hero-stat" data-hero-case="tzuchi">
         <span class="stat-reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -1954,35 +2054,58 @@ svg[data-chart-anim].is-settled [data-anim-dot]:hover{
 <!-- ===================== ABOUT ===================== -->
 <section id="about" class="about grid-navy-deep section-wrap">
   <div class="about-grid">
-    <div class="about-left reveal">
+    <div class="about-intro reveal">
       <div class="about-title">
         <span class="eyebrow">01 — About　關於我</span>
         <h2>從需求診斷到系統驗收，<br>讓每個改動都有<span class="no-orphan">數據可循。</span></h2>
       </div>
       <div class="about-body">
-      <p>從<span class="hl">需求分析與流程診斷</span>出發，釐清跨角色實際的作業痛點；再透過<span class="hl">服務設計與系統規格定義</span>，把散落的現場洞察收斂成工程與營運團隊都能執行的交付標準；最後以<span class="hl">情境驗收（UAT）與前後數據追蹤</span>，驗證改動是否真正帶來可量化的效率與成長。這套跨越三年的實務方法，是這份作品集裡五個案例共同的底稿。</p>
-      <p>具備<span class="hl">資訊傳播工程學士</span>與<span class="hl">設計碩士（MDes）</span>的雙重背景，讓我能同時站在使用者、商業目標與技術實作的交會點推動專案——從政府大型場域改造到企業系統數位化，並將系統設計思維延伸至兩篇國際學術發表。</p>
+        <p>從<span class="hl">需求分析與流程診斷</span>出發，釐清跨角色實際的作業痛點；再透過<span class="hl">服務設計與系統規格定義</span>，把散落的現場洞察收斂成工程與營運團隊都能執行的交付標準；最後以<span class="hl">情境驗收（UAT）與前後數據追蹤</span>，驗證改動是否真正帶來可量化的效率與成長。這套跨越三年的實務方法，是這份作品集裡五個案例共同的底稿。</p>
+        <p>具備<span class="hl">資訊傳播工程學士</span>與<span class="hl">設計碩士（MDes）</span>的雙重背景，讓我能同時站在使用者、商業目標與技術實作的交會點推動專案——從政府大型場域改造到企業系統數位化，並將系統設計思維延伸至兩篇國際學術發表。</p>
       </div>
     </div>
-    <div class="reveal">
-      <div class="legend-box">
-        <div class="legend-title"><span>LEGEND</span><span>核心方法論</span></div>
-        <ul class="legend-list" id="legendList">
-          <li><button type="button" class="lg-btn" data-m="diagnosis" aria-pressed="false"><span class="mark dot"></span><span class="lg-text"><span>需求分析與流程診斷</span><span class="lg-en">Requirement &amp; Diagnosis</span></span></button></li>
-          <li><button type="button" class="lg-btn" data-m="spec" aria-pressed="false"><span class="mark"></span><span class="lg-text"><span>系統規格與架構定義</span><span class="lg-en">System Spec &amp; IA</span></span></button></li>
-          <li><button type="button" class="lg-btn" data-m="uat" aria-pressed="false"><span class="mark dot"></span><span class="lg-text"><span>數位導入與系統驗證</span><span class="lg-en">Implementation &amp; UAT</span></span></button></li>
-          <li><button type="button" class="lg-btn" data-m="research" aria-pressed="false"><span class="mark"></span><span class="lg-text"><span>使用者研究與流程優化</span><span class="lg-en">User Research &amp; Optimization</span></span></button></li>
-          <li><button type="button" class="lg-btn" data-m="stakeholder" aria-pressed="false"><span class="mark"></span><span class="lg-text"><span>跨部門利害關係人協作</span><span class="lg-en">Stakeholder Alignment</span></span></button></li>
-          <li><button type="button" class="lg-btn" data-m="tracking" aria-pressed="false"><span class="mark tri"></span><span class="lg-text"><span>專案管理與成效追蹤</span><span class="lg-en">PM &amp; Impact Tracking</span></span></button></li>
-        </ul>
-        <div class="lg-result" id="lgResult" aria-live="polite"></div>
+    <div class="about-exp reveal">
+      <div class="about-sub-head"><span>EXPERIENCE</span><span>實戰經歷</span></div>
+      <div class="exp-list">
+        <div class="exp-row">
+          <span class="exp-date">2026.04 – 2026.06</span>
+          <div class="exp-main">
+            <span class="exp-head"><strong class="exp-org">伊甸社會福利基金會</strong><span class="exp-sep"> — </span><span class="exp-role">數位轉型與服務設計顧問</span></span>
+            <span class="exp-desc">盤點跨角色申請與審核流程，推動徵件系統數位化建置與導入</span>
+          </div>
+        </div>
+        <div class="exp-row">
+          <span class="exp-date">2026.05</span>
+          <div class="exp-main">
+            <span class="exp-head"><strong class="exp-org">數位青年 T 大使推動計畫</strong><span class="exp-sep"> — </span><span class="exp-role">AI 轉型顧問</span></span>
+            <span class="exp-desc">受邀擔任工作坊顧問，引導團隊梳理轉型痛點並規劃 AI 應用情境</span>
+          </div>
+        </div>
+        <div class="exp-row">
+          <span class="exp-date">2024.07 – 2026.02</span>
+          <div class="exp-main">
+            <span class="exp-head"><strong class="exp-org">財團法人台灣設計研究院</strong><span class="exp-sep"> — </span><span class="exp-role">專案經理</span></span>
+            <span class="exp-desc">統籌循環場域改造、永續策展、公共圖標導入與跨單位利害關係人協作</span>
+          </div>
+        </div>
       </div>
-      <div class="credentials">
-        <div class="row"><span>IASDR 2025 — Reframing Waste: A Systemic Design Approach to Urban Resource Upcycling and Social Value Creation</span><span class="tag">PAPER</span></div>
-        <div class="row"><span>AHFE 2023 — The Effects of Virtual Reality from Different Visual Perspectives on Empathy</span><span class="tag">PAPER</span></div>
-        <div class="row"><span>國立臺北商業大學 創意設計與經營研究所</span><span class="tag">MDes</span></div>
-        <div class="row"><span>銘傳大學 資訊傳播工程學系 互動多媒體學分學程</span><span class="tag">B.S.</span></div>
-      </div>
+    </div>
+    <div class="legend-box reveal">
+      <div class="legend-title"><span>METHODOLOGY</span><span>核心方法論</span></div>
+      <ul class="legend-list" id="legendList">
+        <li><button type="button" class="lg-btn" data-m="diagnosis" aria-pressed="false"><span class="lg-step">01</span><span class="lg-text"><span>需求診斷與研究</span><span class="lg-en">Diagnosis &amp; Research</span></span><span class="lg-count"></span></button></li>
+        <li><button type="button" class="lg-btn" data-m="spec" aria-pressed="false"><span class="lg-step">02</span><span class="lg-text"><span>系統規格與架構</span><span class="lg-en">System Spec &amp; IA</span></span><span class="lg-count"></span></button></li>
+        <li><button type="button" class="lg-btn" data-m="delivery" aria-pressed="false"><span class="lg-step">03</span><span class="lg-text"><span>跨部門協作與導入</span><span class="lg-en">Alignment &amp; Delivery</span></span><span class="lg-count"></span></button></li>
+        <li><button type="button" class="lg-btn" data-m="impact" aria-pressed="false"><span class="lg-step">04</span><span class="lg-text"><span>情境驗收與數據追蹤</span><span class="lg-en">UAT &amp; Impact</span></span><span class="lg-count"></span></button></li>
+      </ul>
+      <div class="lg-result" id="lgResult" aria-live="polite"></div>
+    </div>
+    <div class="credentials reveal">
+      <div class="about-sub-head"><span>EDUCATION &amp; PUBLICATIONS</span><span>學歷與發表</span></div>
+      <div class="row"><span>國立臺北商業大學 創意設計與經營研究所</span><span class="tag">MDes</span></div>
+      <div class="row"><span>銘傳大學 資訊傳播工程學系 互動多媒體學分學程</span><span class="tag">B.S.</span></div>
+      <div class="row"><span>IASDR 2025 — Reframing Waste: A Systemic Design Approach to Urban Resource Upcycling and Social Value Creation</span><span class="tag">PAPER</span></div>
+      <div class="row"><span>AHFE 2023 — The Effects of Virtual Reality from Different Visual Perspectives on Empathy</span><span class="tag">PAPER</span></div>
     </div>
   </div>
 </section>
@@ -2066,7 +2189,7 @@ svg[data-chart-anim].is-settled [data-anim-dot]:hover{
   <div class="footer-bar reveal">
     <nav class="footer-index" aria-label="案例快速索引">
       <span class="footer-index-label">INDEX</span>
-      <a href="#case-tzuchi"><b>01</b>慈濟雙據點</a>
+      <a href="#case-tzuchi"><b>01</b>慈濟循環據點</a>
       <a href="#case-eden"><b>02</b>伊甸徵件系統</a>
       <a href="#case-zerozero"><b>03</b>大豐 zero zero</a>
       <a href="#case-dashuigou"><b>04</b>大水溝二手屋</a>
@@ -2546,7 +2669,7 @@ svg[data-chart-anim].is-settled [data-anim-dot]:hover{
    DATA — 案例內容都在這裡，改文字只需要改這一區
    ---------------------------------------------------------------------
    desc 內 **文字** = 金色強調；title / cardName / facts 內 \n = 換行
-   methods = 此案例用到的方法（對應 About 圖例：diagnosis / spec / uat / research / stakeholder / tracking）
+   methods = 此案例用到的生命週期階段（對應 About 方法論：diagnosis / spec / delivery / impact）
    galleries 的 thumb 省略時，自動使用「檔名-thumb.副檔名」
    圖解 SVG 與影片放在頁尾的 <template id="vis-案例id"> 區塊
    heroImg / heroPos = 首頁右側取景框的照片與裁切焦點（x% y%）；heroBadge = 取景框左上角的獎項標示（可省略）；
@@ -2558,11 +2681,11 @@ const CASES = [
     id: "tzuchi",
     heroImg: "images/hero-tzuchi.jpg", heroPos: "50% 55%", heroBadge: "🏆 2026 金點設計獎 年度最佳設計獎",
     code: "NO. TZUCHI—01 · 2024–2026",
-    methods: ["diagnosis","research","stakeholder","tracking"],
+    methods: ["diagnosis","delivery","impact"],
     cardCode: "NO. TZUCHI—01",
     cardName: "慈濟基金會\n鳳山工坊",
     badge: {"type": "award", "text": "🏆 2026 金點設計獎 年度最佳設計獎"},
-    title: "同一個品牌，\n兩種挑戰",
+    title: "慈濟循環據點\n惜福屋 × 鳳山工坊",
     desc: "同一個慈濟品牌，北部的中山八德惜福屋與南部的鳳山工坊，面對截然不同的挑戰——前者需優化既有據點營運，後者需從零建立服務模式。北部惜福屋面對志工高齡化與流程未標準化等痛點，透過訪談與志工工作坊釐清現況，優化場域動線與作業配置（內裝與傢俱皆以回收材打造），並導入人流追蹤機制驗證成效：改造後 7 個月內，月人流由 **912 人次成長至 1,217 人次（約 +33%）**，上線一週內獲**逾 20 則媒體報導**，設研院官方 IG Reels 累計**觀看逾 8 萬次**。南部鳳山靜思堂則延續中山八德的改造經驗，以在地既有的丹寧回收為基礎，從零規劃服務動線與空間機能，打造「鳳山工坊」，整合丹寧再製、家電維修與青年中心三個子空間；內裝與傢俱**約 90% 以回收物再製**（廢棄課桌椅、角鋼、木角料等），並於 **2026 年榮獲金點設計獎年度最佳設計獎**（整合設計類）。",
     tags: ["雙據點策略", "服務設計", "回收材再製", "人流數據追蹤"],
     facts: [
@@ -2575,7 +2698,7 @@ const CASES = [
     id: "eden",
     heroMock: ["images/eden-collection-flow.png", "images/eden-ragic-flow.png"],
     code: "NO. EDEN—02 · 2026",
-    methods: ["diagnosis","spec","uat","stakeholder","tracking"],
+    methods: ["diagnosis","spec","delivery","impact"],
     cardCode: "NO. EDEN—02",
     cardName: "伊甸基金會\n計畫徵件系統",
     title: "伊甸基金會\n計畫徵件系統",
@@ -2591,7 +2714,7 @@ const CASES = [
     id: "zerozero",
     heroImg: "images/hero-zerozero.jpg", heroPos: "50% 50%",
     code: "NO. ZEROZERO—03 · 2025–2026",
-    methods: ["diagnosis","spec","uat","research","stakeholder"],
+    methods: ["diagnosis","spec","delivery","impact"],
     cardCode: "NO. ZEROZERO—03",
     cardName: "大豐環保科技\nzero zero 商城",
     badge: {"type": "delivered", "text": "✓ 平台已交付上線"},
@@ -2609,7 +2732,7 @@ const CASES = [
     id: "dashuigou",
     heroImg: "images/wanhua-after-3.jpg", heroPos: "50% 42%",
     code: "NO. DASHUIGOU—04 · 2024",
-    methods: ["diagnosis","research","tracking"],
+    methods: ["diagnosis","impact"],
     cardCode: "NO. DASHUIGOU—04",
     cardName: "大水溝\n二手屋場域改造",
     title: "大水溝二手屋\n場域改造",
@@ -2625,7 +2748,7 @@ const CASES = [
     id: "lightitup",
     heroImg: "images/lightup-2.jpg", heroPos: "58% 50%",
     code: "NO. LIGHTUP—05 · 2024",
-    methods: ["diagnosis","research","stakeholder"],
+    methods: ["diagnosis","delivery"],
     cardCode: "NO. LIGHTUP—05",
     cardName: "光的再造\nLIGHT IT UP",
     title: "光的再造\nLIGHT IT UP",
@@ -2775,20 +2898,42 @@ function caseHTML(c, i){
 })();
 document.getElementById('cases').innerHTML = CASES.map(caseHTML).join('');
 
-// Theme toggle (dark default; geometric SVG icon; choice remembered in this browser)
+// Theme toggle (follows device prefers-color-scheme automatically, with time-of-day fallback; manual click overrides for current session)
 const themeBtn = document.getElementById('themeToggle');
+const themeMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+function getAutoTheme(){
+  if (themeMQ && themeMQ.matches) return 'dark';
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) return 'light';
+  const h = new Date().getHours();
+  return (h >= 6 && h < 18) ? 'light' : 'dark';
+}
+function hasManualTheme(){
+  try {
+    const s = sessionStorage.getItem('yp-theme-override');
+    return s === 'dark' || s === 'light';
+  } catch (e) { return false; }
+}
 function syncThemeBtn(){
   const dark = document.documentElement.getAttribute('data-theme') === 'dark';
   const label = dark ? '切換淺色模式' : '切換深色模式';
   themeBtn.setAttribute('aria-label', label);
-  themeBtn.setAttribute('title', label);
+  themeBtn.setAttribute('title', hasManualTheme() ? label : label + '（目前依裝置外觀自動切換）');
 }
 themeBtn.addEventListener('click', () => {
   const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', next);
-  try { localStorage.setItem('yp-theme', next); } catch (e) {}
+  try { sessionStorage.setItem('yp-theme-override', next); } catch (e) {}
   syncThemeBtn();
 });
+if (themeMQ) {
+  const onSystemThemeChange = () => {
+    if (hasManualTheme()) return;
+    document.documentElement.setAttribute('data-theme', getAutoTheme());
+    syncThemeBtn();
+  };
+  if (themeMQ.addEventListener) themeMQ.addEventListener('change', onSystemThemeChange);
+  else if (themeMQ.addListener) themeMQ.addListener(onSystemThemeChange);
+}
 syncThemeBtn();
 </script>
 
@@ -2803,7 +2948,7 @@ syncThemeBtn();
   <a class="bp-stop is-active" href="#top" data-bp="#top"><span class="bp-lbl"><b>TOP</b>首頁</span><span class="bp-tick"></span></a>
   <a class="bp-stop" href="#about" data-bp="#about"><span class="bp-lbl"><b>01</b>關於我</span><span class="bp-tick"></span></a>
   <a class="bp-stop" href="#work" data-bp="#workBanner"><span class="bp-lbl"><b>02</b>精選專案</span><span class="bp-tick"></span></a>
-  <a class="bp-stop is-sub" href="#case-tzuchi" data-bp="#case-tzuchi"><span class="bp-lbl"><b>02.1</b>慈濟雙據點</span><span class="bp-tick"></span></a>
+  <a class="bp-stop is-sub" href="#case-tzuchi" data-bp="#case-tzuchi"><span class="bp-lbl"><b>02.1</b>慈濟循環據點</span><span class="bp-tick"></span></a>
   <a class="bp-stop is-sub" href="#case-eden" data-bp="#case-eden"><span class="bp-lbl"><b>02.2</b>伊甸徵件系統</span><span class="bp-tick"></span></a>
   <a class="bp-stop is-sub" href="#case-zerozero" data-bp="#case-zerozero"><span class="bp-lbl"><b>02.3</b>大豐 zero zero</span><span class="bp-tick"></span></a>
   <a class="bp-stop is-sub" href="#case-dashuigou" data-bp="#case-dashuigou"><span class="bp-lbl"><b>02.4</b>大水溝二手屋</span><span class="bp-tick"></span></a>
@@ -3389,34 +3534,43 @@ lightbox.addEventListener('wheel', (e) => {
   })();
 })();
 
-// legend: click a method to highlight the cases that used it
+// methodology: click a lifecycle stage to highlight the cases that used it
 (function(){
   var list=document.getElementById('legendList'), out=document.getElementById('lgResult');
   if(!list||!out||typeof CASES==='undefined') return;
-  var NAMES={diagnosis:'需求分析與流程診斷',spec:'系統規格與架構定義',uat:'數位導入與系統驗證',research:'使用者研究與流程優化',stakeholder:'跨部門利害關係人協作',tracking:'專案管理與成效追蹤'};
+  var NAMES={
+    diagnosis:'01 需求診斷與研究',
+    spec:'02 系統規格與架構',
+    delivery:'03 跨部門協作與導入',
+    impact:'04 情境驗收與數據追蹤'
+  };
   var active=null;
-  list.querySelectorAll('.lg-btn').forEach(function(b){ var n=b.querySelector('.lg-nums'); if(!n) return;
-    n.textContent=CASES.map(function(c,i){ return (c.methods||[]).indexOf(b.dataset.m)>-1?('0'+(i+1)).slice(-2):null; }).filter(Boolean).join(' '); });
+  list.querySelectorAll('.lg-btn').forEach(function(b){
+    var c=b.querySelector('.lg-count');
+    if(!c) return;
+    var count=CASES.filter(function(item){ return (item.methods||[]).indexOf(b.dataset.m)>-1; }).length;
+    c.textContent=count+' 案 ↗';
+  });
   function nameOf(c){ return String(c.cardName||c.id).replace(/\n/g,' '); }
   function clear(){
     active=null; document.body.classList.remove('m-filter');
     document.querySelectorAll('.sheet').forEach(function(s){ s.classList.remove('m-hit'); });
     document.querySelectorAll('.method-flag').forEach(function(f){ f.remove(); });
     list.querySelectorAll('.lg-btn').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
-    out.innerHTML='<span class="lg-hint">點選方法，看哪些案例用到</span>';
+    out.innerHTML='<span class="lg-hint">↳ 點選階段，高亮篩選對應案例</span>';
   }
   function pick(m){
     if(active===m){ clear(); return; }
     clear(); active=m;
     var hits=CASES.filter(function(c){ return (c.methods||[]).indexOf(m)>-1; });
     list.querySelector('[data-m="'+m+'"]').setAttribute('aria-pressed','true');
-    if(!hits.length){ out.innerHTML='<span class="lg-hint">目前沒有標記使用此方法的案例</span>'; return; }
+    if(!hits.length){ out.innerHTML='<span class="lg-hint">目前沒有標記使用此階段的案例</span>'; return; }
     document.body.classList.add('m-filter');
     hits.forEach(function(c){
       var sh=document.getElementById('case-'+c.id); if(!sh) return; sh.classList.add('m-hit');
       var code=sh.querySelector('.sheet-code'); if(code){ var f=document.createElement('span'); f.className='method-flag'; f.textContent='◆ '+NAMES[m]; code.insertAdjacentElement('afterend',f); }
     });
-    out.innerHTML='用於：'+hits.map(function(c){ return '<a href="#case-'+c.id+'">'+nameOf(c)+'</a>'; }).join('');
+    out.innerHTML='對應案例（'+hits.length+'）：'+hits.map(function(c){ return '<a href="#case-'+c.id+'">'+nameOf(c)+'</a>'; }).join('');
   }
   list.addEventListener('click',function(e){ var b=e.target.closest('.lg-btn'); if(b) pick(b.dataset.m); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&active) clear(); });
